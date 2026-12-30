@@ -1,0 +1,93 @@
+# message groups of the older Ford network (SCP / J1850)
+Primary Id|تعريف الوحدة الأساسي
+Primary Id / Vehicle Speed|سرعة السيارة
+Telltales|لمبات التنبيه
+Audible Warnings|التنبيهات الصوتية
+External Access (Doors)|الأبواب
+EEC Programming|برمجة كمبيوتر المحرك
+Engine Air Intake|هواء سحب المحرك
+Traction Motor|محرك الجر الكهربائي
+Steering / Steering Wheel|المقود
+Vehicle Configuration|إعدادات السيارة
+Transmission / Transaxle / PRNDL|ناقل الحركة
+Engine Systems Other|أنظمة المحرك الأخرى
+Non-Legislated Diagnostics|فحص الأعطال (غير القياسي)
+Legislated Diagnostics|فحص الأعطال (القياسي)
+Chassis Status Request|طلب حالة الشاصي
+Electric Traction Drive (Inverter)|عاكس محرك الجر (الإنفرتر)
+Electrical Energy Management|إدارة الطاقة الكهربائية
+Vehicle Motion|حركة السيارة
+Ignition Switch / Starter|السويچ والسلف
+Experimental|المجموعة التجريبية
+Digital Signal Processing|معالجة الإشارة الرقمية
+Digital Audio Tape|مشغّل الشريط الرقمي
+Tuner / Receiver|جهاز الراديو
+Cassette Tape|مشغّل الكاسيت
+Cellular Phone / Paging System|الهاتف الخلوي
+Remote Button Control|أزرار التحكم عن بعد
+Climate Control (HVAC)|المكيّف
+Personalization (Memory) Features|ميزات الذاكرة الشخصية
+Window Wiper / Washer|المسّاحات ورشّاش الزجاج
+Seat Motion / Control|حركة المقاعد
+Restraints|أنظمة الأمان (الوسائد والأحزمة)
+External Lamp Outage|احتراق المصابيح الخارجية
+External Lamps|المصابيح الخارجية
+Interior Lamp Outage|احتراق المصابيح الداخلية
+Body Status Request|طلب حالة البدي
+Tires|الإطارات
+Electric Defrost|إزالة الضباب الكهربائية
+Displays|الشاشات
+Memory Storage|تخزين الذاكرة
+Exterior Environment|البيئة الخارجية
+Interior Environment|البيئة الداخلية
+Time / Date|الوقت والتاريخ
+Vehicle Id (VIN)|رقم الشاصي (VIN)
+Class A Functions|وظائف الفئة A
+Network Control|التحكم بالشبكة
+Function Read Engine Torque|قراءة عزم المحرك
+Function Read Vehicle Speed|قراءة سرعة السيارة
+Function Read Fuel System|قراءة نظام الوقود
+Function Read Audible Warnings / Anti-Theft Module, Vehicle Immobilized|قراءة التنبيهات الصوتية ونظام السرقة
+REM|الوحدة الإلكترونية الخلفية (REM)
+IC|العدّادات (IC)
+SCLM|وحدة قفل المقود (SCLM)
+
+# wording fixes found by the review of all titles
+Accelerometer Sensor|حساس ~تسارع
+Internal Temperature Sensor|حساس ~حرارة ~داخلي
+Feedback Potentiometer|حساس ~موضع
+Air Suspension LF Air Spring Solenoid|سولينويد بالون التعليق الأمامي الأيسر
+Air Suspension RF Air Spring Solenoid|سولينويد بالون التعليق الأمامي الأيمن
+Air Suspension LF Air Spring Solenoid Output|سولينويد بالون التعليق الأمامي الأيسر
+Air Suspension RF Air Spring Solenoid Output|سولينويد بالون التعليق الأمامي الأيمن
+Seatbelt Driver Pretensioner|شدّاد حزام السائق
+Seatbelt Passenger Pretensioner|شدّاد حزام الراكب
+Hybrid/EV Battery Inductive Charging System|نظام الشحن اللاسلكي لبطارية الجهد العالي
+Hybrid/EV Battery Inductive Charging Module|وحدة الشحن اللاسلكي لبطارية الجهد العالي
+Driver Power Window One Touch Window Relay|ريليه رفع زجاج السائق بلمسة واحدة
+Passenger Power Window One Touch Window Relay|ريليه رفع زجاج الراكب بلمسة واحدة
+Power Door Unlock|فتح أقفال الأبواب الكهربائية
+Power Door Lock|أقفال الأبواب الكهربائية
+Door Driver Key Cylinder Switch|مفتاح سلندر قفل باب السائق
+Door Passenger Key Cylinder Switch|مفتاح سلندر قفل باب الراكب
+Trunk Key Cylinder Switch|مفتاح سلندر قفل الصندوق
+Mirror Driver Horizontal Feedback Potentiometer|حساس الموضع الأفقي لمرآة السائق
+Mirror Passenger Horizontal Feedback Potentiometer|حساس الموضع الأفقي لمرآة الراكب
+Seat Headrest Feedback Potentiometer|حساس موضع مسند رأس المقعد
+Secondary Pressure|~ضغط ~ثانوي
+Turbo Pressure Control Solenoid|سولينويد التحكم بضغط التيربو
+Transmission Transfer Case|علبة ~توزيع (4x4)
+Transmission Transfer Case Differential Lock-Up Solenoid|سولينويد قفل دفرنس علبة التوزيع (4x4)
+Transmission Transfer Case Contact Plate A|صفيحة التلامس A في علبة التوزيع (4x4)
+Transmission Transfer Case Contact Plate B|صفيحة التلامس B في علبة التوزيع (4x4)
+Transmission Transfer Case Contact Plate C|صفيحة التلامس C في علبة التوزيع (4x4)
+Transmission Transfer Case Contact Plate D|صفيحة التلامس D في علبة التوزيع (4x4)
+Lamp Anti-Theft Indicator|لمبة نظام السرقة
+Anti-Theft Indicator|لمبة نظام السرقة
+Headlamp Leveling Control Module|وحدة ضبط مستوى المصابيح الأمامية
+Air Cleaner Inlet Control|~تحكم ببوابة دخول فلتر الهواء
+Motor Relay|ريليه الموتور
+Malfunction Indicator Lamp MIL|لمبة فحص المحرك (MIL)
+Secondary Air Injection AIR System|نظام الهواء الثانوي (AIR)
+Intake Camshaft Position CMP Sensor|حساس كامات السحب (CMP)
+EVAP Canister Purge Control Valve Solenoid Valve|سولينويد تنقية علبة الكربون (EVAP Purge)

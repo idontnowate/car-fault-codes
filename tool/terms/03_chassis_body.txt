@@ -1,0 +1,657 @@
+# locations  (@ = qualifier, printed in brackets after the part)
+left front|@أمام يسار
+right front|@أمام يمين
+left rear|@خلف يسار
+right rear|@خلف يمين
+front left|@أمام يسار
+front right|@أمام يمين
+rear left|@خلف يسار
+rear right|@خلف يمين
+lf|@أمام يسار
+rf|@أمام يمين
+lr|@خلف يسار
+rr|@خلف يمين
+left|@يسار
+right|@يمين
+lh|@يسار
+rh|@يمين
+front|@أمامي
+rear|@خلفي
+upper|@علوي
+lower|@سفلي
+center|@وسط
+middle|@وسط
+left side|@الجهة اليسرى
+right side|@الجهة اليمنى
+driver|@جهة السائق
+driver side|@جهة السائق
+driver's|@جهة السائق
+drivers|@جهة السائق
+passenger|@جهة الراكب
+passenger side|@جهة الراكب
+passenger's|@جهة الراكب
+passengers|@جهة الراكب
+right front/passenger side|@أمام يمين/جهة الراكب
+right front/passenger|@أمام يمين/جهة الراكب
+left front/driver side|@أمام يسار/جهة السائق
+left front/driver|@أمام يسار/جهة السائق
+second row left|@الصف الثاني يسار
+second row right|@الصف الثاني يمين
+second row center|@الصف الثاني وسط
+second row|@الصف الثاني
+third row left|@الصف الثالث يسار
+third row right|@الصف الثالث يمين
+third row center|@الصف الثالث وسط
+third row|@الصف الثالث
+first row left|@الصف الأول يسار
+first row right|@الصف الأول يمين
+first row center|@الصف الأول وسط
+right rear/passenger|@خلف يمين/جهة الراكب
+left rear/driver|@خلف يسار/جهة السائق
+right middle|@وسط يمين
+left middle|@وسط يسار
+left center|@وسط يسار
+right center|@وسط يمين
+stage 1|@المرحلة 1
+stage 2|@المرحلة 2
+stage 3|@المرحلة 3
+interior|@داخلي
+exterior|@خارجي
+inner|@داخلي
+outer|@خارجي
+inboard|@داخلي
+outboard|@خارجي
+primary|@أولي
+secondary|@ثانوي
+auxiliary|@مساعد
+main|@رئيسي
+4-wheel|@العجلات الأربع
+# brakes / ABS / stability
+abs|ABS
+abs system|نظام الفرامل ABS
+abs control module|وحدة التحكم بفرامل ABS
+abs module|وحدة ABS
+abs pump motor|محرك مضخة ABS
+abs hydraulic pump motor|محرك مضخة ABS
+abs pump|مضخة ABS
+abs solenoid|سولينويد ABS
+abs solenoid valve|صمام سولينويد ABS
+abs inlet solenoid|سولينويد الدخول في ABS
+abs outlet solenoid|سولينويد الخروج في ABS
+abs inlet valve|صمام الدخول في ABS
+abs outlet valve|صمام الخروج في ABS
+abs warning lamp|لمبة تحذير ABS
+abs lamp|لمبة ABS
+abs power relay|ريليه تغذية ABS
+abs/tcs|ABS/TCS
+anti-lock brake system|نظام الفرامل المانعة للانغلاق (ABS)
+anti-lock brake system (abs) control module|وحدة التحكم بفرامل ABS
+inlet control|~تحكم بصمام الدخول
+outlet control|~تحكم بصمام الخروج
+inlet valve|صمام ~دخول
+outlet valve|صمام ~خروج
+inlet solenoid|سولينويد ~دخول
+outlet solenoid|سولينويد ~خروج
+isolation valve|صمام ~عزل
+wheel speed sensor|حساس سرعة ~عجلة
+wheel speed sensor input|إشارة حساس سرعة ~عجلة
+wheel speed sensor supply|تغذية حساس سرعة ~عجلة
+wheel speed sensors|حساسات سرعة ~عجلات
+wheel speed|سرعة ~عجلة
+wheel speed signal|إشارة سرعة ~عجلة
+wheel|~عجلة
+wheels|~عجلات
+speed wheel sensor|حساس سرعة ~عجلة
+brake|~فرامل
+brakes|~فرامل
+brake system|نظام ~فرامل
+brake system control module|وحدة ~تحكم بالفرامل
+brake fluid|زيت ~فرامل
+brake fluid level|مستوى زيت ~فرامل
+brake fluid level switch|مفتاح مستوى زيت ~فرامل
+brake pressure|ضغط ~فرامل
+brake pressure sensor|حساس ضغط ~فرامل
+brake pressure control|~تحكم بضغط الفرامل
+brake pressure control solenoid|سولينويد ~تحكم بضغط الفرامل
+brake system pressure control valve|صمام ~تحكم بضغط الفرامل
+brake system pressure control valve actuator|مشغّل صمام ضغط ~فرامل
+brake pressure modulation|تعديل ضغط ~فرامل
+brake pedal|دواسة ~فرامل
+brake pedal position|موضع دواسة ~فرامل
+brake pedal position sensor|حساس دواسة ~فرامل
+brake pedal travel sensor|حساس شوط دواسة ~فرامل
+brake pedal switch|مفتاح دواسة ~فرامل
+brake pedal force sensor|حساس قوة دواسة ~فرامل
+brake switch|مفتاح ~فرامل
+brake booster|سيرفو ~فرامل
+brake booster motor|محرك سيرفو ~فرامل
+brake booster motor position sensor|حساس موضع محرك سيرفو ~فرامل
+brake booster motor current sensor|حساس تيار محرك سيرفو ~فرامل
+brake booster pressure sensor|حساس ضغط سيرفو ~فرامل
+brake booster temperature sensor|حساس حرارة سيرفو ~فرامل
+brake booster vacuum|فاكيوم سيرفو ~فرامل
+brake booster solenoid|سولينويد سيرفو ~فرامل
+active brake booster|سيرفو الفرامل النشط
+electronic brake booster control module|وحدة سيرفو الفرامل الإلكتروني
+brake master cylinder|ماستر ~فرامل
+brake lamp|لمبة ~فرامل
+brake lamps|لمبات ~فرامل
+brake warning lamp|لمبة تحذير ~فرامل
+brake lining wear|تآكل بطانات ~فرامل
+brake force|قوة ~فرامل
+brake temperature|حرارة ~فرامل
+brake assist|مساعد ~فرامل
+electronic brake control module|وحدة ~تحكم بالفرامل (EBCM)
+ebcm|وحدة التحكم بالفرامل (EBCM)
+parking brake|فرامل ~يد
+parking brake switch|مفتاح فرامل ~يد
+parking brake control module|وحدة فرامل اليد الكهربائية
+park brake|فرامل ~يد
+park brake control module|وحدة فرامل اليد الكهربائية
+electric parking brake|فرامل اليد الكهربائية
+valve relay|ريليه ~صمامات
+pump motor|محرك ~مضخة
+pump motor relay|ريليه محرك ~مضخة
+pump motor control|~تحكم بمحرك المضخة
+hydraulic|~هيدروليك
+traction control|مانع الانزلاق (TCS)
+traction control system|نظام منع الانزلاق (TCS)
+traction control solenoid valve|صمام سولينويد منع الانزلاق
+tcs|مانع الانزلاق (TCS)
+tcs control|~تحكم بمانع الانزلاق
+tcs priming valve|صمام تعبئة مانع الانزلاق
+stability system|نظام ~ثبات (ESP)
+vehicle dynamics control module|وحدة نظام الثبات (ESP/VSC)
+electronic stability control|نظام الثبات (ESP)
+yaw rate sensor|حساس معدل ~دوران (Yaw)
+yaw rate|معدل دوران السيارة (Yaw)
+yaw rate/longitude sensors|حساسات الدوران/التسارع الطولي
+lateral acceleration sensor|حساس ~تسارع ~جانبي
+longitudinal acceleration sensor|حساس ~تسارع ~طولي
+vertical acceleration sensor|حساس ~تسارع ~عمودي
+roll rate sensor|حساس معدل ~ميلان
+pitch rate sensor|حساس معدل ~انحدار
+multi-axis acceleration sensor|حساس التسارع متعدد المحاور
+multi-axis acceleration sensor module|وحدة حساس التسارع متعدد المحاور
+acceleration sensor|حساس ~تسارع
+accelerometer|حساس ~تسارع
+g-sensor|حساس ~تسارع (G)
+# steering
+steering|~مقود
+steering wheel|عجلة ~قيادة
+steering wheel angle sensor|حساس زاوية ~مقود
+steering wheel position sensor|حساس زاوية ~مقود
+steering angle sensor|حساس زاوية ~مقود
+steering angle sensor module|وحدة حساس زاوية ~مقود
+steering sensor|حساس ~مقود
+steering column|عمود ~مقود
+steering column control module|وحدة ~تحكم بعمود المقود
+steering effort control module|وحدة ~تحكم بجهد المقود
+steering effort sensor|حساس جهد ~مقود
+steering shaft torque sensor|حساس عزم ~مقود
+steering torque sensor|حساس عزم ~مقود
+steering column lock|قفل عمود ~مقود
+column lock module|وحدة قفل عمود ~مقود
+variable effort steering|المقود متغيّر الجهد
+variable effort steering module|وحدة المقود متغيّر الجهد
+active steering module|وحدة المقود النشط
+steering assist|مساعدة ~مقود
+steering assist control module|وحدة مساعدة ~مقود
+rear wheel steering|مقود العجلات الخلفية
+rear wheel steering position sensor|حساس موضع مقود العجلات الخلفية
+power steering|المقود المعزّز (الباور)
+power steering control module|وحدة التحكم بالمقود المعزّز (الباور)
+power steering pressure sensor|حساس ضغط المقود المعزّز (الباور)
+power steering pressure sensor/switch|حساس/مفتاح ضغط المقود المعزّز
+power steering pressure switch|مفتاح ضغط المقود المعزّز
+power steering position sensor|حساس موضع المقود المعزّز
+power steering motor|محرك المقود المعزّز
+power steering fluid|زيت المقود المعزّز (الباور)
+electric power steering|المقود الكهربائي (EPS)
+electric power steering motor|محرك المقود الكهربائي (EPS)
+electric power steering motor position sensor|حساس موضع محرك المقود الكهربائي (EPS)
+electric power steering voltage supply|تغذية المقود الكهربائي (EPS)
+electric power steering overtemperature protection|حماية سخونة المقود الكهربائي (EPS)
+eps|المقود الكهربائي (EPS)
+# suspension / tires
+suspension|نظام ~تعليق
+suspension control module|وحدة ~تحكم بنظام التعليق
+air suspension|~تعليق ~هوائي
+air suspension compressor|كمبريسر التعليق الهوائي
+air suspension compressor relay|ريليه كمبريسر التعليق الهوائي
+air suspension height sensor|حساس ارتفاع التعليق الهوائي
+air suspension control module|وحدة التحكم بالتعليق الهوائي
+air suspension switch|مفتاح التعليق الهوائي
+air spring|~وسادة ~هوائية للتعليق
+height sensor|حساس ~ارتفاع
+ride height sensor|حساس ارتفاع ~سيارة
+ride level control module|وحدة ~تحكم بارتفاع السيارة
+leveling control module|وحدة ~تحكم بمستوى السيارة
+active damping control|~تحكم بالمخمّد النشط
+shock absorber|~دبل (المساعد)
+shock|~مساعد (الدبل)
+shock damper|مخمّد ~مساعد
+damper|~مخمّد
+active roll stabilisation|نظام منع الميلان النشط
+active roll control module|وحدة منع الميلان النشط
+active air dam|حاجز الهواء الأمامي المتحرك
+active aerodynamic feature control module|وحدة الأجزاء الهوائية المتحركة
+corner|زاوية ~سيارة
+tire|~إطار
+tire pressure|ضغط ~إطار
+tire pressure sensor|حساس ضغط ~إطار
+tire pressure monitor|مراقبة ضغط ~إطارات (TPMS)
+tire pressure monitor module|وحدة مراقبة ضغط ~إطارات (TPMS)
+tire pressure monitoring sensor|حساس ضغط ~إطار (TPMS)
+tire pressure monitoring system|نظام مراقبة ضغط الإطارات (TPMS)
+tpms sensor|حساس ضغط الإطار (TPMS)
+tpms|نظام مراقبة ضغط الإطارات (TPMS)
+tire/wheel diameter|قياس ~إطارات
+trailer|~مقطورة
+trailer brake|فرامل ~مقطورة
+trailer brake control module|وحدة فرامل ~مقطورة
+trailer brake force sensor|حساس قوة فرامل ~مقطورة
+trailer module|وحدة ~مقطورة
+trailer stability assist|مساعد ثبات ~مقطورة
+# restraints
+air bag|الوسادة الهوائية
+airbag|الوسادة الهوائية
+air bag system|نظام الوسائد الهوائية
+airbag system|نظام الوسائد الهوائية
+airbag module|وحدة الوسادة الهوائية
+airbag control module|كمبيوتر الوسائد الهوائية (SRS)
+air bag lamp|لمبة الوسائد الهوائية
+air bag tone warning indicator|تنبيه الوسائد الهوائية الصوتي
+airbag readiness indicator|مؤشر جاهزية الوسائد الهوائية
+passenger airbag disabled lamp|لمبة تعطيل وسادة الراكب
+passenger airbag|وسادة الراكب الهوائية
+driver airbag|وسادة السائق الهوائية
+passenger airbag indicator|لمبة وسادة الراكب
+crash sensor|حساس ~صدمة
+impact sensor|حساس ~صدمة
+side impact sensor|حساس ~صدمة ~جانبية
+front impact sensor|حساس ~صدمة ~أمامية
+restraints control module|كمبيوتر الوسائد الهوائية (SRS)
+restraints occupant classification system module|وحدة تصنيف الراكب (OCS)
+restraints system sensor|حساس نظام الوسائد الهوائية
+restraints sensor|حساس نظام الوسائد الهوائية
+restraints system|نظام الوسائد الهوائية
+restraint|نظام الوسائد الهوائية
+frontal|~وسادة ~أمامية
+frontal airbag|~وسادة ~أمامية
+frontal stage 1 deployment control|دائرة إطلاق الوسادة الأمامية (المرحلة 1)
+frontal stage 2 deployment control|دائرة إطلاق الوسادة الأمامية (المرحلة 2)
+frontal stage 3 deployment control|دائرة إطلاق الوسادة الأمامية (المرحلة 3)
+frontal deployment loop|دائرة إطلاق الوسادة الأمامية
+frontal deployment loop stage 1|دائرة إطلاق الوسادة الأمامية (المرحلة 1)
+frontal deployment loop stage 2|دائرة إطلاق الوسادة الأمامية (المرحلة 2)
+knee bolster|وسادة ~ركبة
+knee airbag|وسادة ~ركبة
+collapsible steering column|عمود المقود القابل للانضغاط
+side airbag|~وسادة ~جانبية
+side curtain|~ستارة ~جانبية (وسادة)
+curtain|~ستارة ~هوائية
+roof rail module|وسادة ~سقف
+seat belt|حزام ~أمان
+seatbelt|حزام ~أمان
+seat belt pretensioner|شدّاد حزام ~أمان
+seat belt pretensioner module|وحدة شدّاد حزام ~أمان
+seat belt retractor pretensioner|شدّاد سحب حزام ~أمان
+seat belt load limiter|محدّد حمل حزام ~أمان
+seat belt retractor|بكرة حزام ~أمان
+seat belt buckle|قفل حزام ~أمان
+seat belt buckle switch|مفتاح قفل حزام ~أمان
+seat belt sensor|حساس حزام ~أمان
+seat belt switch|مفتاح حزام ~أمان
+seat belt lamp|لمبة حزام ~أمان
+inflatable seat belt|حزام الأمان المنفوخ
+belt tension sensor|حساس شد ~حزام
+buckle tension sensor|حساس شد قفل ~حزام
+pretensioner|شدّاد ~حزام
+pretensioner deployment loop|دائرة إطلاق شدّاد ~حزام
+deployment control|دائرة ~إطلاق
+deployment loop|دائرة ~إطلاق
+deployment|~إطلاق
+side deployment|إطلاق الوسادة الجانبية
+squib|فتيل ~إطلاق (Squib)
+inflator|مولّد غاز ~وسادة
+occupant classification system|نظام تصنيف الراكب (OCS)
+occupant classification sensor|حساس تصنيف ~راكب
+occupant classification|تصنيف ~راكب
+occupant position system|نظام موضع ~راكب
+occupant position sensor|حساس موضع ~راكب
+occupant sensor|حساس ~راكب
+seat occupant classification sensor|حساس تصنيف راكب ~مقعد
+seat occupant sensor|حساس راكب ~مقعد
+seat occupied sensor|حساس إشغال ~مقعد
+seat position sensor|حساس موضع ~مقعد
+seat track position sensor|حساس سكة ~مقعد
+seat track position switch|مفتاح سكة ~مقعد
+seat track position restraints sensor|حساس سكة المقعد
+seat|~مقعد
+seats|~مقاعد
+seat motor|محرك ~مقعد
+seat memory|ذاكرة ~مقعد
+seat memory set switch|مفتاح ذاكرة ~مقعد
+seat memory module|وحدة ذاكرة ~مقعد
+seat heater|سخّان ~مقعد
+seat heater module|وحدة سخّان ~مقعد
+seat control module|وحدة ~تحكم بالمقعد
+seat module|وحدة ~مقعد
+seat recline|ظهر ~مقعد
+seat recline motor|محرك ظهر ~مقعد
+seatback|ظهر ~مقعد
+power seat|~مقعد ~كهربائي
+power seat forward/back|حركة المقعد الكهربائي (أمام/خلف)
+heated seat|~مقعد ~مسخّن
+lumbar|دعامة ~ظهر
+headrest|مسند ~رأس
+pedestrian alert control module|وحدة تنبيه ~مشاة
+pedestrian alert sound|صوت تنبيه ~مشاة
+pedestrian protection|حماية ~مشاة
+clock spring|شريط المقود (Clock Spring)
+# HVAC
+a/c|~مكيف
+ac|~مكيف
+air conditioning|~مكيف
+a/c compressor|كمبريسر ~مكيف
+a/c compressor motor|محرك كمبريسر ~مكيف
+a/c compressor clutch|كلتش كمبريسر ~مكيف
+a/c compressor control module|وحدة ~تحكم بكمبريسر المكيف
+a/c clutch|كلتش ~مكيف
+a/c clutch relay|ريليه كلتش ~مكيف
+a/c relay|ريليه ~مكيف
+a/c refrigerant|غاز ~مكيف
+a/c refrigerant pressure|ضغط غاز ~مكيف
+a/c refrigerant pressure sensor|حساس ضغط غاز ~مكيف
+a/c pressure sensor|حساس ضغط ~مكيف
+a/c refrigerant charge|شحنة غاز ~مكيف
+a/c refrigerant temperature sensor|حساس حرارة غاز ~مكيف
+a/c refrigerant distribution valve|صمام توزيع غاز ~مكيف
+a/c refrigerant temperature|حرارة غاز ~مكيف
+a/c evaporator temperature sensor|حساس حرارة مبخّر ~مكيف
+a/c evaporator|مبخّر ~مكيف
+a/c system|نظام ~مكيف
+a/c request|طلب تشغيل ~مكيف
+a/c high side temperature sensor|حساس حرارة خط الضغط العالي للمكيف
+a/c low side temperature sensor|حساس حرارة خط الضغط المنخفض للمكيف
+a/c switch|مفتاح ~مكيف
+a/c disable|تعطيل ~مكيف
+refrigerant|غاز ~مكيف
+refrigerant pressure sensor|حساس ضغط غاز ~مكيف
+refrigerant leak sensor|حساس تسرب غاز ~مكيف
+evaporator|~مبخّر
+evaporator temperature sensor|حساس حرارة ~مبخّر
+hvac|~تكييف
+hvac control module|وحدة ~تحكم بالتكييف
+hvac evaporator temperature sensor|حساس حرارة مبخّر ~تكييف
+hvac sun load sensor|حساس أشعة الشمس للتكييف
+hvac air mix door|بوابة خلط هواء ~تكييف
+hvac defrost door|بوابة إذابة الضباب
+hvac mode door|بوابة توزيع هواء ~تكييف
+hvac heated seat|سخّان المقعد في التكييف
+hvac actuator|موتور بوابة ~تكييف
+climate control|~تكييف
+climate control module|وحدة ~تكييف
+air mix door|بوابة خلط ~هواء
+air mix|خلط ~هواء
+blend door|بوابة خلط ~هواء
+mode door|بوابة توزيع ~هواء
+mode actuator|موتور توزيع ~هواء
+recirculation door|بوابة تدوير ~هواء
+recirculation actuator|موتور تدوير ~هواء
+recirculate position command|أمر تدوير ~هواء
+recirculate|تدوير ~هواء
+duct temperature sensor|حساس حرارة مجرى ~هواء
+blower|~بلاور
+blower motor|موتور ~بلاور
+blower motor control module|وحدة موتور ~بلاور
+blower speed|سرعة ~بلاور
+in-vehicle temperature sensor|حساس حرارة ~مقصورة
+in-car temperature sensor|حساس حرارة ~مقصورة
+interior temperature sensor|حساس حرارة ~مقصورة
+outside air temperature sensor|حساس حرارة الهواء الخارجي
+sun load sensor|حساس أشعة ~شمس
+solar radiation sensor|حساس أشعة ~شمس
+solar sensor|حساس أشعة ~شمس
+heater|~سخّان
+heater coolant pump|مضخة سائل ~تدفئة
+heater core|راديتر ~تدفئة
+defogger|مزيل ~ضباب
+rear defogger|مزيل ~ضباب ~خلفي
+defroster|مزيل ~ضباب
+heated rear window|مزيل الضباب الخلفي
+heated windshield|~زجاج ~أمامي المسخّن
+cabin|~مقصورة
+passenger compartment|مقصورة ~ركاب
+# doors, windows, lighting, wipers
+door|~باب
+doors|~أبواب
+door control module|وحدة ~تحكم بالباب
+driver door module|وحدة باب السائق
+passenger door module|وحدة باب الراكب
+door module|وحدة ~باب
+door ajar switch|مفتاح إشارة ~باب المفتوح
+door ajar|~باب ~مفتوح
+door open switch|مفتاح فتح ~باب
+door switch|مفتاح ~باب
+door handle|مقبض ~باب
+door lock|قفل ~باب
+door locks|أقفال ~أبواب
+door lock switch|مفتاح قفل ~باب
+door lock/unlock switch|مفتاح قفل/فتح ~باب
+door lock actuator|موتور قفل ~باب
+door lock motor|موتور قفل ~باب
+door unlock|فتح قفل ~باب
+door unlock switch|مفتاح فتح قفل ~باب
+door unlock actuator|موتور فتح قفل ~باب
+all door unlock relay|ريليه فتح كل الأبواب
+all door lock|قفل كل الأبواب
+all door unlock|فتح كل الأبواب
+door window motor|موتور زجاج ~باب
+door window|زجاج ~باب
+sliding door|~باب ~منزلق
+sliding door module|وحدة الباب المنزلق
+liftgate|~باب ~خلفي
+liftgate module|وحدة الباب الخلفي
+rear closure module|وحدة الباب الخلفي
+tailgate|~باب ~خلفي
+trunk|~صندوق
+trunk lid|غطاء ~صندوق
+decklid|غطاء ~صندوق
+decklid punch-out sensor|حساس كسر قفل ~صندوق
+window|~زجاج
+windows|~زجاج
+window switch|مفتاح ~زجاج
+window motor|موتور ~زجاج
+window motor up|موتور رفع ~زجاج
+window motor down|موتور إنزال ~زجاج
+power window|~زجاج ~كهربائي
+window up|رفع ~زجاج
+window down|إنزال ~زجاج
+express window|إنزال الزجاج التلقائي
+sunroof|فتحة ~سقف
+sunroof open/close|فتح/غلق فتحة ~سقف
+sunroof position sensor|حساس موضع فتحة ~سقف
+sunroof module|وحدة فتحة ~سقف
+moveable roof|~سقف ~متحرك
+moveable roof control module|وحدة السقف المتحرك
+folding top control module|وحدة السقف القابل للطي
+convertible top|~سقف ~متحرك
+mirror|~مرآة
+mirrors|~مرايا
+mirror adjustment|تعديل ~مرآة
+mirror heater|سخّان ~مرآة
+mirror switch|مفتاح ~مرايا
+mirror module|وحدة ~مرايا
+wiper|~مسّاحات
+wipers|~مسّاحات
+wiper motor|موتور ~مسّاحات
+front wiper|~مسّاحات ~أمامية
+rear wiper|~مسّاحة ~خلفية
+wiper switch|مفتاح ~مسّاحات
+wiper speed|سرعة ~مسّاحات
+wiper module|وحدة ~مسّاحات
+wiper relay|ريليه ~مسّاحات
+washer|بخاخ ~زجاج
+washer pump|مضخة ماء ~مسّاحات
+washer fluid|ماء ~مسّاحات
+washer fluid level|مستوى ماء ~مسّاحات
+rain sensor|حساس ~مطر
+rain sensing module|وحدة حساس ~مطر
+rain/light sensor|حساس المطر/الضوء
+headlamp|~مصباح ~أمامي
+headlamps|~مصابيح ~أمامية
+headlamp switch|مفتاح المصابيح الأمامية
+headlamp control module|وحدة ~تحكم بالمصابيح الأمامية
+headlamp low beam|~ضوء ~منخفض للمصباح الأمامي
+headlamp high beam|~ضوء ~عالي للمصباح الأمامي
+headlamp relay|ريليه المصابيح الأمامية
+headlamp auto-leveling|الضبط التلقائي للمصابيح الأمامية
+headlamp cleaning|غسيل المصابيح الأمامية
+low beam|~ضوء ~منخفض
+high beam|~ضوء ~عالي
+fog lamp|لمبات ~ضباب
+fog lamps|لمبات ~ضباب
+fog lamp switch|مفتاح لمبات ~ضباب
+parking lamp|لمبات ~وقوف
+park lamp|لمبات ~وقوف
+park lamps|لمبات ~وقوف
+turn signal|إشارة ~انعطاف (الغمّاز)
+turn signal lamp|لمبة ~غمّاز
+turn signal switch|مفتاح ~غمّاز
+marker lamp|~لمبة ~جانبية
+license plate lamp|لمبة لوحة ~أرقام
+license lamp|لمبة لوحة ~أرقام
+stop lamp|لمبة ~فرامل (الستوب)
+stop lamps|لمبات ~فرامل (الستوب)
+stop lamp switch|مفتاح لمبة ~فرامل
+backup lamp|لمبة ~رجوع
+back up lamp|لمبة ~رجوع
+tail lamp|~لمبة ~خلفية
+interior lighting|~إضاءة ~داخلية
+interior lighting control module|وحدة الإضاءة الداخلية
+interior light|~إضاءة ~داخلية
+interior lamp|~إضاءة ~داخلية
+interior lamps|~إضاءة ~داخلية
+courtesy lamp|لمبة ~مقصورة
+dome lamp|لمبة ~سقف
+lighting|~إضاءة
+lighting control module|وحدة ~تحكم بالإضاءة
+exterior lighting control module|وحدة الإضاءة الخارجية
+automatic lighting control module|وحدة الإضاءة التلقائية
+exterior lamp|~إضاءة ~خارجية
+running board|عتبة ~باب المتحركة
+running board control module|وحدة عتبات الأبواب المتحركة
+illumination|~إضاءة
+light|~ضوء
+lamp|~لمبة
+lamps|~لمبات
+lamp control|~تحكم باللمبة
+autolamp|~إضاءة ~تلقائية
+horn|~هورن
+horn relay|ريليه ~هورن
+horn switch|مفتاح ~هورن
+hazard|~إشارات ~رباعية
+dimmer|خافت ~إضاءة
+# body electronics
+body control module|وحدة التحكم بالهيكل (BCM)
+bcm|وحدة التحكم بالهيكل (BCM)
+instrument panel cluster|عدّاد السيارة (الطبلون)
+instrument panel cluster (ipc) control module|عدّاد السيارة (الطبلون)
+instrument panel cluster control module|عدّاد السيارة (الطبلون)
+instrument cluster|عدّاد السيارة (الطبلون)
+instrument panel control module|عدّاد السيارة (الطبلون)
+instrument panel|~طبلون
+odometer|عدّاد ~مسافة
+speedometer|عدّاد ~سرعة
+tachometer|عدّاد ~دورات
+gauge|~عدّاد
+chime|~جرس ~تنبيه
+display|~شاشة
+display module|وحدة ~شاشة
+display backlight|إضاءة ~شاشة
+information center|شاشة ~معلومات
+head up display|شاشة الزجاج الأمامي (HUD)
+heads up display control module|وحدة شاشة الزجاج الأمامي (HUD)
+audio|~صوت
+audio system|نظام ~صوت
+audio amplifier|مضخّم ~صوت
+audio input|مدخل ~صوت
+audio control module|وحدة ~صوت
+digital audio control module|وحدة الصوت الرقمية
+digital audio tuner control module|وحدة موالف الراديو الرقمي
+radio|~راديو
+radio transceiver|جهاز إرسال ~راديو
+satellite digital audio receiver control module|وحدة راديو الأقمار الصناعية
+digital disc player/changer module|وحدة مشغّل الأقراص
+disc player/changer|مشغّل ~أقراص
+speaker|~سماعة
+antenna|~هوائي (الأنتينا)
+bluetooth module|وحدة ~بلوتوث
+bluetooth antenna|هوائي ~بلوتوث
+usb hub|منفذ USB
+microphone|~ميكروفون
+telephone|~هاتف
+telematic control module|وحدة ~اتصالات (Telematics)
+cellular phone|~هاتف
+navigation control module|وحدة ~ملاحة
+navigation|~ملاحة
+navigation display module|شاشة ~ملاحة
+global positioning system module|وحدة GPS
+compass module|وحدة ~بوصلة
+rear seat entertainment control module|وحدة ترفيه المقاعد الخلفية
+entertainment control module|وحدة ~ترفيه
+television|~تلفزيون
+camera|~كاميرا
+camera module|وحدة ~كاميرا
+camera washer|غسّالة ~كاميرا
+camera washer actuator|مشغّل غسّالة ~كاميرا
+rear camera|~كاميرا ~خلفية
+image processing module|وحدة معالجة ~صورة
+image processing sensor|كاميرا/حساس معالجة ~صورة
+front camera module|وحدة ~كاميرا ~أمامية
+lidar|ليدار (LiDAR)
+radar|~رادار
+distance sensor|حساس ~مسافة
+obstacle detection control module|وحدة كشف ~عوائق
+side obstacle detection control module|وحدة كشف العوائق الجانبية
+obstacle detection|كشف ~عوائق
+parking assist|مساعد ~اصطفاف
+parking assist control module|وحدة مساعد ~اصطفاف
+parking assist sensor|حساس ~اصطفاف
+parking sensor|حساس ~اصطفاف
+park assist|مساعد ~اصطفاف
+lane departure warning|تحذير مغادرة ~مسار
+night vision|~رؤية ~ليلية
+night vision control module|وحدة الرؤية الليلية
+automated driving system|نظام ~قيادة ~آلية
+automated driving system interface module|وحدة ربط القيادة الآلية
+automated driving|~قيادة ~آلية
+keyless|~دخول بدون مفتاح
+keyless entry|~دخول بدون مفتاح
+keyless entry module|وحدة الدخول بدون مفتاح
+remote function actuation module|وحدة الريموت
+remote function actuation|~ريموت
+remote control|~ريموت
+key|~مفتاح
+key fob|~ريموت
+key transponder|شريحة ~مفتاح
+transponder|شريحة ~مفتاح
+security|~حماية
+security control module|وحدة ~حماية
+theft|~سرقة
+theft deterrent|~حماية من السرقة
+theft deterrent system|نظام الحماية من السرقة
+vehicle theft deterrent|~حماية من السرقة
+anti-theft|~حماية من السرقة
+alarm|~إنذار
+pats|نظام مانع التشغيل (PATS)
+entrapment control module|وحدة منع ~انحشار
+smart junction box|علبة ~فيوزات الذكية
+fuse|~فيوز
+relay|~ريليه
+wake-up|~إيقاظ
+control module wake-up|إيقاظ وحدة ~تحكم
+event data recorder|مسجّل بيانات ~حوادث
+vin|رقم الشاصي (VIN)

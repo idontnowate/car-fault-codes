@@ -1,0 +1,950 @@
+# make-specific wording (Ford, GM, Chrysler, BMW, Mercedes, Honda, Mazda ...): english | fault kind | arabic
+# --- shifting and gearbox
+#-# Shift Malfunction | perf | خلل في التبديل من السرعة # إلى السرعة #
+#-# Shift Solenoid Circuit High | high | إشارة مرتفعة في دائرة سولينويد التبديل #-#
+#-# Shift Solenoid Circuit Low | low | إشارة منخفضة في دائرة سولينويد التبديل #-#
+#-# Upshift Lamp Control Circuit | circuit | خلل في لمبة التبديل للأعلى #-#
+#-# Upshift Solenoid Control Circuit | circuit | خلل في سولينويد التبديل للأعلى #-#
+#-# Downshift Error | perf | خطأ عند التبديل للأسفل من السرعة # إلى السرعة #
+Inconsistent Gear Ratio | slip | نسبة نقل غير ثابتة في ناقل الحركة (احتمال انزلاق)
+Undefined Gear Ratio | slip | نسبة نقل غير معروفة في ناقل الحركة
+Gear Control Malfunction # # # | perf | خلل في التحكم بالسرعات #، #، #
+Gear Control Malfunction #,#,# | perf | خلل في التحكم بالسرعات #، #، #
+Gear Change Neutral Drive Fault | mech | خلل عند الانتقال من N إلى D
+High Load Neutral[/; ]Drive Fault | mech | خلل عند الانتقال من N إلى D والمحرك تحت حمل
+Cranking Neutral Drive Fault | mech | خلل في وضع N/D أثناء تدوير السلف
+Shift Time Error | slow | خطأ في زمن تبديل السرعات
+Stall Speed | perf | سرعة التوقف (Stall) لمحوّل العزم غير طبيعية
+Maximum Adapt And Long Shift | slow | التكيّف وصل الحد الأقصى وزمن التبديل طويل
+AG4 Transmission Torque Modulation Fault | perf | خلل في تعديل عزم المحرك للگير (AG4)
+Transmission Engaged At High Throttle Angle | generic | تعشيق الگير والبنزين مضغوط بقوة
+[Park Neutral;Park/Neutral] To [Drive Reverse;Drive/Reverse] At High RPM | generic | نقل الذراع من P/N إلى D/R والدورات عالية
+A/C To A/D At High Throttle Angle | generic | نقل الذراع والبنزين مضغوط بقوة
+High Vehicle Speed Observed In Park | range | قراءة سرعة عالية والسيارة على وضع P
+Park Switch Indicates Park with Vehicle Moving | range | مفتاح P يعطي وضع الوقوف والسيارة تمشي
+Vehicle Signal indicating Park While VSS Present | range | إشارة وقوف (P) مع وجود إشارة سرعة
+Vehicle Park/Speed Signal Circuit Failure | circuit | خلل في دائرة إشارة الوقوف/السرعة
+Not in P or N During KOEO / KOER | generic | الذراع لم يكن على P أو N أثناء الفحص الذاتي
+Transmission Indeterminate Failure[ (]Failed [To;to] Neutral[)] | fault | عطل غير محدد في الگير (رجع إلى وضع الحياد)
+Transmission Mechanical Failure[ -] First And Reverse | mech | عطل ميكانيكي في الگير: السرعة الأولى والرجوع
+Transmission Mechanical Failure[ -] First And Second | mech | عطل ميكانيكي في الگير: السرعة الأولى والثانية
+Transmission Over-Temperature Condition | hot | ارتفاع حرارة ناقل الحركة أكثر من الحد
+Transmission System Problems | generic | توجد أعطال مسجّلة في ناقل الحركة
+Transmission SS3 SS4 OD Band Fault | fault | خلل في سولينويد SS3/SS4 أو حزام الأوفردرايف
+Overdrive Band Failed Off | mech | حزام الأوفردرايف لا يعشّق
+Transmission Range[ ;/]Pressure Switch Comparison | corr | عدم تطابق بين مفتاح وضعيات الگير ومفتاح الضغط
+Transmission Range Switch Start In Wrong Range | range | مفتاح وضعيات الگير: التشغيل على وضع غير صحيح
+Transmission Range Sensor Out Of Self Test Range | range | قراءة حساس وضعية الگير خارج مدى الفحص الذاتي
+Internal Mode Switch Illegal Range | range | مفتاح وضعيات الگير الداخلي (IMS): وضع غير معروف
+Internal Mode Switch No Start[,] Wrong Range | range | مفتاح وضعيات الگير الداخلي (IMS): لا يسمح بالتشغيل
+Digital TRS Failed to Transition States in KOEO / KOER | range | حساس وضعيات الگير الرقمي لا يغيّر حالته أثناء الفحص
+Manual Lever Position Sensor Out of Self-Test Range | range | قراءة حساس ذراع الگير خارج مدى الفحص الذاتي
+Transmission Control Switch Circuit[,] Overdrive Off Switch Not Cycled During The Self Test | generic | مفتاح الأوفردرايف لم يُضغط أثناء الفحص الذاتي
+Transmission Control Switch (O/D Cancel) Out of Self Test Range | range | قراءة مفتاح إلغاء الأوفردرايف خارج مدى الفحص الذاتي
+Transmission 4x4 Low Switch Out Of Range Fault | range | قراءة مفتاح الدفع الرباعي الثقيل (4L) خارج النطاق
+4x4 Low Switch is Out of Self-Test Range | range | قراءة مفتاح الدفع الرباعي الثقيل (4L) خارج مدى الفحص الذاتي
+4X4 Switch Out of Self Test Range | range | قراءة مفتاح الدفع الرباعي خارج مدى الفحص الذاتي
+4X4 Initialization Failure | fault | فشل تهيئة نظام الدفع الرباعي
+Transmission [4;#]-Wheel Drive Low Clutch Relay Circuit To Battery | short_bat | تماس مع الموجب في ريليه كلتش الدفع الرباعي الثقيل (4L)
+Transmission [4;#]-Wheel Drive Low Clutch Relay Circuit To Ground | short_gnd | تماس مع الأرضي في ريليه كلتش الدفع الرباعي الثقيل (4L)
+Transmission Transfer Case System Concern[ -] Servicing Required | generic | علبة التوزيع (4x4) تحتاج صيانة
+Transfer Case unable to transition between 2H and 4H | mech | علبة التوزيع لا تنتقل بين 2H و 4H
+Transfer Case unable to transition between 4H and 4L | mech | علبة التوزيع لا تنتقل بين 4H و 4L
+Transfer Case Neutral Indicator Hard Fault Present | fault | عطل ثابت في لمبة الحياد لعلبة التوزيع
+Governor Pressure Not Equal To Target At # # PSI | perf | ضغط الگفرنر لا يطابق المطلوب عند #-# PSI
+Governor Pressure Not Equal To Target At #-# PSI | perf | ضغط الگفرنر لا يطابق المطلوب عند #-# PSI
+Governor Pressure Above # PSI When Request Is # PSI | toohigh | ضغط الگفرنر أعلى من # PSI والمطلوب # PSI
+Governor Pressure Sensor Offset Improper Voltage | range | إزاحة غير صحيحة في جهد حساس ضغط الگفرنر
+Torque Converter Overstressed | hot | محوّل العزم (الكرونة) تعرّض لإجهاد زائد
+Torque Converter Clutch Failed On TCIL Is On | stuck_on | كلتش محوّل العزم عالق على التعشيق
+Torque Converter Clutch System Stuck in Off Position | stuck_off | كلتش محوّل العزم عالق على الفصل
+TFP Valve Position Switch Drive Without Drive Ratio | corr | مفتاح ضغط زيت الگير يعطي D بدون نسبة نقل مطابقة
+TFP Valve Position Switch [Park Neutral;Park/Neutral] With Drive Ratio | corr | مفتاح ضغط زيت الگير يعطي P/N مع وجود نسبة نقل
+TFP Valve Position Switch Reverse With Drive Ratio | corr | مفتاح ضغط زيت الگير يعطي R مع وجود نسبة نقل أمامية
+TFP Valve Position Switch Circuit[/] Transmission #-Wheel Drive Low Indicator Circuit Short To Battery | circuit | خلل في مفتاح ضغط زيت الگير (TFP) أو تماس في لمبة الدفع الرباعي (4L)
+TFT Sensor In Range Failure High | high | قراءة حساس حرارة زيت الگير مرتفعة وغير منطقية
+TFT Sensor In Range Failure Low Value | low | قراءة حساس حرارة زيت الگير منخفضة وغير منطقية
+TFT Sensor Out Of Self Test Range | range | قراءة حساس حرارة زيت الگير خارج مدى الفحص الذاتي
+Transmission Temperature Sensor Circuit Open or Shorted to Pwr or Gnd | open | قطع أو تماس في دائرة حساس حرارة الگير
+TCM To ECM Torque Reduction Circuit[ Malfunction] | circuit | خلل في إشارة تخفيض العزم بين كمبيوتر الگير وكمبيوتر المحرك
+Torque Reduction Signal Circuit Desired By TCM | circuit | خلل في إشارة تخفيض العزم المطلوبة من كمبيوتر الگير
+TCM To PCM MIL Request Signal Circuit Fault | circuit | خلل في إشارة طلب لمبة الفحص من كمبيوتر الگير
+Transmission Control Module Stack Overrun | internal | خطأ برمجي داخل كمبيوتر ناقل الحركة
+Transmission Control Module Loop | internal | خطأ برمجي متكرر داخل كمبيوتر ناقل الحركة
+Transmission Control Module Self Test | internal | فشل الفحص الذاتي لكمبيوتر ناقل الحركة
+Transmission Control Unit Self-Check | internal | فشل الفحص الذاتي لكمبيوتر ناقل الحركة
+SSA Inductive Signature Malfunction | circuit | إشارة ملف سولينويد التبديل A غير طبيعية
+SSB Inductive Signature Malfunction | circuit | إشارة ملف سولينويد التبديل B غير طبيعية
+SSC Inductive Signature Malfunction | circuit | إشارة ملف سولينويد التبديل C غير طبيعية
+SSD Inductive Signature Malfunction | circuit | إشارة ملف سولينويد التبديل D غير طبيعية
+Coast Clutch Solenoid Inductive Signature Malfunction | circuit | إشارة ملف سولينويد كلتش التخفيف غير طبيعية
+A/T To A/T Codification | generic | ترميز نوع الگير غير صحيح
+Park Neutral Position Switch Stuck In Park Or In Gear | stuck | مفتاح وضع P/N عالق على الوقوف أو على سرعة
+Park Neutral Position Switch Malfunction Only For A/T | circuit | خلل في مفتاح وضع P/N (للگير الأوتوماتيك فقط)
+[Park Neutral;Park/Neutral] Position[ (PNP); PNP;] Switch Circuit Engine Torque Signal Circuit | circuit | خلل في مفتاح وضع P/N أو إشارة عزم المحرك
+Neutral Position Switch Circuit Low AT Vehicles | low | إشارة منخفضة في مفتاح وضع الحياد (گير أوتوماتيك)
+Neutral Position Switch Circuit MT Model | circuit | خلل في مفتاح وضع الحياد (گير عادي)
+Neutral Position Switch Circuit Malfunction [M/T;A/T] | circuit | خلل في مفتاح وضع الحياد
+Clutch Pedal Switch MT Or A/T Switch Circuit Fault | circuit | خلل في مفتاح دواسة الكلتش أو مفتاح الگير
+Kickdown Relay Hold Circuit Fault | circuit | خلل في دائرة تثبيت ريليه الكيك داون
+Kickdown Relay Pull[ -] In Circuit Fault | circuit | خلل في دائرة سحب ريليه الكيك داون
+No Vehicle Speed Signal to TCM | nosig | لا تصل إشارة سرعة السيارة إلى كمبيوتر الگير
+Throttle Position Sensor Circuit Open To Transmission Control Module | open | قطع في إشارة حساس الثروتل إلى كمبيوتر الگير
+Throttle Position Sensor Circuit Shorted To Transmission Control Module | short | تماس في إشارة حساس الثروتل إلى كمبيوتر الگير
+Throttle Position Input Circuit To TCM | circuit | خلل في إشارة الثروتل إلى كمبيوتر الگير
+Throttle Position Sensor Circuit[ Malfunction] AT | circuit | خلل في إشارة حساس الثروتل للگير الأوتوماتيك
+Output Speed Sensor # Circuit RPM Too High | toohigh | قراءة حساس سرعة الخروج # أعلى من الحد
+AT Drive Range Signal Circuit Fault | circuit | خلل في إشارة وضعية القيادة للگير الأوتوماتيك
+PCM Engine Coolant Temperature Level Signal To TCM Circuit Fault | circuit | خلل في إشارة حرارة المحرك إلى كمبيوتر الگير
+Engine Torque Delivered To TCM Signal | circuit | خلل في إشارة عزم المحرك إلى كمبيوتر الگير
+Delivered Torque Circuit Fault | circuit | خلل في إشارة العزم الفعلي
+PC Solenoid Power Circuit Low | low | تغذية سولينويد التحكم بالضغط منخفضة
+Pressure Solenoid Control System Incorrect Current | range | تيار غير صحيح في سولينويد ضغط الگير
+TMA [Or;or] TMB Signal Line Fault | circuit | خلل في خط إشارة TMA أو TMB
+TCS PWM Circuit No Frequency | nosig | لا توجد إشارة PWM من مانع الانزلاق
+Low A/C Cycling Period | perf | دورة تشغيل كمبروسر المكيّف قصيرة
+
+# --- misfire, ignition, IC
+Misfire Cylinder # With Fuel Cut-off | misfire | تفويت اشتعال في السلندر # مع قطع الوقود عنه
+Misfire During Start Cylinder # | misfire | تفويت اشتعال في السلندر # أثناء التشغيل
+Multiple Cylinder Misfire During Start | misfire | تفويت اشتعال في أكثر من سلندر أثناء التشغيل
+Multiple Cylinder Misfire With Fuel Cut-off | misfire | تفويت اشتعال في أكثر من سلندر مع قطع الوقود
+Misfire Detected Fuel Level Too Low | misfire | تفويت اشتعال بسبب انخفاض مستوى الوقود
+Misfire Detected No Communication with Brake Control Module | misfire | تفويت اشتعال مع انقطاع الاتصال بكمبيوتر الفرامل
+Misfire Detected[ -] Rough Road Data Not Available | misfire | تفويت اشتعال وبيانات الطريق الوعر غير متوفرة
+Misfire Detection Monitor | misfire | خلل في مراقبة تفويت الاشتعال
+Misfire Detection Monitor Not Enabled | generic | مراقبة تفويت الاشتعال غير مفعّلة
+Misfire Monitor AICE Chip Fault | internal | عطل في شريحة مراقبة الاشتعال داخل الكمبيوتر
+Misfire Monitor Disabled Unable to Learn Trigger Wheel Profile | calib | مراقبة الاشتعال متوقفة - لم يتعلّم الكمبيوتر ترس الكرنك
+Misfire Rate Catalyst Damage Fault | misfire | تفويت اشتعال شديد قد يتلف الكتلايزر
+Misfire Rate Catalyst Damage Fault - | misfire | تفويت اشتعال شديد قد يتلف الكتلايزر
+Misfire Rate Exceeds Emissions | misfire | تفويت اشتعال أعلى من حد الانبعاثات
+Persistent Misfire | misfire | تفويت اشتعال مستمر
+EATX RPM Pulse Generator Signal For Misfire Detection | circuit | خلل في إشارة سرعة الگير لكشف تفويت الاشتعال
+IC Output High[/; ]Pulse Detected When Grounded Cylinder # | high | نبضة إشعال مرتفعة عند تأريض السلندر #
+IC Cylinder # Not Toggling After Enable | nosig | إشارة إشعال السلندر # لا تتغير بعد التفعيل
+IC Circuit High | high | إشارة مرتفعة في دائرة التحكم بالإشعال (IC)
+IC Circuit Low | low | إشارة منخفضة في دائرة التحكم بالإشعال (IC)
+IC Module 4X [Ref;Reference] Circuit Intermittent[,] No Pulses | nosig | إشارة 4X من وحدة الإشعال متقطعة أو مفقودة
+IC Module 4X Reference Circuit[,] Too Many Pulses | erratic | إشارة 4X من وحدة الإشعال: نبضات زائدة
+IC Module CAM Pulse To 4X Reference Pulse Comparison | corr | عدم تطابق بين نبضة الكامة ونبضة 4X في وحدة الإشعال
+24X Reference Circuit High | high | إشارة 24X لحساس الكرنك مرتفعة
+24X Reference Circuit Low Frequency | low | إشارة 24X لحساس الكرنك منخفضة التردد
+3X Reference Circuit | circuit | خلل في إشارة 3X لحساس الكرنك
+Igniter Circuit Malfunction # | circuit | خلل في دائرة وحدة الإشعال (الإگنيتر) #
+Igniter Circuit Malfunction[ Or #] | circuit | خلل في دائرة وحدة الإشعال (الإگنيتر)
+Ignition Coil[ -] Cylinder #[ -] Early Activation Fault | timing | كويل السلندر # يشتغل قبل وقته
+Ignition Coil Cylinder # No Activation | nosig | كويل السلندر # لا يشتغل
+Crankshaft Position (CKP)/Ignition Coil - Cylinder # - Early Activation Fault | timing | خلل في إشارة الكرنك أو كويل السلندر # يشتغل قبل وقته
+Ignition Control Circuit Group @ | circuit | خلل في دائرة التحكم بالإشعال - المجموعة @
+Ignition System Failure Group # | fault | عطل في نظام الإشعال - المجموعة #
+Ignition Switch Start Circuit[ Fault] | circuit | خلل في دائرة إشارة السلف من السويچ
+Ignition Switch Illegal Input Code | range | السويچ يعطي إشارة غير صحيحة
+Ignition Diagnostic Monitor Pulsewidth Not Defined | range | نبضة مراقبة الإشعال (IDM) غير معروفة
+Ignition Diagnostic Monitor Signal Lost To PCM Or Out Of Range | nosig | إشارة مراقبة الإشعال (IDM) مفقودة أو خارج النطاق
+Loss of Ignition Diagnostic Module Input to PCM | nosig | فقدان إشارة وحدة مراقبة الإشعال إلى كمبيوتر المحرك
+SPOUT Signal Lost To Powertrain Control Module Or Out Of Range | nosig | إشارة توقيت الإشعال (SPOUT) مفقودة أو خارج النطاق
+IDM Input Circuit Malfunction/ Ignition Coil Control Circuit High | circuit | خلل في إشارة IDM أو ارتفاع إشارة التحكم بالكويل
+EI System Or Ignition Control Missing | nosig | إشارة نظام الإشعال الإلكتروني (EI) مفقودة
+Electronic Ignition System Fault Line | circuit | خلل في خط أعطال نظام الإشعال الإلكتروني
+Spark Plug Voltage Detection Circuit Malfunction Front Bank | circuit | خلل في دائرة كشف جهد البلكات (الجهة الأمامية)
+Spark Plug Voltage Detection Circuit Malfunction Rear Bank | circuit | خلل في دائرة كشف جهد البلكات (الجهة الخلفية)
+Spark Plug Voltage Detection Module Reset Circuit Malfunction Front Bank | circuit | خلل في دائرة تصفير وحدة كشف جهد البلكات (الأمامية)
+Spark Plug Voltage Detection Module Reset Circuit Malfunction Rear Bank | circuit | خلل في دائرة تصفير وحدة كشف جهد البلكات (الخلفية)
+DI Low Resolution Circuit | circuit | خلل في إشارة الإشعال منخفضة الدقة
+Insufficient [RPM;RMP] Increase During Spark Test | perf | زيادة الدورات غير كافية أثناء فحص الشرارة
+Octane Adjust Shorting Bar Out Or Circuit Open | open | وصلة ضبط الأوكتان مرفوعة أو الدائرة مقطوعة
+Octane Adjust Pin Out Of Self Test Range | range | قراءة دائرة ضبط الأوكتان خارج مدى الفحص الذاتي
+Control Module Self Test Knock Control Test Pulse | internal | فشل فحص نبضة التحكم بالنوك داخل الكمبيوتر
+Control Module Self-test Knock Control Baseline Test | internal | فشل الفحص الأساسي للتحكم بالنوك داخل الكمبيوتر
+Knock Sensor Control Zero Test | internal | فشل فحص الصفر لدائرة حساس النوك
+Powertrain Control Module ECM CPU Knock Sensor Circuit | circuit | خلل في دائرة حساس النوك داخل كمبيوتر المحرك
+
+# --- injectors, fuel
+Cylinder # High To Low Side Open | open | قطع بين طرفي بخاخ السلندر #
+Cylinder # High To Low Side Short | short | تماس بين طرفي بخاخ السلندر #
+Injector Circuit Open / Shorted - Cylinder # | open | قطع أو تماس في دائرة بخاخ السلندر #
+Injector Circuit Cylinder # Intermittent | erratic | إشارة متقطعة في دائرة بخاخ السلندر #
+Injector Circuit[ /] IDM Codes Detected | circuit | كودات أعطال بخاخات مسجّلة في وحدة IDM
+Injector Circuit[ /] IDM Codes Not Updated | generic | كودات البخاخات في وحدة IDM غير محدّثة
+Injector Control Pressure Above Expected Level | toohigh | ضغط التحكم بالبخاخات أعلى من المتوقع
+Injector Control Pressure Not Detected During Crank | toolow | لا يوجد ضغط للبخاخات أثناء تدوير السلف
+Injector Control Pressure Sensor Above[ /] Below Desired | range | ضغط التحكم بالبخاخات أعلى أو أقل من المطلوب
+Aborted KOER[ -] ICP Failure | toolow | توقف الفحص الذاتي بسبب خلل في ضغط البخاخات (ICP)
+Injector High Side Open[ -]/Target idle not reached | open | قطع في الطرف الموجب للبخاخات أو الخمول لم يصل المطلوب
+Injector High Side Open Target Idle Not Reached | open | قطع في الطرف الموجب للبخاخات أو الخمول لم يصل المطلوب
+Injector High Side Short To Ground Or VBATT[ -] | short | تماس في الطرف الموجب للبخاخات (مع الأرضي أو الموجب)
+Injector High Sides Shorted Together | short | تماس بين الأطراف الموجبة للبخاخات
+Injectors Wired Incorrectly | incompat | أسلاك البخاخات مركّبة بشكل غير صحيح
+Multi-faults[ -][ -] With Low Side Shorts | short | أكثر من عطل مع تماس في الطرف السالب للبخاخات
+Power Stage Group @ | circuit | خلل في مرحلة تشغيل البخاخات - المجموعة @
+Unused Power Stage @ | circuit | خلل في مرحلة تشغيل غير مستخدمة @ داخل الكمبيوتر
+Fuel Pulse In Range But Higher Than Expected | toohigh | نبضة الوقود أعلى من المتوقع
+Fuel Pulse In Range But Lower Than Expected | toolow | نبضة الوقود أقل من المتوقع
+Fuel Delivery System Malfunction[ -] High | toohigh | خلل في نظام تزويد الوقود - قيمة مرتفعة
+Fuel Delivery System Malfunction[ -] Low | toolow | خلل في نظام تزويد الوقود - قيمة منخفضة
+Fuel Pump Relay Electrical Circuit Malfunction | circuit | خلل كهربائي في دائرة ريليه مضخة الوقود
+High Speed Fuel Pump Relay Activated | generic | ريليه السرعة العالية لمضخة الوقود اشتغل
+Fuel Pump Driver Module [Off-Line;Off Line] | lost | وحدة تشغيل مضخة الوقود لا تستجيب
+Fuel Pump Control Out Range | range | التحكم بمضخة الوقود خارج النطاق
+Fuel Pump Low Speed Malfunction | circuit | خلل في السرعة المنخفضة لمضخة الوقود
+Fuel Pump Secondary Circuit Low, High Speed | low | إشارة منخفضة في الدائرة الثانوية لمضخة الوقود (السرعة العالية)
+Open Power to Fuel Pump Circuit | open | قطع في تغذية مضخة الوقود
+Second Fuel Pump Faulty or Ground Fault | fault | مضخة الوقود الثانية معطوبة أو الأرضي مقطوع
+Fuel Rail Sensor In-Range High Failure | high | قراءة حساس مسطرة الوقود مرتفعة وغير منطقية
+Fuel Rail Sensor In-Range Low Failure | low | قراءة حساس مسطرة الوقود منخفضة وغير منطقية
+FTS High[ -] Fuel Pump Temperature Sensor High | high | قراءة حساس حرارة مضخة الوقود مرتفعة
+FTS Low[ -] Fuel Pump Temperature Sensor Low | low | قراءة حساس حرارة مضخة الوقود منخفضة
+FPTDR Signal Line Failure | circuit | خلل في خط إشارة FPTDR لمضخة الوقود
+Fuel Level Sensor Circuit Ground Signal | circuit | خلل في أرضي عوامة الوقود
+Fuel Level Sensor @ Intermittent/Bypass Line Monitor | erratic | إشارة متقطعة من عوامة الوقود @ أو خلل في الخط الجانبي
+Fuel Tank Sending Unit Open Or Short[ 1.8L] | open | قطع أو تماس في عوامة خزان الوقود
+Fuel Consumption Signal Electrical Fault In Circuit | circuit | خلل كهربائي في إشارة استهلاك الوقود
+Fuel Injection Pump CKP Sensor Does Not Agree With ECM CKP Sensor | corr | حساس مضخة الديزل لا يطابق حساس الكرنك
+Fuel Injection Pump Controller Always On | stuck_on | متحكّم مضخة الحقن شغّال بشكل دائم
+Fuel Injection Air Control Valve Circuit Flow Too Low | noflow | تدفق ضعيف في صمام هواء الحقن
+Pump Rotor Control Underfueling | toolow | روتور مضخة الديزل يعطي وقوداً أقل من المطلوب
+No Temperature Rise Seen From Fuel Heaters | perf | سخّانات الوقود لا ترفع الحرارة
+Unable to Achieve Self-Test Function Or SCP Error | generic | تعذّر إكمال الفحص الذاتي أو خطأ في شبكة SCP
+IFI Control Module N37 Voltage Circuit # | circuit | خلل في جهد وحدة حقن الديزل (N37) رقم #
+IFI Control Module N37 Voltage Or Fuel Metering Actuator Y231K1 Or Fuel Rack Position Sensor Y2311 | circuit | خلل في وحدة حقن الديزل أو مشغّل الكمية أو حساس المسطرة
+CKP Sensor IFI | circuit | خلل في حساس الكرنك لنظام حقن الديزل
+FTS High | high | قراءة حساس حرارة الوقود مرتفعة
+
+# --- fuel trim, mixture
+Fuel Control Shifted Lean[ FAOSC] | lean | تصحيح الوقود مال إلى الخليط الفقير
+Fuel Control Shifted Rich[ FAOSC] | rich | تصحيح الوقود مال إلى الخليط الغني
+Fuel Control Mixture Lean | lean | خليط الوقود فقير
+Fuel Control Mixture Rich | rich | خليط الوقود غني
+System Lean | lean | الخليط فقير
+Long Term Fuel Trim Range # Lower Lean Limit Exceeded | lean | تصحيح الوقود طويل الأمد (المدى #) تجاوز الحد الأدنى
+Long Term Fuel Trim Range # Upper Rich Limit Exceeded | rich | تصحيح الوقود طويل الأمد (المدى #) تجاوز الحد الأعلى
+Long Term Fuel Trim Add [Air;Fuel] System Too Lean | lean | تصحيح الوقود طويل الأمد: الخليط فقير أكثر من اللازم
+Long Term Fuel Trim Add [Air;Fuel] System Too Rich | rich | تصحيح الوقود طويل الأمد: الخليط غني أكثر من اللازم
+Long Term Fuel Trim [Adaptive;Multiplicative] Air System High | toohigh | تصحيح الوقود طويل الأمد مرتفع
+Long Term Fuel Trim [Adaptive;Multiplicative] Air System Low | toolow | تصحيح الوقود طويل الأمد منخفض
+Long Term Fuel Trim Too Lean Banks # And # ([AMFR;FMFR]) | lean | تصحيح الوقود طويل الأمد فقير جداً في البنكين # و#
+Long Term Fuel Trim Too Rich Banks # And # ([AMFR;FMFR]) | rich | تصحيح الوقود طويل الأمد غني جداً في البنكين # و#
+Long Term Fuel Trim Too Lean ([AMFR;FMFR]) | lean | تصحيح الوقود طويل الأمد فقير جداً
+Long Term Fuel Trim Too Rich ([AMFR;FMFR]) | rich | تصحيح الوقود طويل الأمد غني جداً
+System Too Lean ([Lean Fuel Fault;Suspect HO2S]) | lean | الخليط فقير أكثر من اللازم في البنكين
+System Too Rich ([Rich Fuel Fault;Suspect HO2S]) | rich | الخليط غني أكثر من اللازم في البنكين
+Fuel Trim Adaptation Additive Per Ignition High | toohigh | تكيّف تصحيح الوقود لكل شرارة مرتفع
+Fuel Trim Adaptation Additive Per Ignition Low | toolow | تكيّف تصحيح الوقود لكل شرارة منخفض
+Fuel Trim Different Injection Times | corr | فرق في أزمنة الحقن بين البنكين
+Fuel System Lean During Acceleration | lean | الخليط فقير أثناء التسارع
+Lean Operation At Wide Open Throttle | lean | الخليط فقير عند ضغط البنزين بالكامل
+
+# --- oxygen sensors
+HO2S Circuit Low Variance | noact | تغيّر إشارة حساس الأوكسجين ضعيف
+HO2S Not Switching Fuel Control Limit Reached | noact | حساس الأوكسجين لا يتبدّل وتصحيح الوقود وصل الحد
+HO2S Signal Above 0.45v AF Ratio Too Rich | rich | إشارة حساس الأوكسجين أعلى من 0.45 فولت (خليط غني)
+HO2S Signal Below 0.45v AF Ratio Too Lean | lean | إشارة حساس الأوكسجين أقل من 0.45 فولت (خليط فقير)
+HO2S Rich Or High Voltage | rich | حساس الأوكسجين يقرأ خليط غني أو جهد مرتفع
+HO2S Lean[ System] Or Low Voltage | lean | حساس الأوكسجين يقرأ خليط فقير أو جهد منخفض
+HO2S Circuit Fixed | noact | إشارة حساس الأوكسجين ثابتة لا تتغير
+HO2S Cross Counts | noact | عدد تبدّلات حساس الأوكسجين غير طبيعي
+HO2S Lean Average | lean | معدل قراءة حساس الأوكسجين فقير
+HO2S Rich Average | rich | معدل قراءة حساس الأوكسجين غني
+HO2S Average Voltage Level | range | معدل جهد حساس الأوكسجين غير طبيعي
+HO2S Circuit Voltage Stuck At Mid-Range | noact | جهد حساس الأوكسجين ثابت بالمنتصف
+HO2S Insufficient Switching[ Sensor #] | noact | تبدّل إشارة حساس الأوكسجين غير كافٍ
+HO2S Heater Circuit VS+ Fault | circuit | خلل في تغذية سخّان حساس الأوكسجين (VS+)
+HO2S Label Circuit High Fault | high | إشارة مرتفعة في دائرة تعريف حساس الأوكسجين
+HO2S Label Circuit Low Fault | low | إشارة منخفضة في دائرة تعريف حساس الأوكسجين
+HO2S Heater Current Monitor Control Circuit Sensors # | circuit | خلل في مراقبة تيار سخّان حساس الأوكسجين #
+HO2S Heater Warm Up Control Circuit Sensors # | circuit | خلل في التحكم بتسخين حساس الأوكسجين #
+HO2S Signals Swapped In Key On Engine Running Self Test | corr | أسلاك حساسات الأوكسجين متبدّلة (الفحص الذاتي)
+HO2S Heater Not On During Key On Engine Running Self Test | circuit | سخّان حساس الأوكسجين لا يشتغل أثناء الفحص الذاتي
+Lack Of HO2S [Switches;Switch][ -] Sensor Indicates Lean | lean | حساس الأوكسجين لا يتبدّل ويقرأ خليط فقير
+Lack Of HO2S [Switches;Switch][ -] Sensor Indicates Rich | rich | حساس الأوكسجين لا يتبدّل ويقرأ خليط غني
+Lack Of HO2S Switch[ -] Adaptive Fuel At Limit | noact | حساس الأوكسجين لا يتبدّل وتصحيح الوقود وصل الحد
+Lack of Downstream HO2S Switch Sensor Indicates Lean | lean | حساس الأوكسجين الخلفي لا يتبدّل ويقرأ خليط فقير
+Lack of Downstream HO2S Switch Sensor Indicates Rich | rich | حساس الأوكسجين الخلفي لا يتبدّل ويقرأ خليط غني
+Lack of Upstream HO2S Switch Adaptive Fuel Limit | noact | حساس الأوكسجين الأمامي لا يتبدّل وتصحيح الوقود وصل الحد
+Lack of Upstream HO2S Switch Sensor Indicates Lean | lean | حساس الأوكسجين الأمامي لا يتبدّل ويقرأ خليط فقير
+Lack of Upstream HO2S Switch Sensor Indicates Rich | rich | حساس الأوكسجين الأمامي لا يتبدّل ويقرأ خليط غني
+Downstream [HO2S;HO2S Sensors;Heated O2 Sensors;HO2S Signals] [Swapped;Reversed] | corr | أسلاك حساسات الأوكسجين الخلفية متبدّلة
+Upstream [HO2S;HO2S Sensors;Heated O2 Sensors;HO2S Signals] [Swapped;Reversed] | corr | أسلاك حساسات الأوكسجين الأمامية متبدّلة
+Exhaust Not Warm[ Enough;,] Downstream O2 Sensor[ Not Tested] | generic | العادم لم يسخن كفاية لفحص حساس الأوكسجين الخلفي
+O2 Sensor Open Circuit During Coast Down Fuel Cut-off | open | قطع في حساس الأوكسجين (ظهر عند رفع القدم عن البنزين)
+O2 Sensor[ Circuit] Voltage Too Low/Air Leak | low | جهد حساس الأوكسجين منخفض أو تسرّب هواء بالعادم
+O2 Sensor Heater Circuit Voltage Too Low/Air Leak | low | جهد سخّان حساس الأوكسجين منخفض أو تسرّب هواء
+O2 Sensor Heater Circuit Low Resistance Fault # | circuit | مقاومة سخّان حساس الأوكسجين # منخفضة
+O2 Sensor Heater Circuit Open, [HArdware;Hardware;Inferred] Fault | open | قطع في دائرة سخّان حساس الأوكسجين
+O2 Sensor Heater Circuit Shorted, Hardware Fault | short | تماس في دائرة سخّان حساس الأوكسجين
+O2 Sensor Heater Circuit Signal Intermittent | erratic | إشارة متقطعة في سخّان حساس الأوكسجين
+Front O2 Sensor Circuit Malfunction Open Circuit | open | قطع في دائرة حساس الأوكسجين الأمامي
+Front O2 Sensor Circuit Malfunction Circuit Short | short | تماس في دائرة حساس الأوكسجين الأمامي
+Linear O2 Sensor Reference Voltage Incorrect Signal | range | الجهد المرجعي لحساس الأوكسجين العريض غير صحيح
+Heated Catalyst Battery Disconnecting Switch Plausibility | range | مفتاح فصل بطارية الكتلايزر المسخّن غير منطقي
+Heated Catalyst Battery Temperature Sensor # or # Plausibility | range | قراءة غير منطقية من حساس حرارة بطارية الكتلايزر المسخّن
+Heated Catalyst Battery Voltage or Current Too Low During Heating | toolow | جهد أو تيار بطارية الكتلايزر المسخّن منخفض أثناء التسخين
+Heated Catalyst Comparison Battery Voltages of Power Switches Plausibility | corr | عدم تطابق جهود مفاتيح الكتلايزر المسخّن
+Heated Catalyst Current Too High During Heating | overload | تيار الكتلايزر المسخّن مرتفع أثناء التسخين
+Heated Catalyst Gate Voltage Signal Low | low | إشارة منخفضة لجهد بوابة الكتلايزر المسخّن
+Heated Catalyst Internal Control Module Checksum ROM Error | internal | خطأ في ذاكرة وحدة الكتلايزر المسخّن
+Catalytic Converter Overheat Detected | hot | ارتفاع حرارة الكتلايزر أكثر من الحد
+Catalyst Damage | eff | خطر تلف الكتلايزر
+High Exhaust Temperature Detected | hot | حرارة العادم مرتفعة
+Fire Due To Increased Exhaust Temperature | hot | خطر احتراق بسبب ارتفاع حرارة العادم
+
+# --- throttle, pedal, idle
+Throttle Position (TP) Sensor #[ ;-;- ]# Correlation | corr | عدم تطابق بين حساسي الثروتل # و#
+Throttle Position Sensor #[ ;-;- ]# Correlation | corr | عدم تطابق بين حساسي الثروتل # و#
+Throttle Position TP Sensor #-# Correlation | corr | عدم تطابق بين حساسي الثروتل # و#
+Accelerator Pedal Position Sensor #-# Performance | corr | عدم تطابق بين حساسي دواسة البنزين # و#
+Acceleration Position Sensor Conflict | corr | تعارض بين إشارات حساس دواسة البنزين
+Pedal Position Sensor Double Error | fault | خلل مزدوج في حساس دواسة البنزين
+Pedal Position Sensor Potentiometer Supply Channel # Electrical | circuit | خلل كهربائي في تغذية حساس الدواسة (القناة #)
+Pedal Correlation [PDS1;PDS2] and [HPDS;LPDS High;LPDS Low;PDS2] | corr | عدم تطابق بين إشارات حساسات دواسة البنزين
+Throttle Pedal Position Sensor @ Circuit Error Message From Engine Control | invalid | خطأ في إشارة حساس الدواسة @ القادمة من كمبيوتر المحرك
+Closed Throttle Position Does Not Close Open Circuit | open | مفتاح الخمول في الثروتل لا يغلق (قطع بالدائرة)
+Closed Throttle Position Switch Does Not Open Short To Ground | short_gnd | مفتاح الخمول في الثروتل لا يفتح (تماس مع الأرضي)
+Throttle Position Sensor In Range But Higher Than Expected | toohigh | قراءة حساس الثروتل أعلى من المتوقع
+Throttle Position Sensor In Range But Lower Than Expected | toolow | قراءة حساس الثروتل أقل من المتوقع
+Throttle Position Sensor Inconsistent with Mass Air Flow Sensor | corr | قراءة حساس الثروتل لا تطابق حساس الهواء MAF
+Throttle Position Sensor Signal Not Consistent With Mass Air Flow Signal | corr | إشارة حساس الثروتل لا تطابق إشارة الهواء MAF
+Mass Air Flow Sensor Signal Inconsistent With Throttle Position Sensor | corr | إشارة حساس الهواء MAF لا تطابق حساس الثروتل
+Mass Air Flow Sensor Signal Inconsistent With Engine Speed | corr | إشارة حساس الهواء MAF لا تطابق دورات المحرك
+Throttle Position Sensor PWM Signal High | high | إشارة PWM لحساس الثروتل مرتفعة
+Throttle Position Sensor PWM Signal Low | low | إشارة PWM لحساس الثروتل منخفضة
+Throttle Body Service Required | generic | جسم الثروتل يحتاج تنظيف أو صيانة
+Throttle Target Malfunction # | perf | الثروتل لا يصل إلى الوضع المطلوب (#)
+Throttle Control Detected ETB Malfunction | fault | عطل في جسم الثروتل الإلكتروني (ETB)
+Throttle Control Unit Detected Loss of Return Spring | mech | سبرنگ إرجاع الثروتل لا يعمل
+Throttle Control Unit Modulated Command Malfunction | circuit | خلل في أمر التحكم بالثروتل
+Throttle Control Unit Unable To Control Desired Throttle Angle | perf | وحدة الثروتل لا تستطيع ضبط الزاوية المطلوبة
+TCU Unable To Control Desired Throttle Angle | perf | وحدة الثروتل لا تستطيع ضبط الزاوية المطلوبة
+TCU Detected IPE Circuit Malfunction | circuit | وحدة الثروتل كشفت خللاً في دائرة إشارة الموضع (IPE)
+Throttle Valve Adaptation Adaptation Condition Not Met | calib | معايرة الثروتل: الشروط غير مكتملة
+Throttle Valve Adaptation Limp Home Position | calib | معايرة الثروتل: خلل في وضع الطوارئ
+Throttle Valve Adaptation Lower Mechanical Stop Not Adapted | calib | معايرة الثروتل: لم يُحفظ الحد الأدنى
+Throttle Valve Adaptation Spring Test Failed | mech | معايرة الثروتل: فشل فحص السبرنگ
+Throttle Valve Mechanically Stuck | stuck | صمام الثروتل عالق ميكانيكياً
+Throttle Valve Position Control Throttle Stuck Permanently | stuck | الثروتل عالق بشكل دائم
+Throttle Valve Position Control Throttle Stuck Temporarily | stuck | الثروتل عالق بشكل مؤقت
+Electronic Throttle Control Throttle Return | mech | خلل في رجوع الثروتل الإلكتروني (ETC)
+Electronic Throttle Module Low Volts Communication Disable | low | وحدة الثروتل: جهد منخفض وانقطاع الاتصال
+Electronic Throttle Monitor Cruise Disable | generic | مراقبة الثروتل أوقفت مثبّت السرعة
+Electronic Throttle Monitor Data Available | generic | توجد بيانات محفوظة في مراقبة الثروتل الإلكتروني
+Electronic Throttle Monitor PCM Override | generic | الكمبيوتر تدخّل بالتحكم بالثروتل
+ETC In Power Limiting Mode | generic | الثروتل الإلكتروني في وضع تحديد القوة
+ETC Power Less Than Demand | perf | قوة المحرك أقل من المطلوب من الدواسة
+ECM Malfunction ETCS Circuit | internal | خلل في دائرة الثروتل الإلكتروني داخل الكمبيوتر
+TP [Controlled;Electric;Mechanical;Output;(Electric);(Mechanical)] Circuit[ Malfunction] | circuit | خلل في إشارة موضع الثروتل
+TP Sensor Learn Not Complete | calib | معايرة حساس الثروتل غير مكتملة
+TP Sensor Learned CI[,] Throttle Angle Out Of Range | calib | زاوية الخمول المحفوظة لحساس الثروتل خارج النطاق
+TP Signal From ECM | circuit | خلل في إشارة الثروتل من كمبيوتر المحرك
+Invalid Test[ -] Accelerator Pedal Movement | generic | الفحص غير صالح: تحركت دواسة البنزين أثناءه
+Invalid Test,throttle not depressed | generic | الفحص غير صالح: لم تُضغط دواسة البنزين
+Target Idle[ Speed] Not Reached | perf | الخمول لم يصل إلى السرعة المطلوبة
+Idle Air Control [Over Speed;Overspeed] Error | toohigh | دورات الخمول أعلى من المطلوب
+Idle Air Control [Under Speed;Underspeed] Error | toolow | دورات الخمول أقل من المطلوب
+Idle Air Control System [At;at] Adaptive Clip | toohigh | التحكم بهواء الخمول وصل إلى حد التكيّف
+IAC System High RPM | toohigh | دورات الخمول عالية
+IAC System Low RPM | toolow | دورات الخمول منخفضة
+IAC Monitor Disabled by PSP Switch Failed On | generic | فحص الخمول متوقف بسبب مفتاح ضغط المقود
+Idle Control System Malfunction Fail Safe | fault | خلل في نظام الخمول (وضع الأمان)
+Idle Select Signal Invalid | invalid | إشارة اختيار الخمول غير صحيحة
+Idle Speed Control Throttle Position Low Voltage During Adaptation | calib | معايرة الخمول: جهد البطارية منخفض أثناء المعايرة
+Idle Speed Control Throttle Position Lower Limit Not Obtained | calib | معايرة الخمول: الثروتل لم يصل إلى الحد الأدنى
+Idle Speed Control Throttle Position Missing Adaptation Conditions | calib | معايرة الخمول: الشروط غير مكتملة
+Idle Speed Control Valve Closing Solenoid Control Circuit High Or Low | circuit | خلل في دائرة سولينويد الإغلاق لصمام الخمول
+Idle Speed Intervention Circuit Error Message From Engine Control | invalid | خطأ في إشارة رفع الخمول القادمة من كمبيوتر المحرك
+Idle System Learned Value Lower Limit Attained | toolow | القيمة المتعلَّمة للخمول وصلت الحد الأدنى
+Idle System Learned Value Upper Limit Attained | toohigh | القيمة المتعلَّمة للخمول وصلت الحد الأعلى
+
+# --- air, vacuum
+Manifold Absolute Pressure Sensor Circuit Power Supply Malfunction | circuit | خلل في تغذية حساس ضغط السحب (MAP)
+Mass Or Volume Air Flow Circuit Power Supply Malfunction | circuit | خلل في تغذية حساس الهواء (MAF)
+Mass Air Flow Sensor Circuit Ground | circuit | خلل في أرضي حساس الهواء (MAF)
+MAF Sensor In Range But Higher Than Expected | toohigh | قراءة حساس الهواء MAF أعلى من المتوقع
+MAF Sensor In Range But Lower Than Expected | toolow | قراءة حساس الهواء MAF أقل من المتوقع
+MAF Sensor Intermittent/ Check of all OBDII Systems Not Complete | erratic | إشارة حساس الهواء MAF متقطعة أو فحص الأنظمة غير مكتمل
+MAF Sensor Out Of Self Test Range./KOER Not Able To Complete KOER Aborted | range | قراءة حساس الهواء MAF خارج مدى الفحص أو الفحص لم يكتمل
+EGI Mini - MAF Failed Open Circuit | open | قطع في دائرة حساس الهواء MAF
+EGI Mini - MAF Failed Out Of Range | range | قراءة حساس الهواء MAF خارج النطاق
+EGI Mini - MAF Failed Circuit Short | short | تماس في دائرة حساس الهواء MAF
+EGI Functionality Test Failed | fault | فشل فحص نظام الحقن (EGI)
+Loss Of 5 Volts To EGR Sensor | low | انقطاع تغذية 5 فولت عن حساس EGR
+Loss Of 5 Volts To MAP Sensor | low | انقطاع تغذية 5 فولت عن حساس MAP
+Loss Of 5 Volts To TP Sensor | low | انقطاع تغذية 5 فولت عن حساس الثروتل
+5 Volt Supply To MAP Sensor[ Too Low; Too High;] | circuit | خلل في تغذية 5 فولت لحساس MAP
+5 Volt Supply To TP Sensor[ Too Low; Too High;] | circuit | خلل في تغذية 5 فولت لحساس الثروتل
+BARO To MAP Sensor Circuit Comparison Too High | corr | فرق كبير بين الضغط الجوي وحساس MAP
+Barometric Manifold Pressure Signal Ratio Out Of Range | corr | نسبة الضغط الجوي إلى ضغط السحب خارج النطاق
+Barometric Pressure Sensor Too Low Or Too High | range | قراءة حساس الضغط الجوي منخفضة أو مرتفعة جداً
+Atmospheric Pressure Sensor In Control Module | internal | خلل في حساس الضغط الجوي داخل الكمبيوتر
+Control Unit Internal Altitude Sensor | internal | خلل في حساس الارتفاع داخل الكمبيوتر
+Control Unit Internal Throttle Control | internal | خلل داخلي في التحكم بالثروتل
+No [Change;Charge] In MAP From Start To Run | noact | إشارة MAP لا تتغير بين التشغيل والدوران
+BBV Sensor Circuit Low Vacuum | low | حساس فاكيوم الفرامل: الفاكيوم ضعيف
+Intake Air Duct Air Leak | leak | تسرّب هواء في مجرى السحب
+Intake Air Volume Too Low With Supercharger On | noflow | حجم الهواء قليل والسوبرتشارجر شغّال
+Intake Air Temperature Sensor Signal Dynamic Chamber Circuit | circuit | خلل في حساس حرارة هواء حجرة السحب
+Intake Manifold Temperature Valve Vacuum Actuator Connection | circuit | خلل في توصيل مشغّل فاكيوم صمام حرارة السحب
+Intake Air Temperature - B Circuit Malfunction[/] Exhaust Gas Recirculation Closed Position Performance | range | خلل في حساس حرارة السحب B أو في وضع إغلاق EGR
+Intake Air Temperature B Circuit Malfunction Exhaust Gas Recirculation Closed Position Performance | range | خلل في حساس حرارة السحب B أو في وضع إغلاق EGR
+Intake Air Temperature Sensor (D/C) Open/Short | open | قطع أو تماس في حساس حرارة هواء السحب
+Intake Manifold Runner Control (Stuck Closed) | stuck_closed | ممرات مجمّع السحب عالقة على الإغلاق
+Intake Manifold Runner Control (Stuck Open) | stuck_open | ممرات مجمّع السحب عالقة على الفتح
+Intake Manifold Runner Control Fault Stuck Closed | stuck_closed | ممرات مجمّع السحب عالقة على الإغلاق
+Intake Manifold Runner Control Fault Stuck Open | stuck_open | ممرات مجمّع السحب عالقة على الفتح
+IMCC Circuit Malfunction[,] Bank @ | circuit | خلل في دائرة التحكم بمجمّع السحب - البنك @
+Tumble Generator Valve # RH Malfunction Stuck Close | stuck_closed | صمام تدوير الهواء (TGV) الأيمن عالق على الإغلاق
+Tumble Generator Valve # RH Malfunction Stuck Open | stuck_open | صمام تدوير الهواء (TGV) الأيمن عالق على الفتح
+Tumble Generator Valve # LH Malfunction Stuck Close | stuck_closed | صمام تدوير الهواء (TGV) الأيسر عالق على الإغلاق
+Tumble Generator Valve # LH Malfunction Stuck Open | stuck_open | صمام تدوير الهواء (TGV) الأيسر عالق على الفتح
+Charge Pressure Negative Deviation | toolow | ضغط التيربو أقل من المطلوب
+Charge Pressure Positive Deviation | toohigh | ضغط التيربو أعلى من المطلوب
+Supercharger System Overboost | toohigh | ضغط السوبرتشارجر أعلى من الحد
+Wastegate Control Solenoid Valve Malfunction Fail Safe | fault | خلل في سولينويد الويستگيت (وضع الأمان)
+Wastegate Control Solenoid Valve Malfunction Low Input | low | إشارة منخفضة في سولينويد الويستگيت
+Excessive Vacuum Leak | leak | تسرّب فاكيوم كبير
+Vacuum Leak Found (IAC Fully Seated) | leak | تسرّب فاكيوم (صمام الخمول مغلق بالكامل)
+Vacuum Leak Found IAC Fully Seated | leak | تسرّب فاكيوم (صمام الخمول مغلق بالكامل)
+Vacuum Leak | leak | تسرّب فاكيوم
+Open Or Shorted Condition Detected In The Baro Read Solenoid Control Circuit | open | قطع أو تماس في سولينويد قراءة الضغط الجوي
+Open Or Shorted Condition Detected In The Clutch Pedal Switch [Over-Ride;Override] Relay Control | open | قطع أو تماس في ريليه تجاوز مفتاح الكلتش
+Open Or Shorted Condition Detected In The Fuel System Relay Control Circuit | open | قطع أو تماس في ريليه نظام الوقود
+Left Engine Mount Solenoid Valve Electrical Fault In Circuit | circuit | خلل كهربائي في سولينويد قاعدة المحرك اليسرى
+Right Engine Mount Solenoid Valve Electrical Fault In Circuit | circuit | خلل كهربائي في سولينويد قاعدة المحرك اليمنى
+Intake Valves For Cylinder Shut-Off Open Circuit | open | قطع في دائرة صمامات سحب إيقاف السلندرات
+Intake Valves For Cylinder Shut-Off Circuit Short To Ground | short_gnd | تماس مع الأرضي في صمامات سحب إيقاف السلندرات
+Intake Valves For Cylinder Shut-Off Short To Battery | short_bat | تماس مع الموجب في صمامات سحب إيقاف السلندرات
+
+# --- EGR, secondary air, EVAP
+EGR Air Intrusion In Exhaust Supply To EGR Valve | leak | دخول هواء في خط العادم المغذي لصمام EGR
+EGR Drive Overcurrent | overload | تيار زائد في دائرة تشغيل EGR
+EGR No Flow Detected | noflow | لا يوجد تدفق في نظام EGR
+No EGR Flow Detected | noflow | لا يوجد تدفق في نظام EGR
+EGR Stepper Motor Malfunction # Circuit[ 1.8L] | circuit | خلل في دائرة محرك EGR الخطوي (#)
+EGR System Flow Out Of Key On Engine Running Self Test Range | noflow | تدفق EGR خارج مدى الفحص الذاتي
+[DPFE Sensor;Differential Pressure Feedback Electronic Sensor] Hoses Reversed | incompat | هوزات حساس DPFE مركّبة بالعكس
+DPFE Sensor Downstream Hose Off Or Plugged | blocked | الهوز الخلفي لحساس DPFE مفصول أو مسدود
+DPFE Sensor Upstream Hose Off Or Plugged | blocked | الهوز الأمامي لحساس DPFE مفصول أو مسدود
+Secondary Air is Not Being Diverted | noflow | الهواء الثانوي لا يتحوّل إلى مساره
+Too Little Secondary Air | noflow | الهواء الثانوي قليل
+Too Much Secondary Air | overflow | الهواء الثانوي زائد
+SAI System Incorrect Downstream Flow Detected | noflow | تدفق غير صحيح في نظام الهواء الثانوي
+Air Pump Circuit Malfunction/ (AIR) System | circuit | خلل في دائرة مضخة الهواء الثانوي
+Port Air Circuit Malfunction/ (AIR) System | circuit | خلل في دائرة الهواء الثانوي
+Secondary Air Injection Pump With Series Resistor Control Circuit Electrical | circuit | خلل كهربائي في مضخة الهواء الثانوي
+ELC System Closure Valve Flow[ Fault] | noflow | تدفق غير صحيح في صمام إغلاق فحص الأبخرة
+Large EVAP Leak | leak | تسرّب كبير في نظام أبخرة الوقود (EVAP)
+Medium EVAP Leak | leak | تسرّب متوسط في نظام أبخرة الوقود (EVAP)
+EVAP Control System Small Leak | leak | تسرّب صغير في نظام أبخرة الوقود (EVAP)
+Evap Emission Control Sys Leak Detected (Gross Leak/No Flow) | leak | تسرّب كبير جداً أو لا يوجد تدفق في نظام الأبخرة (EVAP)
+Substantial Leak or Blockage in Evaporative Emission Control System | leak | تسرّب كبير أو انسداد في نظام أبخرة الوقود
+Evaporative Emission Control System Leak Detected Control Canister System | leak | تسرّب أبخرة من جهة علبة الكربون
+Evaporative Emission Control System Leak Detected Fuel Tank System | leak | تسرّب أبخرة من جهة خزان الوقود
+Inability of Evaporative Emission Control System to Bleed Fuel Tank | blocked | نظام الأبخرة لا يستطيع تنفيس خزان الوقود
+Unable To Bleed[ -] Up [Fuel Tank Vacuum;Vacuum in Tank] | blocked | تعذّر تنفيس فاكيوم خزان الوقود
+Unable To Pull Vacuum In Tank | leak | تعذّر تكوين فاكيوم في خزان الوقود
+EVAP Canister Vent Control Valve Closed | stuck_closed | صمام تهوية علبة الكربون مغلق
+EVAP Emission Control System LDP Clamped Tube Detected | blocked | أنبوب مضغوط (مخنوق) في مضخة فحص الأبخرة
+Leakage Diagnostic Pump Clamped Tube | blocked | أنبوب مضغوط (مخنوق) في مضخة فحص الأبخرة
+Evap Leak Monitor Pinched Hose[ Detected] | blocked | هوز مخنوق في نظام أبخرة الوقود
+EVAP Emission Control System LDP Malfunction Insufficient Vacuum | leak | مضخة فحص الأبخرة: الفاكيوم غير كافٍ
+EVAP Emission Control System LDP Malfunction Signal Circuit Open | open | مضخة فحص الأبخرة: قطع في دائرة الإشارة
+Leakage Diagnostic Pump Reed Switch Did Not Close | stuck_open | مفتاح مضخة فحص الأبخرة لا يغلق
+Leakage Diagnostic Pump Reed Switch Did Not Open | stuck_closed | مفتاح مضخة فحص الأبخرة لا يفتح
+Leak Detection Pump Switch Or Mechanical Fault | mech | خلل في مفتاح أو ميكانيك مضخة فحص الأبخرة
+EVAP Ventilation Switch Or Mechanical Fault | mech | خلل في مفتاح أو ميكانيك تهوية نظام الأبخرة
+EVAP Vacuum Switch High Voltage During Ignition On | high | إشارة مفتاح فاكيوم الأبخرة مرتفعة عند فتح السويچ
+Evaporative Emission [(EVAP);EVAP] System Flow During Non-Purge | leak | تدفق أبخرة بدون أمر تنقية (صمام Purge لا يغلق)
+Canister Drain Cut Valve Open Or Short[ 1.8L] | open | قطع أو تماس في صمام تصريف علبة الكربون
+Diagnostic Module Tank Leakage DM-TL Pump Too High During Switching | toohigh | تيار مضخة فحص الخزان (DM-TL) مرتفع أثناء التحويل
+Diagnostic Module Tank Leakage DM-TL Pump Too Low During Switching | toolow | تيار مضخة فحص الخزان (DM-TL) منخفض أثناء التحويل
+Purge Flow Sensor Circuit Input High | high | إشارة مرتفعة في حساس تدفق التنقية
+Purge Flow Sensor Circuit Input Low | low | إشارة منخفضة في حساس تدفق التنقية
+
+# --- cooling, temperature
+Engine Coolant Temperature Signal Out Of Range With TFT Sensor | corr | حرارة المحرك لا تطابق حرارة زيت الگير
+Engine Coolant Temperature Signal Unstable Or Intermittent | erratic | إشارة حرارة المحرك غير مستقرة أو متقطعة
+Engine Coolant Sensor intermittent/Engine Coolant Temperature Sensor Intermittent | erratic | إشارة متقطعة من حساس حرارة المحرك (ECT)
+Engine Coolant sensor out of range/Engine Coolant Temperature Sensor Out Of Self Test Range | range | قراءة حساس حرارة المحرك (ECT) خارج النطاق
+Engine Operating Temperature Below Acceptable Range | toolow | حرارة عمل المحرك أقل من الطبيعي
+Engine Over Temperature Overheat | hot | ارتفاع حرارة المحرك أكثر من الحد
+[Cylinder Head Over Temperature;Cylinder head over temp] Sensed | hot | ارتفاع حرارة رأس المحرك (الهيد)
+Cylinder Head Temperature Sensor Detected Engine Overheating Condition | hot | حساس حرارة الهيد كشف ارتفاع حرارة المحرك
+Cylinder Head Temperature Sensor Signal Greater Than Self-Test Range | high | إشارة حساس حرارة الهيد أعلى من مدى الفحص
+Cylinder Head Temperature Sensor Signal Less Than Self-Test Range | low | إشارة حساس حرارة الهيد أقل من مدى الفحص
+Engine Coolant Level Switch Circuit Failure[,] GEM | circuit | خلل في دائرة مفتاح مستوى سائل تبريد المحرك
+Fan Secondary High [with Fans Off;With Fan(s) Off] | high | دائرة المروحة مرتفعة والمراوح مطفأة
+Fan Secondary Low [with;With] High [Fans;Fan] On | low | دائرة المروحة منخفضة والسرعة العالية شغّالة
+Fan Secondary Low [with;With] Low [Fans;Fan] On | low | دائرة المروحة منخفضة والسرعة البطيئة شغّالة
+Power to Cooling Fan Exceeded Normal Draw | overload | المروحة تسحب تياراً أعلى من الطبيعي
+Power To Fan Circuit Overcurrent | overload | تيار زائد في تغذية المروحة
+Electrodrive Fan # Operational Failure (Driver Side) | fault | عطل في المروحة الكهربائية # (جهة السائق)
+Electrodrive Fan # Operational Failure (Passenger Side) | fault | عطل في المروحة الكهربائية # (جهة الراكب)
+Voltage to Vehicle Load Control Module[ Fan] Circuit Not Detected | nosig | لا يصل جهد إلى وحدة أحمال السيارة (VLCM)
+Variable Load Control Module Pin # Open | open | قطع في الطرف # لوحدة الأحمال المتغيرة
+Fan Relay High Circuit | circuit | خلل في ريليه السرعة العالية للمروحة
+Fan Relay Low Circuit | circuit | خلل في ريليه السرعة البطيئة للمروحة
+
+# --- crank/cam, variable timing
+Crankshaft Camshaft Position Sensor Signal Out Of Sequence | corr | إشارتا الكرنك والكامات غير متتابعتين
+CKP CMP Sensor Signals Out Of Sequence | corr | إشارتا الكرنك والكامات غير متتابعتين
+Intermittent Loss [Of;of] CMP Or CKP[ Sensor Signals] | erratic | انقطاع متكرر في إشارة الكرنك أو الكامات
+CKP Sensor Circuit Malfunction During Engine Running | circuit | خلل في حساس الكرنك أثناء دوران المحرك
+CKP TDC Sensor Circuit Connector Disconnection | open | فيشة حساس الكرنك/TDC مفصولة
+CMP Sensor Open Circuit Or Short To Battery | open | قطع أو تماس في دائرة حساس الكامات (CMP)
+No CMP or SGC Signal | nosig | لا توجد إشارة من حساس الكامات
+No SGC Signal[ 1.6L] | nosig | لا توجد إشارة من حساس الكامات (SGC)
+SGC (Cam Position) Sensor Circuit Malfunction/ Crankshaft Position - Camshaft Position Correlation | corr | خلل في حساس الكامات أو عدم تطابق الكرنك مع الكامات
+No Crankshaft Position Sensor Signal Engine Running | nosig | لا توجد إشارة من حساس الكرنك والمحرك يعمل
+Crankshaft Position (CKP) System Variation Not Learned | calib | حساس الكرنك: لم تكتمل عملية التعلّم (المعايرة)
+Crankshaft Position CKP System Variation Not Learned | calib | حساس الكرنك: لم تكتمل عملية التعلّم (المعايرة)
+Crankshaft Position Engine Speed Sensor Cross Connected | incompat | أسلاك حساس الكرنك/السرعة مركّبة بالعكس
+Crankshaft Position Sensor Segment Timing Plausibility | range | توقيت نبضات حساس الكرنك غير منطقي
+PCM Is Unable To Learn The Crankshaft Position Sensor's Signal | calib | الكمبيوتر لا يستطيع تعلّم إشارة حساس الكرنك
+Crank Signal High Input | high | إشارة الكرنك مرتفعة
+Crank Signal Low Input | low | إشارة الكرنك منخفضة
+CID High | high | إشارة تعريف السلندر (CID) مرتفعة
+CID Low | low | إشارة تعريف السلندر (CID) منخفضة
+Timing Belt Skipped One Tooth Or More | timing | قايش التوقيت (التايمن) نطّ سن أو أكثر
+Cam Timing Advance is Excessive | timing | تقديم توقيت الكامات أكثر من اللازم
+Variable Cam Timing Overadvanced (Bank #)/ Misfire Detected - No Communication with BCM | timing | توقيت الكامات متقدّم أكثر من اللازم أو تفويت اشتعال
+VSV Stuck On VA/VV | stuck_on | صمام تحويل الفاكيوم (VSV) عالق على جهة VA/VV
+VSV Stuck On VR | stuck_on | صمام تحويل الفاكيوم (VSV) عالق على جهة VR
+VTEC System Malfunction [Front;Rear] | fault | خلل في نظام VTEC
+Synchronization Fault | corr | خلل في التزامن بين الكرنك والكامات
+
+# --- computer, network, power
+Loss Of [HVAX;HVAC] Serial Data | lost | انقطاع بيانات المكيّف على الشبكة
+Loss Of IPM Serial Data | lost | انقطاع بيانات وحدة المكيّف (IPM) على الشبكة
+Loss Of CVRTD Serial Data | lost | انقطاع بيانات نظام التعليق (CVRTD) على الشبكة
+Loss Of DIM Serial Data | lost | انقطاع بيانات وحدة الطبلون (DIM) على الشبكة
+Loss Of EBTCM Serial Data | lost | انقطاع بيانات كمبيوتر الفرامل (EBTCM) على الشبكة
+Loss Of IPC Serial Data | lost | انقطاع بيانات العدّادات (IPC) على الشبكة
+Loss Of PZM Serial Data | lost | انقطاع بيانات وحدة المنطقة (PZM) على الشبكة
+Loss Of RIM Serial Data | lost | انقطاع بيانات الوحدة الخلفية (RIM) على الشبكة
+Loss Of SDM Serial Data | lost | انقطاع بيانات كمبيوتر الوسائد الهوائية (SDM) على الشبكة
+Loss Of VTD Serial Data | lost | انقطاع بيانات الحماية من السرقة (VTD) على الشبكة
+Loss Of TCS Serial Data | lost | انقطاع بيانات مانع الانزلاق (TCS) على الشبكة
+PCM[ ;/]EBTCM Serial Data Circuit | lost | خلل في الاتصال بين كمبيوتر المحرك وكمبيوتر الفرامل
+PCM TCM Serial Communication Circuit Fault | lost | خلل في الاتصال بين كمبيوتر المحرك وكمبيوتر الگير
+ECM/TCM Serial Communication Error | lost | خلل في الاتصال بين كمبيوتر المحرك وكمبيوتر الگير
+Powertrain Control Module Communication Line To TCM Error[, Immobilizer System Communication Error With Powertrain Control Module] | lost | خلل في خط الاتصال بين كمبيوتر المحرك وكمبيوتر الگير
+Powertrain Control Module ECM TCS Any Line Communication Error | lost | خلل في الاتصال بين كمبيوتر المحرك ومانع الانزلاق
+Serial Communication Problem With Device # | lost | خلل في الاتصال مع الوحدة رقم # على الشبكة
+Serial Communicating Link Control Module | lost | خلل في خط الاتصال التسلسلي لوحدة التحكم
+Serial Communicating Link EML | lost | خلل في خط الاتصال مع وحدة الثروتل (EML)
+Serial Communicating Link Transmission Control Module | lost | خلل في خط الاتصال مع كمبيوتر الگير
+No CCD[ ;/]J1850 Messages Received From The Climate Control Module[ (CCM); CCM;] | lost | لا توجد رسائل من وحدة المكيّف على الشبكة
+No Instrument Panel Cluster CCD[ ;/]J1850 Messages Received | lost | لا توجد رسائل من العدّادات على الشبكة
+No Cluster Bus Message | lost | لا توجد رسائل من العدّادات على الشبكة
+No SKIM Bus Message Received | lost | لا توجد رسالة من وحدة المفتاح (SKIM)
+Skim Invalid Key | incompat | المفتاح غير معرّف في وحدة SKIM
+CAN Bus Hardware Defective | internal | عطل في دائرة شبكة CAN داخل الكمبيوتر
+CAN Bus Software Version Control | incompat | إصدارات برامج الوحدات على شبكة CAN غير متوافقة
+CAN Communication ETC Or ETS Interrupted | lost | انقطاع شبكة CAN مع نظام الثروتل أو مانع الانزلاق
+CAN Controller Circuit Bus Off | bus | توقف شبكة CAN (Bus Off)
+CAN Link Chip Malfunction | internal | عطل في شريحة شبكة CAN
+CAN Link Circuit | lost | خلل في دائرة شبكة CAN
+[CAN Link ECM ABS Control Module Circuit Network;Can Link ECM/ABSCM Circuit / Network Malfunction] | lost | خلل في شبكة CAN بين كمبيوتر المحرك وكمبيوتر ABS
+[CAN Link ECM INSTM Circuit Network;Can Link ECM/INSTM Circuit / Network Malfunction] | lost | خلل في شبكة CAN بين كمبيوتر المحرك والعدّادات
+CAN Link Engine Control Module Cruise Control Module Circuit Network | lost | خلل في شبكة CAN بين كمبيوتر المحرك ومثبّت السرعة
+CAN Link Engine Control Module Transmission Control Module Circuit Network | lost | خلل في شبكة CAN بين كمبيوتر المحرك وكمبيوتر الگير
+CAN Link PCM PCM Circuit Network | lost | خلل في شبكة CAN بين أجزاء كمبيوتر المحرك
+CAN TCM INST Circuit Malfunction | lost | خلل في شبكة CAN بين كمبيوتر الگير والعدّادات
+CAN Version | incompat | إصدار شبكة CAN غير متوافق
+Inconsistent CAN Level | incompat | مستوى شبكة CAN غير متوافق
+(CAN) Lack of Acknowledgement From Engine Management | lost | شبكة CAN: لا يوجد رد من كمبيوتر المحرك
+Data Bus Drive Missing Command From A/C | lost | أمر مفقود على الشبكة من المكيّف
+Data Bus Powertrain Missing Message From ADR Control Module | lost | رسالة مفقودة على الشبكة من وحدة مثبّت السرعة التكيّفي
+Data Bus Powertrain Missing Message From Air Condition Control | lost | رسالة مفقودة على الشبكة من وحدة المكيّف
+Data Bus Powertrain Missing Message From Brake Controller | lost | رسالة مفقودة على الشبكة من كمبيوتر الفرامل
+Data Bus Powertrain Missing Message From Central Electroni[c Control;cs] | lost | رسالة مفقودة على الشبكة من الوحدة الإلكترونية المركزية
+Data Bus Powertrain Missing Messages | lost | رسائل مفقودة على شبكة المحرك
+Data Bus Powertrain No Communication | lost | لا يوجد اتصال على شبكة المحرك
+Data Output Link Circuit Failure | circuit | خلل في دائرة خط إخراج البيانات
+Check Coding Of ECUs In Data Bus Powertrain | calib | افحص ترميز الوحدات على شبكة المحرك
+Check DTC Memory Of Air Condition ECU | generic | افحص الكودات المخزونة في وحدة المكيّف
+Check DTC Memory Of All Wheel Drive ECU | generic | افحص الكودات المخزونة في وحدة الدفع الرباعي
+Check DTC Memory Of Central ECU | generic | افحص الكودات المخزونة في الوحدة المركزية
+Check DTC Memory Of Central Electronic Control ECU | generic | افحص الكودات المخزونة في الوحدة الإلكترونية المركزية
+Check DTC Memory Of Transmissions ECU | generic | افحص الكودات المخزونة في كمبيوتر الگير
+DTC Detected In ECM Or PCM | generic | يوجد كود مخزون في كمبيوتر المحرك
+Powertrain DTCs Available in Another Module | generic | توجد كودات مخزونة في كمبيوتر آخر
+Control Module Fault Or Control Module Not Coded | calib | الكمبيوتر معطوب أو غير مرمّز
+Control Module Selection | calib | اختيار وحدة التحكم غير صحيح
+Control Module Self Test Control Module Defective | internal | الفحص الذاتي: الكمبيوتر معطوب
+Control Module Self[- ;-; ]Test Speed Monitoring | internal | الفحص الذاتي للكمبيوتر: مراقبة الدورات
+Control Module Self[- ;-; ]Test Torque Monitoring | internal | الفحص الذاتي للكمبيوتر: مراقبة العزم
+Control Unit Locked | calib | وحدة التحكم مقفلة
+Control Unit Programming Communication Error | calib | خطأ اتصال أثناء برمجة وحدة التحكم
+Control Module Long Term Memory Performance/ Immobilizer Code Words Do Not Match | internal | خلل في ذاكرة الكمبيوتر أو عدم تطابق كود الإيموبلايزر
+Internal Control Module CPU To CPU Communication Failure | internal | خلل في الاتصال بين المعالجات داخل الكمبيوتر
+Internal Control Module Self Check | internal | فشل الفحص الذاتي الداخلي للكمبيوتر
+Internal PCM Controller Failure | internal | عطل داخلي في كمبيوتر المحرك
+Internal ECM Malfunction | internal | عطل داخلي في كمبيوتر المحرك
+Internal Vref Malfunction | internal | خلل في الجهد المرجعي داخل الكمبيوتر
+ECM Internal Circuit Failure @ | internal | عطل داخلي في كمبيوتر المحرك (@)
+ECM Loop Overrun | internal | خطأ برمجي متكرر داخل كمبيوتر المحرك
+ECM BATT Malfunction | circuit | خلل في تغذية البطارية لكمبيوتر المحرك
+PCM Stack Overrun | internal | خطأ برمجي داخل كمبيوتر المحرك
+PCM System Reset | internal | كمبيوتر المحرك أعاد تشغيل نفسه
+PCM Failure EEPROM Write Denied | internal | الكمبيوتر لا يستطيع الكتابة على الذاكرة
+PCM Failure SRI Mile Not Stored | internal | الكمبيوتر لم يحفظ عدّاد الصيانة
+[PCM;Powertrain Control Module] Keep Alive Memory Test Error | internal | فشل فحص الذاكرة الدائمة (KAM) في الكمبيوتر
+Keep Alive Memory Test Failure | internal | فشل فحص الذاكرة الدائمة (KAM)
+Loss Of KAM Power[;] [Circuit Open;Open Circuit] | open | انقطاع تغذية الذاكرة الدائمة (KAM)
+Powertrain Control Module ECM CPU DTC Test Fault | internal | خلل في معالج كمبيوتر المحرك
+Powertrain Control Module +@ Voltage Low | low | جهد تغذية كمبيوتر المحرك منخفض
+Powertrain Induced Chassis Pitch Output Circuit | circuit | خلل في إشارة ميلان الشاصي الناتج عن المحرك
+Watchdog Malfunction | internal | خلل في دائرة مراقبة المعالج (Watchdog)
+Output Circuit Check Signal High | high | إشارة فحص دوائر الخرج مرتفعة
+Output Circuit Check Signal Low | low | إشارة فحص دوائر الخرج منخفضة
+Driver # | circuit | خلل في دائرة التشغيل # داخل الكمبيوتر
+Vehicle ID Block Corrupted or Not Programmed | calib | بيانات تعريف السيارة تالفة أو غير مبرمجة
+Incorrect Module Configuration | calib | إعدادات الوحدة غير صحيحة
+Incorrect Module Design Level | incompat | إصدار الوحدة غير مناسب للسيارة
+Module Configuration Failure | calib | فشل ضبط إعدادات الوحدة
+Unrecognized Powertrain Configuration | calib | إعدادات المحرك/الگير غير معروفة
+Mismatched PCM and/or ABS-TC Module | incompat | كمبيوتر المحرك أو ABS غير مطابق للسيارة
+Engine Transmission Control Do Not Match | incompat | كمبيوتر المحرك وكمبيوتر الگير غير متطابقين
+Variant Selection | calib | اختيار نوع السيارة في الكمبيوتر غير صحيح
+ABS Unit Expected | incompat | الكمبيوتر ينتظر وحدة ABS غير موجودة
+Already Programmed (Test Mode DTC Only !!!) | generic | الوحدة مبرمجة مسبقاً (كود فحص فقط)
+NVM [Alarm Data;Configuration;Memory;RF HR;TIC] Failure | internal | خطأ في الذاكرة الدائمة للوحدة (NVM)
+Customer Snapshot Data Available | generic | توجد لقطة بيانات محفوظة من السائق
+System Pass | generic | الفحص ناجح - لا توجد أعطال
+Service Continuous Codes | generic | توجد كودات مستمرة تحتاج صيانة
+SBDS Interactive Codes | generic | كودات خاصة بجهاز فحص فورد (SBDS)
+See Manufacturer | generic | راجع الشركة المصنّعة - لا يوجد وصف منشور
+KOER Test Cannot Be Completed | generic | تعذّر إكمال الفحص الذاتي والمحرك يعمل (KOER)
+OBD II Monitor Testing Not Completed | generic | فحوصات OBD-II غير مكتملة
+OBD[ System; Systems] Readiness Test Not Complete | generic | فحص جاهزية الأنظمة غير مكتمل
+Data Mismatch[ #] (receive data does not match what was expected) | invalid | البيانات المستلمة لا تطابق المتوقع
+Communication Bus Error (Non SCP) | lost | خطأ في شبكة الاتصال
+Communication Link to Display and Switch Module Error | lost | خطأ في الاتصال مع وحدة الشاشة والمفاتيح
+Invalid /fault data received (Non SCP) | invalid | استلام بيانات غير صحيحة
+Module Transmitted Invalid Data (Non SCP) | invalid | الوحدة أرسلت بيانات غير صحيحة
+Signal Link Fault (Non SCP) | lost | خلل في خط الإشارة بين الوحدات
+Signal Link Short to Ground (Non SCP) / From NGV Module | short_gnd | تماس مع الأرضي في خط الإشارة بين الوحدات
+SCP HBCC Failed To Initialize | internal | فشل تهيئة شريحة شبكة SCP
+SCP (J1850) Communication Bus Fault | lost | خلل في شبكة الاتصال SCP (J1850)
+SCP (J1850) Single Ended (+) Circuit Failure | circuit | خلل في سلك (+) لشبكة SCP
+SCP (J1850) Single Ended (-) Circuit Failure | circuit | خلل في سلك (-) لشبكة SCP
+UPB Communication Bus Fault | lost | خلل في شبكة الاتصال UPB
+Invalid or Missing Vehicle Speed Message or Brake Data | invalid | رسالة سرعة السيارة أو الفرامل مفقودة أو غير صحيحة
+Voltage External | circuit | خلل في الجهد الخارجي
+Voltage Supply Missing Or Relay Module K40 | nosig | التغذية مفقودة أو خلل في وحدة الريليهات K40
+Power Supply Terminal # Low Voltage | low | جهد منخفض في طرف التغذية #
+Key Off Voltage High | high | الجهد مرتفع والسويچ مطفأ
+Key Off Voltage Low | low | الجهد منخفض والسويچ مطفأ
+Reference Voltage Out of Range (+5 v) | range | الجهد المرجعي (5 فولت) خارج النطاق
+Auxiliary # Volt Output Too High | toohigh | خرج الجهد الإضافي # فولت أعلى من الحد
+No Auto Shutdown [(ASD);ASD] Relay Output Voltage At PCM | nosig | لا يصل جهد ريليه ASD إلى كمبيوتر المحرك
+Battery Disconnected Within Last # Starts | generic | البطارية انفصلت خلال آخر # تشغيلات
+Battery Or Circuit Failure | circuit | خلل في البطارية أو دائرتها
+Battery Overcharge[ Fault] | toohigh | شحن البطارية أعلى من الحد
+Battery Temperature Sensor Voltage Out Of Limit | range | جهد حساس حرارة البطارية خارج الحد
+Battery Voltage Detection Circuit for Alternator Regulator[ 1.8L] | circuit | خلل في دائرة قياس جهد البطارية لمنظّم الدينمو
+Alternator @ Open[ Or No Power Output;][ 1.8L] | open | قطع في طرف @ للدينمو أو لا يوجد شحن
+Generator Output Voltage Signal No Output | nosig | لا يوجد خرج جهد من الدينمو
+Smart Alternator Faults Sensor/Circuit Malfunction | circuit | خلل في دائرة الدينمو الذكي
+Dual Alternator Lower Circuit Malfunction | circuit | خلل في الدينمو السفلي (نظام دينموين)
+Dual Alternator Lower Circuit Malfunction[/] Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent Low Voltage | circuit | خلل في الدينمو السفلي أو إشارة MAP متقطعة
+Dual Alternator Lower Fault[/] Manifold Absolute Pressure (MAP) Sensor Circuit Intermittent High Voltage | circuit | خلل في الدينمو السفلي أو إشارة MAP متقطعة
+Ground Fault Detection Indicated | isolation | رصد تسرّب كهربائي إلى الشاصي
+Weak or Defected Electric Vehicle Battery Module Fault | eff | خلية ضعيفة أو تالفة في بطارية السيارة الكهربائية
+DC-DC Converter Failure | fault | عطل في محوّل الجهد (DC/DC)
+Emergency Power Off System Faulted | fault | عطل في نظام فصل الطاقة للطوارئ
+Power Limit Shutdown Fault | generic | إيقاف بسبب تجاوز حد القدرة
+Programmable Speedometer & Odometer Module Vehicle Speed Sensor Intermittent Circuit Failure | erratic | إشارة متقطعة لحساس السرعة من وحدة العدّاد
+Theft Deterrent Fuel Enable Signal Not Received/ B+ Supply To VCRM A/C Circuit Malfunction | nosig | لا تصل إشارة السماح بالوقود من نظام السرقة
+
+# --- immobiliser and theft
+Theft Detected Engine Disabled | generic | نظام السرقة أوقف المحرك
+Anti-Theft System Signal Detected Engine Disabled | generic | نظام السرقة أوقف المحرك
+[THEFT;Theft] Detected[,] Vehicle Immobilized | generic | نظام السرقة منع تشغيل السيارة
+Last Test Failed SCC Or Theft Detected[,] Vehicle Immobilized | generic | نظام السرقة منع تشغيل السيارة
+Theft Deterrent Fuel Enable Signal Lost | nosig | فقدان إشارة السماح بالوقود من نظام السرقة
+Theft Deterrent Learn Mode Active | calib | نظام السرقة في وضع التعلّم
+Theft Deterrent Start Enable Signal Not Correct[/ Main Relay Malfunction (Power Hold)] | invalid | إشارة السماح بالتشغيل من نظام السرقة غير صحيحة
+Theft Deterrent System Cranking Signal | circuit | خلل في إشارة السلف من نظام السرقة
+Theft Deterrent System No Password Received | nosig | نظام السرقة: لم يصل كود المرور
+Theft Deterrent System Password Incorrect | incompat | نظام السرقة: كود المرور غير صحيح
+Drive Authorization Signal | circuit | خلل في إشارة السماح بالتشغيل (نظام السرقة)
+Anti-Theft Number of Programmed Keys Is Below Minimum | calib | عدد المفاتيح المبرمجة أقل من الحد الأدنى
+PATS Is Disabled (Check Link Between PATS And Transponder) | generic | نظام PATS متوقف (افحص الاتصال مع شريحة المفتاح)
+PATS Received Incorrect Key-Code From Ignition Key Transponder | incompat | نظام PATS استلم كود مفتاح غير صحيح
+PATS Received Invalid Format Of Key-Code From Ignition Key Transponder | invalid | نظام PATS استلم كود مفتاح بصيغة غير صحيحة
+PATS Transceiver Module Signal Is Not Received | nosig | نظام PATS: لا تصل إشارة حلقة قراءة المفتاح
+Transponder Programming Failed | calib | فشل برمجة شريحة المفتاح
+Code Word Unregistered | calib | كود الإيموبلايزر غير مسجّل
+Immobilizer Code Not Programmed | calib | كود الإيموبلايزر غير مبرمج
+Immobilizer Code Word/ID Number Write Failure | calib | فشل كتابة كود الإيموبلايزر
+Immobilizer ID Does Not Match | incompat | رقم الإيموبلايزر غير مطابق
+Immobilizer to PCM Signal Error | lost | خطأ في إشارة الإيموبلايزر إلى كمبيوتر المحرك
+Immobilizer/ECM Communication Error | lost | خطأ في الاتصال بين الإيموبلايزر وكمبيوتر المحرك
+Crash Shut Down Activated | generic | قطع الوقود بعد التصادم اشتغل
+Crash Signal From Air Bag Control Unit Range/Performance | range | إشارة التصادم من كمبيوتر الوسائد غير طبيعية
+Inertia Switch Activated | generic | مفتاح قطع الوقود عند التصادم اشتغل
+
+# --- cruise control
+Speed Control Unable [To;to] Hold Speed | perf | مثبّت السرعة لا يستطيع الحفاظ على السرعة
+Speed Control Switch Always High | high | إشارة مفتاح مثبّت السرعة مرتفعة دائماً
+Speed Control Switch Always Low | low | إشارة مفتاح مثبّت السرعة منخفضة دائماً
+Speed Control Output Circuit Continuity | circuit | خلل في استمرارية دائرة خرج مثبّت السرعة
+Speed Control Power Relay Or Speed Control # Volt Driver Circuit Open Or Shorted | open | قطع أو تماس في تغذية مثبّت السرعة
+Cruise Control Servo Indicates Low | low | قراءة سيرفو مثبّت السرعة منخفضة
+Cruise Control Set Signal Circuit Malfunction AT | circuit | خلل في إشارة ضبط مثبّت السرعة
+Cruise Control System Active Braking Control Active | generic | مثبّت السرعة متوقف لأن نظام الفرامل اشتغل
+Cruise Control System Traction Control Active | generic | مثبّت السرعة متوقف لأن مانع الانزلاق اشتغل
+Cruise Control System Transaxle Not In Drive | generic | مثبّت السرعة متوقف لأن الگير ليس على D
+Cruise Control System Vehicle Accel Too High | generic | مثبّت السرعة متوقف لأن التسارع عالي
+Cruise Direction Circuit High Volume | high | إشارة اتجاه مثبّت السرعة مرتفعة
+Cruise Servo Stroke Greater Than Commanded In Cruise | toohigh | مشوار سيرفو مثبّت السرعة أكبر من المطلوب
+Cruise Servo Stroke High While Not In Cruise | toohigh | سيرفو مثبّت السرعة متحرك والنظام غير مفعّل
+Cruise Vehicle Speed[/; ]Set Speed Difference Too High | toohigh | فرق كبير بين سرعة السيارة والسرعة المضبوطة
+Switch For CCS Signal Faulty | circuit | خلل في إشارة مفتاح مثبّت السرعة (CCS)
+
+# --- A/C
+A/C Refrigerant Condition Very Low | toolow | غاز المكيّف قليل جداً
+A/C System High Pressure High Temperature | toohigh | ضغط وحرارة نظام المكيّف مرتفعان
+A/C System High Pressure | toohigh | ضغط نظام المكيّف مرتفع
+A/C System Performance Degraded | perf | تبريد المكيّف أضعف من الطبيعي
+A/C High Side Over Temperature | hot | ارتفاع حرارة جهة الضغط العالي للمكيّف
+A/C Pressure Sensor Insufficient Pressure Change | noact | ضغط المكيّف لا يتغير كفاية (غاز قليل أو كمبروسر ضعيف)
+A/C pressure sensor circuit voltage high | high | إشارة مرتفعة في دائرة حساس ضغط المكيّف
+A/C pressure sensor circuit voltage low | low | إشارة منخفضة في دائرة حساس ضغط المكيّف
+ACCS to PCM High During Self-Test | high | إشارة المكيّف (ACCS) مرتفعة أثناء الفحص الذاتي
+A/C Demand Out of Self Test Range | range | إشارة طلب المكيّف خارج مدى الفحص الذاتي
+A/C Switch Open Or Circuit Short | open | قطع أو تماس في دائرة مفتاح المكيّف
+Open or Short to A/C Compressor Clutch Circuit | open | قطع أو تماس في دائرة كلتش كمبروسر المكيّف
+[Power to;Power To] A/C [Compressor Clutch Circuit Exceeded Normal Current Draw;Clutch Circuit Overcurrent] | overload | كلتش كمبروسر المكيّف يسحب تياراً أعلى من الطبيعي
+Load Signal From A/C Compressor No Signal | nosig | لا توجد إشارة حمل من كمبروسر المكيّف
+Load Signal From A/C Compressor Range/Performance | range | إشارة حمل كمبروسر المكيّف غير منطقية
+Load Signal From Generator Range/Performance | range | إشارة حمل الدينمو غير منطقية
+Compressor Overtemp Fault | hot | ارتفاع حرارة الكمبروسر أكثر من الحد
+Climate Control Recirculation Actuator Out of Limits | range | موتور تدوير الهواء خارج حدود الحركة
+Auxiliary Heater [Cool Down Time Exceeded (may be con to a453-9 );Flame Out Fault;Overheat Fault;Start Time Exceeded;Overheat Counter Overrun/System Locked;Start Counter Overrun/System Locked (same as below ?)] | fault | خلل في السخّان الإضافي
+
+# --- engine speed, limits, load
+Engine RPM [Or;or][ Vehicle] Speed Limiter Reached | generic | المحرك أو السيارة وصلت إلى حد السرعة الأقصى
+Maximum Engine Speed Exceeded | toohigh | دورات المحرك تجاوزت الحد الأقصى
+Engine Stall Or Near Stall Detected | perf | المحرك انطفأ أو أوشك على الانطفاء
+Insufficient Engine Speed Decrease During Self Test | perf | الدورات لم تنخفض كفاية أثناء الفحص الذاتي
+Insufficient Engine Speed Increase During Self Test | perf | الدورات لم ترتفع كفاية أثناء الفحص الذاتي
+Engine Intervention Readable | generic | تدخّل كمبيوتر المحرك (معلومة للقراءة)
+Engine Speed Input Circuit Error Message From Engine Control | invalid | خطأ في إشارة الدورات القادمة من كمبيوتر المحرك
+Load Calculation Cross Check | corr | فحص مقارنة حساب حمل المحرك غير مطابق
+Load Calculation Cross Check Lower Limit Exceeded | toolow | حساب حمل المحرك أقل من الحد
+Load Calculation Cross Check Upper Limit Exceeded | toohigh | حساب حمل المحرك أعلى من الحد
+Load Calculation Cross Check Range/Performance | corr | حساب حمل المحرك غير منطقي
+Rough Road Spec Engine Torque ABS ECU Electrical | circuit | خلل في إشارة الطريق الوعر/العزم من كمبيوتر ABS
+Different Wheel Speed Signals Range/Performance | corr | إشارات سرعة العجلات غير متطابقة
+Back-Up Signal For Speed Sensor Circuit Malfunction | circuit | خلل في الإشارة الاحتياطية لحساس السرعة
+Brake Switch Circuit Error Message From Engine Control | invalid | خطأ في إشارة مفتاح الفرامل القادمة من كمبيوتر المحرك
+Brake On Off Switch Out [Of;of] Self[- ;-; ]Test Range | range | إشارة مفتاح الفرامل خارج مدى الفحص الذاتي
+Power Steering Pressure Switch Out Of Range Fault | range | قراءة مفتاح ضغط المقود المعزّز خارج النطاق
+P/ES Circuit Out Of Self Test Range | range | قراءة دائرة المقود المعزّز خارج مدى الفحص الذاتي
+[PSP Switch Out of;PSPS Out Of] Self Test Range | range | قراءة مفتاح ضغط المقود المعزّز خارج مدى الفحص الذاتي
+PSP Switch Input Malfunction | circuit | خلل في إشارة مفتاح ضغط المقود المعزّز
+Tire[ /] Axle Ratio Out of Acceptable Range | incompat | قياس الإطار أو نسبة الدفرنس غير مطابقة للبرمجة
+Traction Control of Brake Exceeds Time-Out | perf | مانع الانزلاق (فرامل) اشتغل مدة أطول من الحد
+Traction Control of Engine Exceeds Time-Out | perf | مانع الانزلاق (محرك) اشتغل مدة أطول من الحد
+ASR Active Circuit Low Too Long | low | إشارة مانع الانزلاق (ASR) منخفضة مدة طويلة
+A/T FI Data Line Failure | lost | خلل في خط البيانات بين كمبيوتر الگير وكمبيوتر الحقن
+A/T FI Data Line No Signal | nosig | لا توجد إشارة بين كمبيوتر الگير وكمبيوتر الحقن
+A/T FI Signal @ High Input | high | إشارة مرتفعة @ بين كمبيوتر الگير وكمبيوتر الحقن
+A/T FI Signal @ Low Input | low | إشارة منخفضة @ بين كمبيوتر الگير وكمبيوتر الحقن
+Incorrect Or Irrational Performance Has Been Detected For The PWM[ Fan; Charging System;] | perf | أداء غير طبيعي في دائرة PWM
+Glow Plug Circuit High Side[,] High Input | high | إشارة مرتفعة في الطرف الموجب لشمعات التسخين
+Glow Plug Circuit High Side Low Input | low | إشارة منخفضة في الطرف الموجب لشمعات التسخين
+Lack of Power to FPRC Solenoid | nosig | لا تصل تغذية إلى سولينويد منظّم ضغط الوقود
+MIL Call-Up Circuit Open Short To Battery | short_bat | قطع أو تماس مع الموجب في دائرة طلب لمبة الفحص
+MIL Call-Up Circuit TCM Short To Ground | short_gnd | تماس مع الأرضي في دائرة طلب لمبة الفحص من الگير
+MIL Call-Up Circuit Transmission Control Module Range/Performance | range | إشارة طلب لمبة الفحص من الگير غير طبيعية
+MIL Request Signal Active | generic | وحدة أخرى طلبت تشغيل لمبة الفحص
+Mileage Switch Circuit | circuit | خلل في دائرة مفتاح المسافة
+Body ECU Malfunction | internal | عطل في كمبيوتر البدي
+CI Circuit Malfunction | circuit | خلل في دائرة CI
+EPW Power | circuit | خلل في تغذية EPW
+Pulse Generator Assembly | circuit | خلل في مولّد النبضات
+[A/T;A/C;P/S] Performance | perf | أداء غير طبيعي
+(Alternative Fuel) Gas Mass Sensor Circuit High Frequency | high | تردد مرتفع في حساس كتلة غاز الوقود البديل
+(Alternative Fuel) Gas Mass Sensor Circuit Low Frequency | low | تردد منخفض في حساس كتلة غاز الوقود البديل
+Alternative Fuel Gas Mass Sensor Circuit High Frequency | high | تردد مرتفع في حساس كتلة غاز الوقود البديل
+Alternative Fuel Gas Mass Sensor Circuit Low Frequency | low | تردد منخفض في حساس كتلة غاز الوقود البديل
+
+# --- body and restraint codes whose make is not recorded in the source (mostly Ford)
+ABS Fluid Dumping Exceeds Maximum Timing | perf | تصريف زيت الفرامل في ABS أطول من الحد
+ABS Functions Temporarily Disabled | generic | وظائف ABS متوقفة مؤقتاً
+Air Bag Crash Sensors # / # Circuit Short To Ground | short_gnd | تماس مع الأرضي في دائرة حساسي التصادم # و#
+Air Bag [Driver;driver] Circuit Open - Loop # | open | قطع في دائرة وسادة السائق الهوائية (الدائرة #)
+Air Bag [Passenger;passenger] Circuit Open - Loop # | open | قطع في دائرة وسادة الراكب الهوائية (الدائرة #)
+Air Bag Driver Circuit Short To Battery - Loop # | short_bat | تماس مع الموجب في وسادة السائق الهوائية (الدائرة #)
+Air Bag Driver Circuit Short To Ground - Loop # | short_gnd | تماس مع الأرضي في وسادة السائق الهوائية (الدائرة #)
+Air Bag Passenger Circuit Short To Battery - Loop # | short_bat | تماس مع الموجب في وسادة الراكب الهوائية (الدائرة #)
+Air Bag Passenger Circuit Short To Ground - Loop # | short_gnd | تماس مع الأرضي في وسادة الراكب الهوائية (الدائرة #)
+Air Bag Driver Circuit Resistance Low or Shorted Together | short | مقاومة منخفضة أو تماس في وسادة السائق الهوائية
+Air Bag Passenger Circuit Resistance Low or Shorted Together | short | مقاومة منخفضة أو تماس في وسادة الراكب الهوائية
+Air Bag Driver Inflator Circuit Resistance Low on Squib[ - Loop #] | low | مقاومة منخفضة في فتيل وسادة السائق الهوائية
+Air Bag Passenger Inflator Circuit Resistance Low on Squib | low | مقاومة منخفضة في فتيل وسادة الراكب الهوائية
+Air Bag Driver/Passenger Circuit Short To Ground | short_gnd | تماس مع الأرضي في وسادتي السائق والراكب
+Air Bag Internal Diagnostic Monitor Fault or System Disarm Fault | internal | عطل داخلي في كمبيوتر الوسائد الهوائية
+Passenger Air Bag Disable Module Sensor Obstructed | blocked | حساس وحدة تعطيل وسادة الراكب محجوب
+Driver [Sid;Side], Side mount Air Bag Circuit Open | open | قطع في الوسادة الجانبية للسائق
+Driver [Sid;Side], Side mount Air Bag Circuit Short To Ground | short_gnd | تماس مع الأرضي في الوسادة الجانبية للسائق
+Driver [Sid;Side], Side mount Air Bag Circuit Short To Battery | short_bat | تماس مع الموجب في الوسادة الجانبية للسائق
+Driver [Sid;Side], Side mount Air Bag Low resistance on Squib | low | مقاومة منخفضة في فتيل الوسادة الجانبية للسائق
+Driver [Sid;Side], Side mount Air Bag Low capacitance on Squib | low | سعة منخفضة في فتيل الوسادة الجانبية للسائق
+Driver [Sid;Side], Side crash sensor mount fault | mech | خلل في تثبيت حساس التصادم الجانبي للسائق
+Passenger [Sid;Side], Side mount Air Bag Circuit Open | open | قطع في الوسادة الجانبية للراكب
+Passenger [Sid;Side], Side mount Air Bag Circuit Short To Ground | short_gnd | تماس مع الأرضي في الوسادة الجانبية للراكب
+Passenger [Sid;Side], Side mount Air Bag Circuit Short To Battery | short_bat | تماس مع الموجب في الوسادة الجانبية للراكب
+Passenger [Sid;Side], Side mount Air Bag Low resistance on Squib | low | مقاومة منخفضة في فتيل الوسادة الجانبية للراكب
+Passenger [Sid;Side], Side mount Air Bag Low capacitance on Squib | low | سعة منخفضة في فتيل الوسادة الجانبية للراكب
+Passenger [Sid;Side], Side crash sensor mount fault | mech | خلل في تثبيت حساس التصادم الجانبي للراكب
+Driver Side Crash Sensor Communication Fault (Non SCP) | lost | خلل في الاتصال مع حساس التصادم الجانبي (جهة السائق)
+Passenger Side Crash Sensor Communication Fault (Non SCP) | lost | خلل في الاتصال مع حساس التصادم الجانبي (جهة الراكب)
+Seatbelt Driver Pretensioner Circuit Resistance Low on Squib | low | مقاومة منخفضة في شدّاد حزام السائق
+Seatbelt Passenger Pretensioner Circuit Resistance Low on Squib | low | مقاومة منخفضة في شدّاد حزام الراكب
+Seat Track Position Switch Circuit Resistance Out of Range | range | مقاومة مفتاح سكة المقعد خارج النطاق
+Air Pressure Low Circuit Short To Ground | short_gnd | تماس مع الأرضي في دائرة ضغط الهواء المنخفض
+Air Suspension LR Air Compress Request Exceeded Max Timing | perf | التعليق الخلفي الأيسر: زمن النفخ أطول من الحد
+Air Suspension LR Vent Request Exceeded Max Timing | perf | التعليق الخلفي الأيسر: زمن التنفيس أطول من الحد
+Air Suspension RF Air Compress Request Exceeded Max Timing | perf | التعليق الأمامي الأيمن: زمن النفخ أطول من الحد
+Air Suspension RR Air Compress Request Exceeded Max Timing | perf | التعليق الخلفي الأيمن: زمن النفخ أطول من الحد
+Air Suspension RR Vent Request Exceeded Max Timing | perf | التعليق الخلفي الأيمن: زمن التنفيس أطول من الحد
+Longitudinal Acceleration Threshold Exceeded | toohigh | التسارع الطولي تجاوز الحد
+Audio Bezel is Not Responding | lost | لا يوجد رد من واجهة المسجّل
+Audio Center Amp is not responding | lost | لا يوجد رد من مضخّم الصوت الأوسط
+Audio Compact Disk / Disk Jockey Unit is Not Responding | lost | لا يوجد رد من مشغّل الأقراص (CD)
+Audio Front Control Module (ACM) is Not Responding | lost | لا يوجد رد من وحدة الصوت الأمامية (ACM)
+Audio Phone is Not Responding | lost | لا يوجد رد من وحدة التلفون
+Audio Rear Integrated Control Panel Unit is Not Responding | lost | لا يوجد رد من لوحة التحكم الخلفية
+Audio Remote Climate Control Unit is Not Responding | lost | لا يوجد رد من وحدة المكيّف البعيدة
+Audio Subwoofer Unit is Not Responding | lost | لا يوجد رد من وحدة السب ووفر
+Audio [CD/DJ;Single-Disc CD Player] Thermal Shutdown Fault | hot | مشغّل الأقراص توقف بسبب الحرارة
+Bulb - Outage Condition Detected | open | لمبة محترقة
+Disable Signal Open Circuit | open | قطع في دائرة إشارة التعطيل
+Disable Signal Output Circuit Short To Battery | short_bat | تماس مع الموجب في دائرة إشارة التعطيل
+Disable Signal Short to Ground | short_gnd | تماس مع الأرضي في دائرة إشارة التعطيل
+Door Driver [Reset;Set] Switch Stuck Failure | stuck | مفتاح قفل باب السائق عالق
+Door Passenger [Reset;Set] Switch Stuck Failure | stuck | مفتاح قفل باب الراكب عالق
+Rear Cargo Door [Reset;Set] Switch Stuck (Short to Ground) | stuck | مفتاح قفل باب الحمولة الخلفي عالق
+Double Lock Timeout Failure | perf | القفل المزدوج لم يكتمل بالوقت المحدد
+Double Locking Door Motor Frozen | stuck | موتور القفل المزدوج عالق
+Clutch position ckt short to battery | short_bat | تماس مع الموجب في دائرة موضع الكلتش
+Clutch position ckt short to ground | short_gnd | تماس مع الأرضي في دائرة موضع الكلتش
+Detent Signal Missing During Unlatch | nosig | إشارة لسان القفل مفقودة أثناء فتح الباب المنزلق
+Missing Latch Signal During Power Sliding Door Unlatch | nosig | إشارة القفل مفقودة أثناء فتح الباب المنزلق
+No Latch Signal Sensed on Closing and Door Reversed | nosig | لا توجد إشارة قفل عند الإغلاق والباب رجع
+No Movement Detected After an Unlatch During Power Open | stuck | الباب المنزلق لا يتحرك بعد فتح القفل
+PSD Not Fully Closed (Module Commanded Successfully) | mech | الباب المنزلق غير مغلق بالكامل
+PSD Not Fully Closed During Self-Test | mech | الباب المنزلق غير مغلق بالكامل أثناء الفحص
+Power Cable For Power Sliding Door Broken | open | كيبل تغذية الباب المنزلق مقطوع
+Power Sliding Door Opened During Module Close Command | mech | الباب المنزلق انفتح أثناء أمر الإغلاق
+Unexpected Door Reversal During Close | mech | الباب المنزلق رجع أثناء الإغلاق
+Unable to confirm Unlock Condition | nosig | تعذّر التأكد من فتح القفل
+Unable to confirm lock Condition | nosig | تعذّر التأكد من القفل
+Driver Brake Apply Circuit Fault | circuit | خلل في إشارة ضغط السائق على الفرامل
+Driver Window Down Current Sense Low Circuit Failure | circuit | خلل في قياس تيار موتور زجاج السائق
+Power Window One Touch Up/Down Activated Simultaneously | generic | زر رفع وإنزال الزجاج مضغوطان معاً
+Window Feedback Loss of Signal | nosig | فقدان إشارة موضع الزجاج
+Front Wiper Motor Relay Circuit Open (changed from Failure #/#/#) | open | قطع في دائرة ريليه موتور المسّاحات الأمامية
+Heated Wind Shield Relay Short To Battery (changed from Failure #/#/#) | short_bat | تماس مع الموجب في ريليه تسخين الزجاج الأمامي
+Wiper Hi/Low Speed Not Switching | stuck | المسّاحات لا تبدّل بين السرعتين
+Gauge Drive Current Fault | circuit | خلل في تيار تشغيل العدّاد
+Hydraulic Fluid Pressure/ Flow Circuit Failure | circuit | خلل في دائرة ضغط/تدفق الزيت الهيدروليكي
+Hydraulic Fluid Pressure/ Flow Circuit Short To Ground | short_gnd | تماس مع الأرضي في دائرة ضغط الزيت الهيدروليكي
+Hydraulic Fluid Pressure/ Flow Circuit Short To Battery | short_bat | تماس مع الموجب في دائرة ضغط الزيت الهيدروليكي
+Invalid Steering Wheel Angle Sensor ID | incompat | رقم تعريف حساس زاوية المقود غير صحيح
+Steering EVO Out-of-Range Fault | range | نظام المقود المتغيّر (EVO) خارج النطاق
+STEERING Wheel Angle 1and # Circuit Failure | circuit | خلل في دائرة حساس زاوية المقود 1 و#
+STEERING Wheel Angle 1and # Signal Faulted | fault | إشارة حساس زاوية المقود 1 و# معطوبة
+Leakage Fault | leak | رصد تسرّب
+LED # Circuit Short To Battery | short_bat | تماس مع الموجب في دائرة LED رقم #
+Led # Circuit Failure | circuit | خلل في دائرة LED رقم #
+Mirror Switch Invalid Code | range | مفتاح المرايا يعطي إشارة غير صحيحة
+No Communication to TV Module (No Fitting of TV) | lost | لا يوجد اتصال مع وحدة التلفزيون (غير مركّبة)
+No Communication to VICS Module (No Fitting of VICS) | lost | لا يوجد اتصال مع وحدة VICS (غير مركّبة)
+Open Power To Ground VCRM | open | قطع في تغذية أو أرضي وحدة VCRM
+Optical Sensor System Failure | fault | عطل في نظام الحساس الضوئي
+Over Temperature Fault | hot | ارتفاع الحرارة أكثر من الحد
+PWM Input Circuit Failure | circuit | خلل في دائرة دخل إشارة PWM
+Park Brake[ Actuator Assembly] Switch[ #] Applied Circuit Failure | circuit | خلل في مفتاح شدّ البريك اليدوي
+Park Brake[ Actuator Assembly] Switch[ #] Applied Circuit Short To Ground | short_gnd | تماس مع الأرضي في مفتاح شدّ البريك اليدوي
+Park Brake[ Actuator Assembly] Switch[ #] Released Circuit Failure | circuit | خلل في مفتاح تحرير البريك اليدوي
+Park Brake[ Actuator Assembly] Switch[ #] Released Circuit Short To Ground | short_gnd | تماس مع الأرضي في مفتاح تحرير البريك اليدوي
+Passenger Door Disarm Switch ckt Short to Ground | short_gnd | تماس مع الأرضي في مفتاح إيقاف الإنذار بباب الراكب
+Pedal Forward / Rearward Motor Stalled | stuck | موتور تحريك الدواسات توقف
+Pedal Forward / Rearward Potentiometer Feedback Circuit Failure | circuit | خلل في حساس موضع الدواسات المتحركة
+Pedal Forward / Rearward Potentiometer Feedback Circuit Short To Battery | short_bat | تماس مع الموجب في حساس موضع الدواسات المتحركة
+Pedal Position [Forward;Rearward] Switch Circuit Short To Battery | short_bat | تماس مع الموجب في مفتاح تحريك الدواسات
+Pressure Transducer Main / Primary Input Circuit Failure | circuit | خلل في دائرة حساس ضغط الفرامل الرئيسي
+Pressure Transducer Main / Primary signal Faulted | fault | إشارة حساس ضغط الفرامل الرئيسي معطوبة
+Pressure Transducer Redundant / Secondary Input Circuit Failure | circuit | خلل في دائرة حساس ضغط الفرامل الثانوي
+Pressure Transducer Redundant / Secondary Signal Faulted | fault | إشارة حساس ضغط الفرامل الثانوي معطوبة
+RPM Input Circuit Failure | circuit | خلل في دائرة إشارة الدورات (RPM)
+Remote Keyless Entry Out of Synchronization | calib | الريموت غير متزامن مع السيارة
+SSPOD Open Circuit or Closed Circuit Fault | open | قطع أو تماس في دائرة كشف الباب المنزلق (SSPOD)
+Speed Wheel [LF;LR;RF;RR] Comparison Failure | corr | فرق غير طبيعي في سرعة إحدى العجلات
+Speed Wheel Mismatch | corr | سرعات العجلات غير متطابقة
+Speed Wheel Sensor All Coherency Failure | corr | إشارات حساسات سرعة العجلات غير متطابقة
+Speed Wheel Sensor LF Coherency Fault | corr | إشارة حساس سرعة العجلة الأمامية اليسرى غير متطابقة
+Speed Wheel Sensor LR Coherency Fault | corr | إشارة حساس سرعة العجلة الخلفية اليسرى غير متطابقة
+Speed Wheel Sensor RF Coherency Fault | corr | إشارة حساس سرعة العجلة الأمامية اليمنى غير متطابقة
+Speed Wheel Sensor RR Coherency Fault | corr | إشارة حساس سرعة العجلة الخلفية اليمنى غير متطابقة
+Speed Wheel Sensor Rear Center Coherency Fault | corr | إشارة حساس سرعة العجلات الخلفي غير متطابقة
+Wheel Speed Sensor Center Tone Ring Missing Tooth Fault | mech | سن ناقص في ترس حساس السرعة الوسطي
+Wheel Speed Sensor LF Tone Ring Tooth Missing Fault | mech | سن ناقص في ترس حساس العجلة الأمامية اليسرى
+Wheel Speed Sensor LR Tone Ring Tooth Missing Fault | mech | سن ناقص في ترس حساس العجلة الخلفية اليسرى
+Wheel Speed Sensor RF Tone Ring Tooth Missing Fault | mech | سن ناقص في ترس حساس العجلة الأمامية اليمنى
+Wheel Speed Sensor RR Tone Ring Tooth Missing Fault | mech | سن ناقص في ترس حساس العجلة الخلفية اليمنى
+Traction Control Motor Coherency Fault | corr | إشارة محرك مانع الانزلاق غير متطابقة
+Switch Test Signal Failure | circuit | خلل في إشارة فحص المفاتيح
+TCIL Circuit Malfunction | circuit | خلل في لمبة ناقل الحركة (TCIL)
+TCC PWM Solenoid Circuit Electrical/ Transmission Transfer Case Contact Plate @ Circuit Short To Battery | circuit | خلل في سولينويد TCC أو تماس في صفيحة علبة التوزيع @
+Transmission Automatic Hall Effect Sensor Power Circuit Short To Battery / 4WD Low Switch Circuit Electrical | short_bat | تماس في تغذية حساس علبة التوزيع أو خلل في مفتاح 4L
+Transmission Component Slipping/ Transmission Mechanical Transfer Case 4x4 Switch Circuit Failure | slip | انزلاق داخل الگير أو خلل في مفتاح علبة التوزيع 4x4
+Vehicle Acceleration EEC-IV Circuit Failure | circuit | خلل في إشارة تسارع السيارة إلى كمبيوتر المحرك
+( open ) | generic | كود محجوز - لا يوجد وصف منشور
+
+# --- last leftovers
+Engine Coolant Temperature Sensor Circuit Intermittent Low Voltage[ ;/]Intake Air Temperature[ -] B Circuit Low[ Input] | low | إشارة منخفضة متقطعة من حساس حرارة المحرك (ECT) أو حساس حرارة السحب B
+Engine Coolant Temperature Sensor Circuit Intermittent High Voltage[ ;/]Intake Air Temperature[ -] B Circuit High[ Input] | high | إشارة مرتفعة متقطعة من حساس حرارة المحرك (ECT) أو حساس حرارة السحب B
+Output Shaft Speed OSS Circuit Intermittent Malfunction | erratic | إشارة متقطعة من حساس سرعة خروج الگير (OSS)
+OSS Circuit Intermittent Malfunction | erratic | إشارة متقطعة من حساس سرعة خروج الگير (OSS)
+Turbine Shaft Speed TSS Circuit Intermittent Malfunction | erratic | إشارة متقطعة من حساس سرعة دخول الگير (TSS)
+TSS Circuit Intermittent Malfunction | erratic | إشارة متقطعة من حساس سرعة دخول الگير (TSS)
+TRS Circuit Intermittent Malfunction | erratic | إشارة متقطعة من حساس وضعية الگير (TRS)
+Vehicle Speed Sensor Intermittent Malfunction | erratic | إشارة متقطعة من حساس سرعة السيارة (VSS)
+P/N To D/R At High Throttle Angle | generic | نقل الذراع من P/N إلى D/R والبنزين مضغوط
+A/D Performance | internal | خلل في محوّل الإشارة (A/D) داخل الكمبيوتر
+Traction Control Fuel Cut Signal Low Input | low | إشارة منخفضة لأمر قطع الوقود من مانع الانزلاق
+Traction Control Fuel Cut Signal High Input | high | إشارة مرتفعة لأمر قطع الوقود من مانع الانزلاق
+System Too Lean Banks # And # ([Lean Fuel Fault;Suspect HO2S]) | lean | الخليط فقير أكثر من اللازم في البنكين # و#
+System Too Rich Banks # And # ([Rich Fuel Fault;Suspect HO2S]) | rich | الخليط غني أكثر من اللازم في البنكين # و#
+Transmission Indeterminate Failure Failed To Neutral | fault | عطل غير محدد في الگير (رجع إلى وضع الحياد)
+A/T To M/T Codification | calib | ترميز نوع الگير (أوتوماتيك/عادي) غير صحيح
+Clutch Pedal Switch[ ](M/T) Or P/N Switch Circuit Fault | circuit | خلل في مفتاح دواسة الكلتش أو مفتاح وضع P/N
+Clutch Pedal Switch MT Or P/N Switch Circuit Fault | circuit | خلل في مفتاح دواسة الكلتش أو مفتاح وضع P/N
+P/N Switch Open Or [Short Circuit;Circuit Short] | open | قطع أو تماس في دائرة مفتاح وضع P/N
+Ignition Coil Power Output State # Short To [B+;Battery] | short_bat | تماس مع الموجب في مرحلة تشغيل كويل الإشعال #
+Steering Angle Signal Error Message From Steering Angle Sensor | invalid | خطأ في إشارة زاوية المقود القادمة من الحساس
+Data Bus Drive Missing Command From M/T | lost | أمر مفقود على الشبكة من وحدة الگير العادي
+Injector High Side Open - /Target idle not reached | open | قطع في الطرف الموجب للبخاخات أو الخمول لم يصل المطلوب
+Loss of KAM Power; Open Circuit | open | انقطاع تغذية الذاكرة الدائمة (KAM)
+
+# --- wording fixes found by the review of all titles
+Transmission Slip Error | slip | انزلاق في ناقل الحركة
+Powertrain Control Module ECM TCS Line Communication Error | lost | خلل في الاتصال بين كمبيوتر المحرك ومانع الانزلاق
+Secondary Air Injection System Flow Too Lean | noflow | تدفق الهواء الثانوي ضعيف
+Secondary Air Injection System Flow Too Rich | overflow | تدفق الهواء الثانوي زائد
+Crankshaft Camshaft Sensor Range[ ;/]Performance | range | قراءة غير منطقية من حساس الكرنك أو الكامات
+Internal Control Module ROM[ ;/]RAM Error | internal | خطأ في ذاكرة الكمبيوتر الداخلية (ROM/RAM)
+Throttle Actuator A Control Throttle Body Range/Performance | range | أداء غير طبيعي في جسم الثروتل (المشغّل A)
+Throttle Actuator B Control Throttle Body Range/Performance | range | أداء غير طبيعي في جسم الثروتل (المشغّل B)
+Throttle Actuator Control (TAC) Module Throttle Actuator Position Performance | range | موضع الثروتل لا يطابق أمر وحدة التحكم (TAC)
+Throttle Actuator Control TAC Module Throttle Actuator Position Performance | range | موضع الثروتل لا يطابق أمر وحدة التحكم (TAC)
+Throttle Control Unit Throttle Position Malfunction | fault | خلل في موضع الثروتل
+PATS Ignition Key Transponder Signal Is Not Received | nosig | نظام PATS: لا تصل إشارة شريحة المفتاح
+O2 Sensor Heater Circuit Electrical | circuit | خلل كهربائي في دائرة سخّان حساس الأوكسجين

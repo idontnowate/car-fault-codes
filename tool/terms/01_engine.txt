@@ -1,0 +1,777 @@
+# English chunk | Arabic.  "~" = word that takes "ال" when definite.  "+ب" = preposition used before the next chunk.  "@" = location qualifier.
+engine|~محرك
+engine coolant|سائل تبريد المحرك
+engine coolant temperature|حرارة سائل تبريد المحرك
+engine coolant temperature sensor|حساس حرارة سائل تبريد المحرك (ECT)
+engine coolant temperature sensor/switch|حساس/مفتاح حرارة سائل تبريد المحرك
+engine coolant pressure|ضغط سائل تبريد المحرك
+engine coolant level|مستوى سائل تبريد المحرك
+engine coolant level sensor/switch|حساس/مفتاح مستوى سائل تبريد المحرك
+engine coolant heater|سخّان سائل تبريد المحرك
+engine coolant bypass valve|صمام تحويل سائل تبريد المحرك
+engine coolant flow|تدفق سائل تبريد المحرك
+engine oil|زيت المحرك
+engine oil pressure|ضغط زيت المحرك
+engine oil pressure sensor/switch|حساس/مفتاح ضغط زيت المحرك
+engine oil pressure control|~تحكم بضغط زيت المحرك
+engine oil temperature|حرارة زيت المحرك
+engine oil temperature sensor|حساس حرارة زيت المحرك
+engine oil level|مستوى زيت المحرك
+engine oil level sensor|حساس مستوى زيت المحرك
+engine oil quality sensor|حساس جودة زيت المحرك
+engine oil life|عمر زيت المحرك
+engine speed|سرعة دوران المحرك
+engine rpm|سرعة دوران المحرك
+engine speed input|إشارة سرعة دوران المحرك
+engine speed output|إشارة سرعة دوران المحرك الخارجة
+engine position|موضع المحرك
+engine torque|عزم المحرك
+engine mount|قاعدة المحرك
+engine load|حمل المحرك
+engine hood|غطاء المحرك (البونيت)
+engine hood switch|مفتاح غطاء المحرك (البونيت)
+hood|غطاء المحرك (البونيت)
+hood switch|مفتاح غطاء المحرك (البونيت)
+engine compartment|حجرة المحرك
+engine sound|صوت المحرك
+engine power|قدرة المحرك
+engine shutdown|إطفاء المحرك
+engine cooling|تبريد المحرك
+engine cooling system|نظام تبريد المحرك
+engine disconnect clutch|كلتش فصل المحرك
+coolant|سائل ~تبريد
+coolant temperature|حرارة سائل ~تبريد
+coolant temperature sensor|حساس حرارة سائل ~تبريد
+coolant pump|مضخة سائل ~تبريد
+coolant level|مستوى سائل ~تبريد
+coolant level sensor|حساس مستوى سائل ~تبريد
+coolant control valve|صمام ~تحكم بسائل التبريد
+coolant bypass valve|صمام تحويل سائل ~تبريد
+coolant heater|سخّان سائل ~تبريد
+coolant flow|تدفق سائل ~تبريد
+coolant degassing valve|صمام تنفيس سائل ~تبريد
+coolant thermostat|~ثرموستات
+thermostat|~ثرموستات
+thermostat heater|سخّان ~ثرموستات
+thermostat monitoring sensor|حساس مراقبة ~ثرموستات
+water pump|مضخة ~ماء
+radiator|~راديتر
+radiator coolant temperature|حرارة سائل تبريد الراديتر
+radiator coolant temperature sensor|حساس حرارة سائل تبريد الراديتر
+active radiator air flow control module|وحدة التحكم بتدفق هواء الراديتر
+active grille air shutter|مصاريع الشبك الأمامي المتحركة
+active grille air shutter module|وحدة مصاريع الشبك الأمامي
+grille air shutter|مصاريع الشبك الأمامي
+fan|~مروحة
+cooling fan|مروحة ~تبريد
+fan speed|سرعة ~مروحة
+fan speed sensor|حساس سرعة ~مروحة
+air|~هواء
+intake air|هواء ~سحب
+intake air temperature|حرارة هواء ~سحب
+intake air temperature sensor|حساس حرارة هواء ~سحب (IAT)
+intake air system|نظام سحب ~هواء
+intake air heater|سخّان هواء ~سحب
+intake air low pressure switch|مفتاح ~ضغط ~منخفض لهواء السحب
+intake air flow|تدفق هواء ~سحب
+intake air metering control|~تحكم بكمية هواء السحب
+diesel intake air flow|تدفق هواء سحب الديزل
+diesel intake air flow position sensor|حساس موضع صمام هواء سحب الديزل
+ambient air temperature|حرارة ~هواء ~خارجي
+ambient air temperature sensor|حساس حرارة الهواء الخارجي
+ambient temperature sensor|حساس حرارة الهواء الخارجي
+ambient temperature|حرارة ~هواء ~خارجي
+charge air|هواء ~شحن
+charge air cooler|~انتركولر
+charge air cooler temperature sensor|حساس حرارة ~انتركولر
+charge air cooler bypass|تحويلة ~انتركولر
+charge air cooler coolant pump|مضخة سائل تبريد ~انتركولر
+air filter|فلتر ~هواء
+air cleaner|فلتر ~هواء
+intake manifold|مجمّع ~سحب
+intake manifold runner|ممرات مجمّع ~سحب
+intake manifold runner control|~تحكم بممرات مجمّع السحب
+intake manifold runner position sensor/switch|حساس/مفتاح موضع ممرات مجمّع ~سحب
+intake manifold tuning|توليف مجمّع ~سحب
+intake manifold tuning (imt) valve|صمام توليف مجمّع ~سحب (IMT)
+intake manifold tuning valve|صمام توليف مجمّع ~سحب (IMT)
+imt valve|صمام توليف مجمّع ~سحب (IMT)
+manifold tune valve|صمام توليف مجمّع ~سحب
+intake valve|صمام ~سحب
+intake valve lift|رفعة صمام ~سحب
+exhaust valve|صمام ~عادم
+exhaust valve lift|رفعة صمام ~عادم
+exhaust|~عادم
+exhaust gas|غازات ~عادم
+exhaust gas temperature|حرارة غازات ~عادم
+exhaust gas temperature sensor|حساس حرارة غازات ~عادم (EGT)
+exhaust gas temperature sensor module|وحدة حساسات حرارة ~عادم
+exhaust gas pressure sensor|حساس ضغط ~عادم
+exhaust pressure|ضغط ~عادم
+exhaust pressure sensor|حساس ضغط ~عادم
+exhaust pressure control valve|صمام ~تحكم بضغط العادم
+exhaust backpressure|~ضغط ~عكسي للعادم
+exhaust flow control valve|صمام ~تحكم بتدفق العادم
+exhaust heat exchanger exhaust bypass valve|صمام تحويل عادم المبادل الحراري
+exhaust heat exchanger|~مبادل ~حراري للعادم
+exhaust system|نظام ~عادم
+exhaust sample|عيّنة ~عادم
+exhaust gas recirculation|تدوير ~عادم (EGR)
+exhaust gas recirculation cooler|مبرّد EGR
+exhaust gas recirculation system|نظام EGR
+exhaust gas recirculation valve|صمام EGR
+exhaust manifold|مجمّع ~عادم
+exhaust aftertreatment fuel|وقود معالجة ~عادم
+exhaust aftertreatment fuel injector|بخاخ وقود معالجة ~عادم
+aftertreatment fuel injector|بخاخ وقود معالجة ~عادم
+aftertreatment fuel pressure sensor|حساس ضغط وقود معالجة ~عادم
+aftertreatment|معالجة ~عادم
+egr|EGR
+egr valve|صمام EGR
+egr control|~تحكم بصمام EGR
+egr control valve|صمام EGR
+egr system|نظام EGR
+egr flow|تدفق EGR
+egr sensor|حساس EGR
+egr position sensor|حساس موضع صمام EGR
+egr valve position sensor|حساس موضع صمام EGR
+egr temperature sensor|حساس حرارة EGR
+egr temperature|حرارة EGR
+egr vent|تنفيس EGR
+egr vent control|~تحكم بتنفيس EGR
+egr vacuum control|~تحكم بفاكيوم EGR
+egr vacuum|فاكيوم EGR
+egr cooler|مبرّد EGR
+egr cooler bypass|تحويلة مبرّد EGR
+egr cooler bypass valve|صمام تحويلة مبرّد EGR
+egr cooler bypass position sensor|حساس موضع تحويلة مبرّد EGR
+egr cooler efficiency|كفاءة مبرّد EGR
+egr throttle|بوابة هواء EGR
+egr throttle control|~تحكم ببوابة هواء EGR
+egr throttle position|موضع بوابة هواء EGR
+egr mass air flow sensor|حساس تدفق EGR
+egr slow response|بطء استجابة EGR
+mass air flow|تدفق ~هواء
+mass air flow sensor|حساس تدفق الهواء (MAF)
+mass or volume air flow|تدفق ~هواء (MAF)
+mass or volume air flow sensor|حساس تدفق الهواء (MAF)
+maf|تدفق ~هواء (MAF)
+maf sensor|حساس تدفق الهواء (MAF)
+volume air flow sensor|حساس تدفق ~هواء
+air flow|تدفق ~هواء
+airflow|تدفق ~هواء
+air mass|كتلة ~هواء
+air mass meter|حساس تدفق الهواء (MAF)
+manifold absolute pressure|ضغط مجمّع ~سحب (MAP)
+manifold absolute pressure sensor|حساس ضغط مجمّع السحب (MAP)
+manifold absolute pressure/barometric pressure|ضغط المجمّع/الضغط الجوي
+manifold absolute pressure/barometric pressure sensor|حساس ضغط المجمّع/الضغط الجوي (MAP/BARO)
+manifold pressure|ضغط مجمّع ~سحب
+manifold|~مجمّع
+manifold vacuum|فاكيوم ~مجمّع
+map|MAP
+map sensor|حساس ضغط مجمّع السحب (MAP)
+barometric pressure|~ضغط ~جوي
+barometric pressure sensor|حساس الضغط الجوي
+baro|~ضغط ~جوي
+baro sensor|حساس الضغط الجوي
+throttle|~ثروتل
+throttle body|جسم ~ثروتل
+throttle plate|صفيحة ~ثروتل
+throttle valve|صمام ~ثروتل
+throttle actuator|مشغّل ~ثروتل
+throttle actuator control|مشغّل ~ثروتل الكهربائي
+throttle actuator control motor|محرك الثروتل الكهربائي
+throttle actuator control module|وحدة ~تحكم بمشغّل الثروتل
+throttle actuator control system|نظام ~تحكم بمشغّل الثروتل
+throttle actuator control throttle body|جسم الثروتل الكهربائي
+throttle actuator control mode|وضع ~تحكم بمشغّل الثروتل
+throttle actuator position|موضع مشغّل ~ثروتل
+throttle control|~تحكم بالثروتل
+throttle control motor|محرك الثروتل الكهربائي
+throttle position|موضع ~ثروتل
+throttle position sensor|حساس موضع ~ثروتل (TPS)
+throttle position sensor/switch|حساس/مفتاح موضع ~ثروتل
+throttle position switch|مفتاح موضع ~ثروتل
+throttle/fuel inhibit|كبح ~ثروتل/الوقود
+throttle/pedal position sensor/switch|حساس موضع الثروتل/دواسة الوقود
+throttle/pedal position sensor|حساس موضع الثروتل/دواسة الوقود
+tp sensor|حساس موضع ~ثروتل (TPS)
+accelerator pedal|دواسة ~وقود
+accelerator pedal position|موضع دواسة ~وقود
+accelerator pedal position (app) sensor|حساس دواسة الوقود (APP)
+accelerator pedal position sensor|حساس دواسة الوقود (APP)
+accelerator position sensor|حساس دواسة الوقود (APP)
+app sensor|حساس دواسة الوقود (APP)
+pedal position sensor|حساس دواسة الوقود
+pedal position|موضع ~دواسة
+idle|~خمول
+idle air|هواء ~خمول
+idle air control|~تحكم بهواء الخمول
+idle air control system|نظام ~تحكم بهواء الخمول
+idle air control valve|صمام هواء ~خمول (IAC)
+idle control|~تحكم بالخمول
+idle control system|نظام ~تحكم بالخمول
+idle speed|سرعة ~خمول
+idle speed control|~تحكم بسرعة الخمول
+idle speed control actuator|مشغّل ~تحكم بسرعة الخمول
+idle rpm|سرعة ~خمول
+idle position|وضع ~خمول
+idle switch|مفتاح ~خمول
+iac|هواء ~خمول (IAC)
+iac valve|صمام هواء ~خمول (IAC)
+iac system|نظام هواء ~خمول
+fuel|~وقود
+fuel system|نظام ~وقود
+fuel pump|مضخة ~وقود
+fuel pump module|وحدة مضخة ~وقود
+fuel pump control module|وحدة ~تحكم بمضخة الوقود
+fuel pump power control module|وحدة تغذية مضخة ~وقود
+fuel pump relay|ريليه مضخة ~وقود
+fuel pump primary|الدائرة الأولية لمضخة الوقود
+fuel pump secondary|الدائرة الثانوية لمضخة الوقود
+fuel pump speed|سرعة مضخة ~وقود
+fuel pump metering control|~تحكم بكمية ضخ الوقود
+fuel transfer pump|مضخة نقل ~وقود
+fuel rail|مسطرة ~وقود
+fuel rail pressure|ضغط مسطرة ~وقود
+fuel rail pressure sensor|حساس ضغط مسطرة ~وقود
+fuel rail pressure control|~تحكم بضغط مسطرة الوقود
+fuel rail/system pressure|ضغط مسطرة/نظام ~وقود
+fuel rail temperature sensor|حساس حرارة مسطرة ~وقود
+fuel pressure|ضغط ~وقود
+fuel pressure sensor|حساس ضغط ~وقود
+fuel pressure regulator|منظّم ضغط ~وقود
+fuel pressure regulator control|~تحكم بمنظّم ضغط الوقود
+fuel pressure regulator solenoid|سولينويد منظّم ضغط ~وقود
+fuel pressure relief control|~تحكم بتصريف ضغط الوقود
+fuel delivery|تغذية ~وقود
+fuel delivery error|خطأ تغذية ~وقود
+fuel volume regulator|منظّم كمية ~وقود
+fuel volume regulator control|~تحكم بمنظّم كمية الوقود
+fuel shutoff valve|صمام قطع ~وقود
+fuel shutoff solenoid valve|صمام سولينويد قطع ~وقود
+fuel shut-off|قطع ~وقود
+fuel shutoff|قطع ~وقود
+fuel cut-off|قطع ~وقود
+fuel cutoff|قطع ~وقود
+fuel solenoid|سولينويد ~وقود
+fuel trim|تصحيح ~وقود
+fuel trim adaptation|تكيّف تصحيح ~وقود
+fuel temperature|حرارة ~وقود
+fuel temperature sensor|حساس حرارة ~وقود
+fuel composition|تركيب ~وقود
+fuel composition sensor|حساس نوعية ~وقود
+fuel level|مستوى ~وقود
+fuel level sensor|حساس مستوى ~وقود (العوّامة)
+fuel level output|إشارة مستوى ~وقود
+fuel level sender|عوّامة ~وقود
+fuel tank|خزان ~وقود
+fuel tank pressure|ضغط خزان ~وقود
+fuel tank pressure sensor|حساس ضغط خزان ~وقود
+fuel tank pressure control valve|صمام ~تحكم بضغط خزان الوقود
+fuel tank isolation valve|صمام عزل خزان ~وقود
+fuel vapor|أبخرة ~وقود
+fuel vapor temperature sensor|حساس حرارة أبخرة ~وقود
+fuel filler cap|غطاء خزان الوقود
+fuel cap|غطاء خزان الوقود
+fuel filter|فلتر ~وقود
+fuel heater|سخّان ~وقود
+fuel additive|إضافة ~وقود
+fuel additive control module|وحدة ~تحكم بإضافة الوقود
+fuel quantity|كمية ~وقود
+fuel quantity adjuster|منظّم كمية ~وقود
+fuel quantity regulator|منظّم كمية ~وقود
+fuel metering|معايرة ~وقود
+fuel metering control|~تحكم بكمية الوقود
+fuel injector|بخاخ ~وقود
+fuel injectors|بخاخات ~وقود
+fuel injector control module|وحدة ~تحكم بالبخاخات
+fuel injector group|مجموعة بخاخات ~وقود
+fuel injection|حقن ~وقود
+fuel injection pump|مضخة حقن ~وقود
+fuel economy mode switch|مفتاح وضع توفير ~وقود
+fuel consumption|استهلاك ~وقود
+fuel flow|تدفق ~وقود
+fuel supply|تغذية ~وقود
+fuel line|أنبوب ~وقود
+fuel rack|مسطرة ~وقود
+fuel rack position sensor|حساس موضع مسطرة ~وقود
+fuel timing|توقيت ~وقود
+injector|~بخاخ
+injector bank|مجموعة ~بخاخات
+injector control|~تحكم بالبخاخ
+injector control pressure|ضغط ~تحكم بالبخاخات
+injector control pressure sensor|حساس ضغط ~تحكم بالبخاخات
+injector control pressure regulator|منظّم ضغط ~تحكم بالبخاخات
+injector driver|دائرة تشغيل ~بخاخ
+cold start injector|بخاخ ~تشغيل ~بارد
+injection|~حقن
+injection timing|توقيت ~حقن
+injection timing control|~تحكم بتوقيت الحقن
+injection pump|مضخة ~حقن
+injection pump timing|توقيت مضخة ~حقن
+injection pump fuel metering control|~تحكم بكمية وقود مضخة الحقن
+injection control|~تحكم بالحقن
+injection quantity|كمية ~حقن
+high pressure pump|مضخة ~ضغط ~عالي
+water in fuel|~ماء الموجود في الوقود
+water in fuel sensor|حساس ~ماء في الوقود
+water in fuel indicator|مؤشر ~ماء في الوقود
+alternative fuel|~وقود ~بديل
+alternative fuel injector|بخاخ الوقود البديل
+alternative fuel rail|مسطرة الوقود البديل
+alternative fuel rail pressure|ضغط مسطرة الوقود البديل
+alternative fuel rail pressure sensor|حساس ضغط مسطرة الوقود البديل
+alternative fuel tank|خزان الوقود البديل
+alternative fuel tank pressure sensor|حساس ضغط خزان الوقود البديل
+alternative fuel tank temperature sensor|حساس حرارة خزان الوقود البديل
+alternative fuel tank shutoff valve|صمام غلق خزان الوقود البديل
+alternative fuel shutoff valve|صمام غلق الوقود البديل
+alternative fuel temperature sensor|حساس حرارة الوقود البديل
+alternative fuel pump|مضخة الوقود البديل
+alternative fuel control module|وحدة التحكم بالوقود البديل
+alternative fuel level sensor|حساس مستوى الوقود البديل
+alternative fuel vaporizer|مبخّر الوقود البديل
+alternative fuel pressure regulator|منظّم ضغط الوقود البديل
+alternative fuel high pressure system|نظام الضغط العالي للوقود البديل
+alternative fuel hydraulic pressure sensor|حساس الضغط الهيدروليكي للوقود البديل
+alternative fuel disable|تعطيل الوقود البديل
+afcm|وحدة التحكم بالوقود البديل (AFCM)
+afcm power relay|ريليه تغذية وحدة الوقود البديل (AFCM)
+air-fuel ratio|نسبة الهواء إلى الوقود
+air fuel ratio|نسبة الهواء إلى الوقود
+air/fuel ratio|نسبة الهواء إلى الوقود
+air-fuel ratio imbalance|عدم توازن نسبة الهواء والوقود
+air/fuel ratio sensor|حساس نسبة الهواء إلى الوقود (A/F)
+air/fuel sensor|حساس نسبة الهواء إلى الوقود (A/F)
+air-fuel ratio sensor|حساس نسبة الهواء إلى الوقود (A/F)
+air fuel sensor|حساس نسبة الهواء إلى الوقود (A/F)
+af sensor|حساس نسبة الهواء إلى الوقود (A/F)
+air/fuel|~هواء/الوقود
+air/fuel mixture|خليط الهواء والوقود
+mixture|~خليط
+o2 sensor|حساس ~أوكسجين
+oxygen sensor|حساس ~أوكسجين
+o2 sensors|حساسات ~أوكسجين
+ho2s|حساس ~أوكسجين
+o2s|حساس ~أوكسجين
+o2|~أوكسجين
+o2 sensor signals|إشارات حساسات الأوكسجين
+o2 sensor heater|سخّان حساس ~أوكسجين
+ho2s heater|سخّان حساس ~أوكسجين
+ho2s heater control|~تحكم بسخّان حساس الأوكسجين
+ho2s heater resistance|مقاومة سخّان حساس ~أوكسجين
+o2 sensor heater control|~تحكم بسخّان حساس الأوكسجين
+o2 sensor reference voltage|~جهد ~مرجعي لحساس الأوكسجين
+o2 sensor reference ground|~أرضي ~مرجعي لحساس الأوكسجين
+o2 sensor positive current control|~تحكم بالتيار الموجب لحساس الأوكسجين
+o2 sensor negative current control|~تحكم بالتيار السالب لحساس الأوكسجين
+o2 sensor pumping current trim|معايرة تيار الضخ لحساس الأوكسجين
+o2 sensor signal|إشارة حساس ~أوكسجين
+o2 sensor/exhaust|حساس الأوكسجين/العادم
+pumping current|تيار ~ضخ
+lambda|لامدا
+lambda sensor|حساس ~أوكسجين
+lambda control|~تحكم بلامدا (خليط الوقود)
+catalyst|~كتلايزر
+catalyst system|نظام ~كتلايزر
+catalyst temperature|حرارة ~كتلايزر
+catalyst temperature sensor|حساس حرارة ~كتلايزر
+warm up catalyst|كتلايزر ~إحماء
+main catalyst|~كتلايزر ~رئيسي
+heated catalyst|~كتلايزر ~مسخّن
+catalyst heater|سخّان ~كتلايزر
+catalytic converter|~كتلايزر
+pre-catalyst|~كتلايزر ~أولي
+pre-catalyst fuel trim|تصحيح الوقود قبل الكتلايزر
+post catalyst fuel trim system|نظام تصحيح الوقود بعد الكتلايزر
+post catalyst fuel trim|تصحيح الوقود بعد الكتلايزر
+nox|أكاسيد النيتروجين (NOx)
+nox sensor|حساس أكاسيد النيتروجين (NOx)
+nox sensor heater|سخّان حساس NOx
+nox sensor heater control|~تحكم بسخّان حساس NOx
+nox adsorber|مصيدة أكاسيد النيتروجين (NOx)
+nox catalyst|محفّز أكاسيد النيتروجين (NOx)
+scr nox catalyst|محفّز اليوريا (SCR)
+scr|نظام اليوريا (SCR)
+scr catalyst|محفّز اليوريا (SCR)
+nh3 sensor|حساس الأمونيا (NH3)
+nh3 sensor heater|سخّان حساس الأمونيا (NH3)
+nh3|~أمونيا (NH3)
+hc adsorption catalyst|محفّز امتصاص الهيدروكربونات
+reductant|سائل ~يوريا (AdBlue)
+reductant injector|بخاخ ~يوريا
+reductant injection|حقن ~يوريا
+reductant injection valve|بخاخ ~يوريا
+reductant injection air pump|مضخة هواء حقن ~يوريا
+reductant injection air pressure sensor|حساس ضغط هواء حقن ~يوريا
+reductant injection air pressure|ضغط هواء حقن ~يوريا
+reductant level|مستوى ~يوريا
+reductant level sensor|حساس مستوى ~يوريا
+reductant tank|خزان ~يوريا
+reductant tank temperature sensor|حساس حرارة خزان ~يوريا
+reductant tank temperature|حرارة خزان ~يوريا
+reductant pump|مضخة ~يوريا
+reductant pump motor|محرك مضخة ~يوريا
+reductant pressure|ضغط ~يوريا
+reductant pressure sensor|حساس ضغط ~يوريا
+reductant temperature sensor|حساس حرارة ~يوريا
+reductant heater|سخّان ~يوريا
+reductant heater control module|وحدة ~تحكم بسخّان اليوريا
+reductant heater relay|ريليه سخّان ~يوريا
+reductant heater coolant control valve|صمام سائل تبريد سخّان ~يوريا
+reductant quality|جودة ~يوريا
+reductant quality sensor|حساس جودة ~يوريا
+reductant quality module|وحدة قياس جودة ~يوريا
+reductant metering unit|وحدة معايرة ~يوريا
+reductant metering unit heater|سخّان وحدة معايرة ~يوريا
+reductant metering valve|صمام معايرة ~يوريا
+reductant metering unit temperature sensor|حساس حرارة وحدة معايرة ~يوريا
+reductant purge control valve|صمام تفريغ ~يوريا
+reductant supply|تغذية ~يوريا
+reductant supply control valve|صمام تغذية ~يوريا
+reductant control module|وحدة ~تحكم باليوريا
+reductant line|أنبوب ~يوريا
+reductant flow|تدفق ~يوريا
+reductant quantity|كمية ~يوريا
+particulate filter|فلتر جزيئات العادم (DPF)
+particulate filter pressure sensor|حساس ضغط فلتر الجزيئات (DPF)
+particulate filter differential pressure sensor|حساس فرق ضغط فلتر الجزيئات (DPF)
+particulate filter differential pressure|فرق ضغط فلتر الجزيئات (DPF)
+particulate filter regeneration|تنظيف فلتر الجزيئات (Regeneration)
+particulate filter restriction|انسداد فلتر الجزيئات (DPF)
+particulate filter soot|سخام فلتر الجزيئات (DPF)
+diesel particulate filter|فلتر جزيئات الديزل (DPF)
+particulate matter sensor|حساس جزيئات العادم (PM)
+particulate matter sensor heater|سخّان حساس الجزيئات (PM)
+particulate matter|جزيئات ~عادم
+particulate matter sensor module|وحدة حساس الجزيئات (PM)
+particulate matter sensor regeneration|تنظيف حساس الجزيئات (PM)
+soot|~سخام
+regeneration|عملية ~تنظيف (Regeneration)
+diesel exhaust fluid|سائل اليوريا (AdBlue)
+air system|نظام الهواء الثانوي (AIR)
+air pump|مضخة الهواء الثانوي
+secondary air injection|حقن الهواء الثانوي (AIR)
+secondary air injection system|نظام الهواء الثانوي (AIR)
+secondary air injection (air) system|نظام الهواء الثانوي (AIR)
+secondary air injection system pump|مضخة الهواء الثانوي
+secondary air injection pump|مضخة الهواء الثانوي
+secondary air injection system relay|ريليه نظام الهواء الثانوي
+secondary air injection system switching valve|صمام تحويل الهواء الثانوي
+secondary air injection system control valve|صمام ~تحكم بالهواء الثانوي
+secondary air injection system flow/pressure sensor|حساس تدفق/ضغط الهواء الثانوي
+secondary air system|نظام الهواء الثانوي (AIR)
+secondary air|~هواء ~ثانوي
+air system switching valve|صمام تحويل الهواء الثانوي
+air system control valve|صمام ~تحكم بالهواء الثانوي
+air system pressure sensor|حساس ضغط الهواء الثانوي
+air system flow/pressure sensor|حساس تدفق/ضغط الهواء الثانوي
+air system air flow/pressure sensor|حساس تدفق/ضغط الهواء الثانوي
+air system relay|ريليه نظام الهواء الثانوي
+switching valve|صمام ~تحويل
+evap|نظام أبخرة الوقود (EVAP)
+evap system|نظام أبخرة الوقود (EVAP)
+evaporative emission system|نظام أبخرة الوقود (EVAP)
+evaporative emission control system|نظام أبخرة الوقود (EVAP)
+evaporative emission|أبخرة الوقود (EVAP)
+evaporative emission (evap) system|نظام أبخرة الوقود (EVAP)
+evap emission control system|نظام أبخرة الوقود (EVAP)
+evap system purge control valve|صمام تنقية أبخرة الوقود (Purge)
+evap system purge control|~تحكم بتنقية أبخرة الوقود
+evap purge control valve|صمام تنقية أبخرة الوقود (Purge)
+evap system purge flow|تدفق تنقية أبخرة الوقود
+evap purge flow|تدفق تنقية أبخرة الوقود
+evap system purge vapor line|أنبوب تنقية أبخرة الوقود
+evap system purge pump|مضخة تنقية أبخرة الوقود
+evap purge pump|مضخة تنقية أبخرة الوقود
+evap purge valve|صمام تنقية أبخرة الوقود (Purge)
+evap canister purge valve|صمام تنقية أبخرة الوقود (Purge)
+canister purge|تنقية علبة الكربون
+canister purge valve|صمام تنقية أبخرة الوقود (Purge)
+canister|علبة ~كربون (الكنيستر)
+charcoal canister|علبة ~كربون (الكنيستر)
+evap system vent valve|صمام تنفيس أبخرة الوقود (Vent)
+evap system vent control|~تحكم بتنفيس أبخرة الوقود
+evap system vent|تنفيس أبخرة الوقود
+evap vent control|~تحكم بتنفيس أبخرة الوقود
+evap vent valve|صمام تنفيس أبخرة الوقود (Vent)
+evap system pressure|ضغط نظام أبخرة الوقود (EVAP)
+evap system pressure sensor|حساس ضغط نظام أبخرة الوقود
+evap system pressure sensor/switch|حساس/مفتاح ضغط نظام أبخرة الوقود
+evap system leak detection pump|مضخة كشف تسريب أبخرة الوقود
+evap system leak detection pump switching valve|صمام تحويل مضخة كشف تسريب الأبخرة
+evap system switching valve|صمام تحويل نظام أبخرة الوقود
+evap system leak detection|كشف تسريب أبخرة الوقود
+evap system monitoring|مراقبة نظام أبخرة الوقود
+evap system integrity|إحكام نظام أبخرة الوقود
+leak detection pump|مضخة كشف ~تسريب
+refueling vapor control valve|صمام أبخرة ~تعبئة
+vapor canister|علبة ~كربون
+vapor|~أبخرة
+purge|~تنقية
+purge valve|صمام ~تنقية (Purge)
+purge solenoid|سولينويد ~تنقية (Purge)
+purge flow|تدفق ~تنقية
+vent valve|صمام ~تنفيس (Vent)
+vent solenoid|سولينويد ~تنفيس
+vent|~تنفيس
+ozone reduction catalyst temperature sensor|حساس حرارة محفّز الأوزون
+direct ozone reduction catalyst temperature sensor|حساس حرارة محفّز الأوزون
+direct ozone reduction catalyst|محفّز تقليل الأوزون
+turbocharger/supercharger|~تيربو/السوبرتشارجر
+turbocharger|~تيربو
+turbo|~تيربو
+supercharger|~سوبرتشارجر
+turbocharger/supercharger boost control|~تحكم بضغط التيربو/السوبرتشارجر
+turbocharger/supercharger boost control position sensor|حساس موضع ~تحكم بضغط التيربو
+turbocharger/supercharger boost control module|وحدة ~تحكم بضغط التيربو
+turbocharger/supercharger boost sensor|حساس ضغط ~تيربو/السوبرتشارجر
+turbocharger/supercharger boost|ضغط ~تيربو/السوبرتشارجر
+turbocharger/supercharger boost pressure|ضغط ~تيربو/السوبرتشارجر
+turbocharger/supercharger bypass valve|صمام تحويل ~تيربو (Bypass)
+turbocharger/supercharger wastegate|بوابة تصريف ~تيربو (Wastegate)
+turbocharger/supercharger wastegate solenoid|سولينويد بوابة تصريف ~تيربو (Wastegate)
+turbocharger/supercharger wastegate actuator|مشغّل بوابة تصريف ~تيربو (Wastegate)
+turbocharger/supercharger inlet pressure sensor|حساس ضغط مدخل ~تيربو
+turbocharger turbine|توربين ~تيربو
+turbocharger turbine inlet|مدخل توربين ~تيربو
+turbocharger turbine inlet temperature sensor|حساس حرارة مدخل توربين ~تيربو
+turbocharger turbine outlet|مخرج توربين ~تيربو
+turbocharger compressor|ضاغط ~تيربو
+turbocharger compressor inlet|مدخل ضاغط ~تيربو
+turbocharger compressor inlet pressure sensor|حساس ضغط مدخل ضاغط ~تيربو
+turbocharger compressor inlet temperature sensor|حساس حرارة مدخل ضاغط ~تيربو
+turbocharger compressor outlet temperature sensor|حساس حرارة مخرج ضاغط ~تيربو
+turbocharger speed sensor|حساس سرعة ~تيربو
+turbocharger oil|زيت ~تيربو
+turbocharger surge valve|صمام تفريغ ~تيربو
+supercharger disconnect clutch|كلتش فصل ~سوبرتشارجر
+boost|ضغط ~شحن
+boost pressure|ضغط ~شحن
+boost pressure control|~تحكم بضغط الشحن
+boost pressure sensor|حساس ضغط ~شحن
+boost sensor|حساس ضغط ~شحن
+boost control|~تحكم بضغط الشحن
+wastegate|بوابة ~تصريف (Wastegate)
+wastegate solenoid|سولينويد بوابة ~تصريف (Wastegate)
+wastegate position sensor|حساس موضع بوابة ~تصريف
+bypass valve|صمام ~تحويل
+bypass valve position sensor|حساس موضع صمام ~تحويل
+bypass|~تحويلة
+camshaft|عمود ~كامات
+camshaft position|موضع عمود ~كامات
+camshaft position sensor|حساس عمود ~كامات (CMP)
+camshaft position actuator|مشغّل توقيت عمود ~كامات (VVT)
+camshaft position actuator position sensor|حساس موضع مشغّل ~كامات (VVT)
+camshaft position actuator temperature sensor|حساس حرارة مشغّل ~كامات (VVT)
+camshaft position control module|وحدة ~تحكم بتوقيت الكامات
+camshaft position timing|توقيت عمود ~كامات
+camshaft position signal|إشارة موضع عمود ~كامات
+camshaft timing|توقيت عمود ~كامات
+camshaft profile actuator|مشغّل رفعة الصمامات (VVL)
+camshaft profile actuator position sensor|حساس موضع مشغّل رفعة الصمامات (VVL)
+camshaft profile control|~تحكم برفعة الصمامات (VVL)
+cam|~كامات
+crankshaft|عمود ~كرنك
+crankshaft position|موضع عمود ~كرنك
+crankshaft position sensor|حساس عمود ~كرنك (CKP)
+crankshaft position system variation|معايرة تفاوت حساس ~كرنك
+crankshaft position timing|توقيت عمود ~كرنك
+crankshaft/camshaft timing|توقيت ~كرنك مع الكامات
+ckp sensor|حساس عمود ~كرنك (CKP)
+cmp sensor|حساس عمود ~كامات (CMP)
+rocker arm actuator|مشغّل أذرع الصمامات (VVL)
+rocker arm actuator position sensor|حساس موضع أذرع الصمامات (VVL)
+rocker arm control|~تحكم بأذرع الصمامات (VVL)
+rocker arm|أذرع ~صمامات
+rocker arm oil pressure|ضغط زيت أذرع ~صمامات
+rocker arm oil temperature|حرارة زيت أذرع ~صمامات
+valve lift|رفعة ~صمامات
+valve timing|توقيت ~صمامات
+variable valve timing|توقيت الصمامات المتغيّر (VVT)
+vvt|توقيت الصمامات المتغيّر (VVT)
+vvt solenoid|سولينويد توقيت الصمامات (VVT)
+oil control valve|صمام ~تحكم بالزيت (OCV)
+knock|~طرق (النوك)
+knock sensor|حساس ~طرق (النوك)
+knock control|~تحكم بالطرق (النوك)
+knock/combustion vibration sensor|حساس الطرق/اهتزاز الاحتراق (النوك)
+combustion vibration|اهتزاز ~احتراق
+ignition|~إشعال
+ignition coil|كويل ~إشعال
+ignition coil primary|~ملف ~أولي لكويل الإشعال
+ignition coil secondary|~ملف ~ثانوي لكويل الإشعال
+ignition coil primary/secondary|ملفات كويل ~إشعال
+ignition control|~تحكم بالإشعال
+ignition control module|وحدة ~تحكم بالإشعال
+ignition control signal|إشارة ~تحكم بالإشعال
+ignition timing|توقيت ~إشعال
+ignition timing adjustment|ضبط توقيت ~إشعال
+ignition switch|مفتاح ~تشغيل (السويچ)
+ignition switch run/start position|وضع التشغيل في السويچ
+ignition switch accessory position|وضع الملحقات في السويچ
+ignition switch on/start position|وضع التشغيل في السويچ
+ignition/distributor engine speed input|إشارة سرعة المحرك من الديستربيوتر
+ignition/distributor|الإشعال/الديستربيوتر
+ignition module|وحدة ~إشعال
+ignition feedback|~إشارة ~راجعة للإشعال
+igniter|وحدة ~إشعال (Igniter)
+ignitor|وحدة ~إشعال (Igniter)
+distributor|~ديستربيوتر
+spark|~شرارة
+spark plug|شمعة ~احتراق (البلك)
+spark timing|توقيت ~شرارة
+timing reference|~إشارة ~مرجعية للتوقيت
+timing reference high resolution signal|إشارة التوقيت المرجعية عالية الدقة
+timing|~توقيت
+ion sense module|وحدة ~استشعار ~أيوني
+ion current sense|قياس ~تيار ~أيوني
+glow plug|شمعة ~تسخين
+glow plugs|شمعات ~تسخين
+glow plug/heater|شمعات التسخين/السخّان
+glow plug control module|وحدة ~تحكم بشمعات التسخين
+glow plug module|وحدة شمعات ~تسخين
+glow plug lamp|لمبة شمعات ~تسخين
+glow plug relay|ريليه شمعات ~تسخين
+cylinder|~سلندر
+cylinders|~سلندرات
+cylinder head|رأس ~محرك
+cylinder head temperature|حرارة رأس ~محرك
+cylinder head temperature sensor|حساس حرارة رأس ~محرك
+cylinder pressure|ضغط ~سلندر
+cylinder pressure sensor|حساس ضغط ~سلندر
+cylinder deactivation|نظام تعطيل ~سلندرات
+cylinder deactivation system|نظام تعطيل ~سلندرات
+deactivation/intake valve|صمام التعطيل/السحب
+deactivation/intake valve control|~تحكم بصمام التعطيل/السحب
+deactivation/exhaust valve|صمام التعطيل/العادم
+combustion|~احتراق
+compression|~انضغاط
+crankcase|علبة ~كرنك
+crankcase pressure|ضغط علبة ~كرنك
+crankcase pressure sensor|حساس ضغط علبة ~كرنك
+crankcase ventilation|تهوية علبة ~كرنك
+crankcase ventilation system|نظام تهوية علبة الكرنك (PCV)
+crankcase temperature sensor|حساس حرارة علبة ~كرنك
+crankcase oil separation|فصل زيت علبة ~كرنك
+pcv|تهوية علبة الكرنك (PCV)
+pcv system|نظام تهوية علبة الكرنك (PCV)
+pcv heater|سخّان PCV
+piston cooling oil control|~تحكم بزيت تبريد المكابس
+piston|~مكبس (البستم)
+oil|~زيت
+oil pressure|ضغط ~زيت
+oil pressure switch|مفتاح ضغط ~زيت
+oil pressure sensor|حساس ضغط ~زيت
+oil temperature|حرارة ~زيت
+oil temperature sensor|حساس حرارة ~زيت
+oil level|مستوى ~زيت
+oil pump|مضخة ~زيت
+oil life|عمر ~زيت
+vacuum|~فاكيوم
+vacuum pump|مضخة ~فاكيوم
+vacuum switch|مفتاح ~فاكيوم
+vacuum reservoir|خزان ~فاكيوم
+vacuum reservoir/pump|خزان/مضخة ~فاكيوم
+cruise control|مثبّت ~سرعة
+cruise control system|نظام مثبّت ~سرعة
+cruise control module|وحدة مثبّت ~سرعة
+cruise control servo|سيرفو مثبّت ~سرعة
+cruise control servo control|~تحكم بسيرفو مثبّت السرعة
+cruise control vent control|~تحكم بتنفيس مثبّت السرعة
+cruise control vacuum control|~تحكم بفاكيوم مثبّت السرعة
+cruise control input|إشارات مثبّت ~سرعة
+cruise control multi-function input|~إشارات ~متعددة لمثبّت السرعة
+cruise control on signal|إشارة تشغيل مثبّت ~سرعة
+cruise control switch|مفتاح مثبّت ~سرعة
+cruise|مثبّت ~سرعة
+adaptive cruise control|مثبّت السرعة التكيّفي (الرادار)
+adaptive cruise control module|وحدة مثبّت السرعة التكيّفي (الرادار)
+starter|~سلف
+starter relay|ريليه ~سلف
+starter motor|محرك ~سلف
+starter switch|مفتاح ~سلف
+starter disable|تعطيل ~سلف
+starter motor disabled|تعطيل ~سلف
+starter/generator|السلف/المولّد
+starter/generator control module|وحدة ~تحكم بالسلف/المولّد
+starter/generator belt tensioner|شدّاد سير السلف/المولّد
+start enable|سماح ~تشغيل
+start signal|إشارة ~تشغيل
+starting|~تشغيل
+generator control|~تحكم بالدينمو
+generator lamp/l terminal|لمبة الدينمو (طرف L)
+generator lamp/l-terminal|لمبة الدينمو (طرف L)
+generator field/f terminal|مجال الدينمو (طرف F)
+generator l-terminal|طرف L في الدينمو
+generator f-terminal|طرف F في الدينمو
+generator field terminal|طرف المجال في الدينمو
+alternator|~دينمو
+charging system|نظام ~شحن
+charging system voltage|جهد نظام ~شحن
+system voltage|جهد ~نظام
+battery|~بطارية
+battery voltage|جهد ~بطارية
+battery temperature sensor|حساس حرارة ~بطارية
+battery temperature|حرارة ~بطارية
+battery monitor module|وحدة مراقبة ~بطارية
+battery thermal management|~إدارة ~حرارية للبطارية
+sensor reference voltage|~جهد ~مرجعي للحساسات (5V)
+reference voltage|~جهد ~مرجعي
+sensor supply voltage|جهد تغذية ~حساسات
+5 volt reference|~جهد ~مرجعي (5 فولت)
+5 volt supply|تغذية 5 فولت
+auxiliary 5 volt supply|تغذية 5 فولت المساعدة
+actuator supply voltage|جهد تغذية ~مشغّلات
+supply voltage|جهد ~تغذية
+supply voltage control|~تحكم بجهد التغذية
+power supply|~تغذية
+power relay|ريليه ~تغذية
+main relay|~ريليه ~رئيسي
+ecm/pcm|كمبيوتر المحرك (ECM/PCM)
+ecm/pcm power relay|ريليه تغذية كمبيوتر المحرك
+ecm/pcm engine off timer|مؤقّت إطفاء المحرك في الكمبيوتر
+ecm/pcm housekeeping data|بيانات التشغيل في كمبيوتر المحرك
+ecm/tcm|كمبيوتر المحرك/ناقل الحركة
+ecm|كمبيوتر المحرك (ECM)
+pcm|كمبيوتر المحرك (PCM)
+ecu|وحدة التحكم الإلكترونية (ECU)
+engine control module|كمبيوتر المحرك (ECM)
+powertrain control module|كمبيوتر المحرك (PCM)
+mil|لمبة فحص المحرك (MIL)
+malfunction indicator lamp|لمبة فحص المحرك (MIL)
+malfunction indicator lamp (mil)|لمبة فحص المحرك (MIL)
+mil control|~تحكم بلمبة فحص المحرك
+check engine lamp|لمبة فحص المحرك
+immobilizer|مانع ~تشغيل (الإيموبلايزر)
+vehicle immobilizer control module|وحدة مانع التشغيل (الإيموبلايزر)
+immobilizer control module|وحدة مانع التشغيل (الإيموبلايزر)
+vehicle speed|سرعة ~سيارة
+vehicle speed sensor|حساس سرعة ~سيارة (VSS)
+vehicle speed sensor/brake switch|حساس السرعة/مفتاح الفرامل
+vss|حساس سرعة ~سيارة (VSS)
+torque management|إدارة ~عزم
+torque management request input signal|إشارة طلب إدارة ~عزم
+torque management feedback signal|إشارة رجوع إدارة ~عزم
+torque|~عزم
+stop-start|نظام الإطفاء التلقائي (Stop-Start)
+stop-start mode lamp|لمبة نظام الإطفاء التلقائي
+stop-start switch|مفتاح نظام الإطفاء التلقائي
+pto|مأخذ القدرة (PTO)
+pto control|~تحكم بمأخذ القدرة (PTO)
+pto speed control|~تحكم بسرعة مأخذ القدرة (PTO)
+pto engine shutdown|إطفاء المحرك من مأخذ القدرة (PTO)
+special purpose output|~خرج ~خاص
+fuel tank selector valve|صمام اختيار خزان ~وقود
+driver mode select switch|مفتاح اختيار وضع القيادة
+electronics coolant pump|مضخة تبريد الإلكترونيات
+motor electronics coolant pump|مضخة تبريد إلكترونيات المحرك
+motor electronics coolant temperature sensor|حساس حرارة تبريد إلكترونيات المحرك
+auxiliary coolant pump|مضخة ~تبريد ~مساعدة
+auxiliary cooling system coolant temperature sensor|حساس حرارة نظام التبريد المساعد
+humidity sensor|حساس ~رطوبة
+cold start|~تشغيل ~بارد
+injector control module|وحدة ~تحكم بالبخاخات
+rough road|~طريق ~وعر

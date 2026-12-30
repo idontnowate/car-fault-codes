@@ -1,0 +1,382 @@
+# second round: chunks found missing in the generic (SAE) titles
+# --- restraints and seats
+driver knee air bag deployment control|إطلاق وسادة ركبة السائق الهوائية
+passenger knee air bag deployment control|إطلاق وسادة ركبة الراكب الهوائية
+knee air bag deployment loop|دائرة إطلاق وسادة الركبة الهوائية
+left side deployment stage 1 loop|دائرة إطلاق الوسادة الجانبية اليسرى (المرحلة 1)
+left side deployment stage 2 loop|دائرة إطلاق الوسادة الجانبية اليسرى (المرحلة 2)
+right side deployment stage 1 loop|دائرة إطلاق الوسادة الجانبية اليمنى (المرحلة 1)
+right side deployment stage 2 loop|دائرة إطلاق الوسادة الجانبية اليمنى (المرحلة 2)
+seat belt tension sensor|حساس شدّ حزام ~أمان
+seatbelt tension sensor|حساس شدّ حزام ~أمان
+roll over sensor|حساس انقلاب السيارة
+rollover sensor|حساس انقلاب السيارة
+restraint system malfunction audible indicator|التنبيه الصوتي لعطل الوسائد الهوائية
+restraint system malfunction indicator|لمبة عطل الوسائد الهوائية
+restraint system passenger disable indicator|لمبة تعطيل وسادة الراكب
+passenger restraints disable switch|مفتاح تعطيل وسادة الراكب
+restraints sensor 1|حساس الوسائد الهوائية رقم 1
+restraints sensor 2|حساس الوسائد الهوائية رقم 2
+restraints sensor 3|حساس الوسائد الهوائية رقم 3
+restraints sensor 4|حساس الوسائد الهوائية رقم 4
+restraints sensor 5|حساس الوسائد الهوائية رقم 5
+restraints sensor 6|حساس الوسائد الهوائية رقم 6
+driver monitoring camera|كاميرا مراقبة السائق
+driver monitoring system module|وحدة مراقبة السائق
+buckle switch|مفتاح قفل ~حزام
+driver seat forward/back switch|مفتاح حركة مقعد السائق (أمام/خلف)
+driver seat tilt position sensor|حساس ميلان مقعد السائق
+driver power seat up/down|حركة مقعد السائق الكهربائي (فوق/تحت)
+driver power seat recline|ظهر مقعد السائق الكهربائي
+impact classification system module|وحدة تصنيف التصادم
+# --- climate, body
+outside temperature sensor|حساس حرارة ~جو
+sun load sensor|حساس أشعة ~شمس
+hvac discharge air temperature sensor|حساس حرارة الهواء الخارج من المكيّف
+upper left duct air temperature sensor|حساس حرارة مجرى الهواء العلوي الأيسر
+hvac air temperature internal sensor|حساس حرارة الهواء الداخلي للمكيّف
+hvac air temperature external sensor|حساس حرارة الهواء الخارجي للمكيّف
+rear hvac air cutoff actuator|موتور قطع هواء المكيّف الخلفي
+air intake actuator|موتور بوابة سحب ~هواء
+windshield temperature sensor|حساس حرارة الزجاج الأمامي
+trunk lid release switch|مفتاح فتح الصندوق الخلفي
+rear defrost switch|مفتاح مدفئ الزجاج الخلفي
+turn signal|إشارة ~انعطاف
+sensor cleaning air blower actuator|نافخ هواء تنظيف الحساسات
+sensor cleaning air blower actuator control|~تحكم بنافخ هواء تنظيف الحساسات
+sensor cleaning air blower actuator control relay|ريليه نافخ هواء تنظيف الحساسات
+pedestrian alert speaker|سماعة تنبيه ~مشاة
+refrigerant distribution valve|صمام توزيع غاز ~مكيف
+refrigerant distribution valve actuator|مشغّل صمام توزيع غاز ~مكيف
+refrigerant expansion valve actuator|مشغّل صمام تمدد غاز ~مكيف
+variable compressor|كمبروسر المكيّف المتغيّر
+# --- chassis
+hydraulic release|تحرير ضغط ~فرامل
+tone wheel|ترس حساس سرعة العجلة (Tone Wheel)
+brake booster travel sensor|حساس مشوار سيرفو ~فرامل
+brake booster internal power driver|مرحلة القدرة الداخلية لسيرفو الفرامل
+brake hydraulic|دائرة الفرامل الهيدروليكية
+delivered driving torque|عزم الدفع الفعلي
+requested driving torque|عزم الدفع المطلوب
+pwm for traction control|إشارة PWM الخاصة بمانع الانزلاق
+tire diameter|قطر ~إطار
+abs malfunction indicator|لمبة عطل ~ABS
+brake system malfunction indicator|لمبة عطل ~فرامل
+tire pressure monitor malfunction indicator|لمبة عطل مراقبة ضغط الإطارات
+traction active indicator|لمبة عمل مانع الانزلاق
+traction disable indicator|لمبة إيقاف مانع الانزلاق
+tcs disable switch|مفتاح إيقاف مانع الانزلاق (TCS)
+4wd/awd power transfer unit actuator|مشغّل وحدة نقل حركة الدفع الرباعي (PTU)
+4wd/awd power transfer unit temperature sensor|حساس حرارة وحدة نقل حركة الدفع الرباعي (PTU)
+4wd/awd power transfer unit position sensor|حساس موضع وحدة نقل حركة الدفع الرباعي (PTU)
+4wd drive coupling|كوبلنك ~دفع ~رباعي
+4wd/awd range actuator|مشغّل اختيار مدى الدفع الرباعي
+all wheel drive control module|وحدة ~تحكم بالدفع الرباعي
+abs valve block supply voltage|جهد تغذية بلوك صمامات ~ABS
+abs pump motor supply voltage|جهد تغذية محرك مضخة ~ABS
+brake pedal stroke sensor|حساس مشوار دواسة ~فرامل
+brake pedal apply sensor|حساس الضغط على دواسة ~فرامل
+brake pump run time|زمن عمل مضخة ~فرامل
+transfer case motor a or b|محرك علبة التوزيع (4x4) A أو B
+transfer case motor|محرك علبة ~توزيع (4x4)
+transfer case high range switch|مفتاح السرعات العالية في علبة التوزيع (4H)
+transfer case low range switch|مفتاح السرعات البطيئة في علبة التوزيع (4L)
+encoder motor|محرك علبة التوزيع (Encoder Motor)
+rear drive clutch solenoid valve|صمام سولينويد كلتش الدفع الخلفي
+bscm/ebbc hydraulic unit|الوحدة الهيدروليكية للفرامل
+brake blending separation valve|صمام فصل الفرامل المدمجة
+brake blending system|نظام الفرامل المدمجة (هيدروليك + استرجاع كهربائي)
+brake blending actuator|مشغّل الفرامل المدمجة
+brake master cylinder cut off valve|صمام قطع ماستر الفرامل
+master cylinder pressure sensor|حساس ضغط ماستر ~فرامل
+master cylinder piston position|موضع مكبس ماستر ~فرامل
+driver applied pressure|ضغط السائق على ~فرامل
+brake transmission shift interlock (btsi)|قفل ذراع الگير المرتبط بالفرامل (BTSI)
+rear drive shaft speed sensor|حساس سرعة عمود ~دفع ~خلفي
+front half shaft speed sensor|حساس سرعة نصف المحور الأمامي
+variable effort steering lock/safety actuator|مشغّل قفل/أمان المقود متغيّر الجهد
+service/park brake chamber pressure sensor|حساس ضغط حجرة الفرامل
+service/park brake chamber pressure|ضغط حجرة ~فرامل
+acceleration or position sensor|حساس التسارع أو الموضع
+electric park brake actuator right|مشغّل البريك اليدوي الكهربائي الأيمن
+electric park brake module|وحدة البريك اليدوي الكهربائي
+device power|تغذية ~جهاز
+control module voltage reference output|خرج الجهد المرجعي من وحدة التحكم
+tpms receiver|مستقبل حساسات ضغط الإطارات (TPMS)
+tpms initiator front|منبّه حساسات ضغط الإطارات الأمامي (TPMS)
+tire pressure monitoring module|وحدة مراقبة ضغط الإطارات (TPMS)
+tcs control channel|قناة ~تحكم بمانع الانزلاق (TCS)
+pwm brake pressure modulation|~تحكم بضغط الفرامل (PWM)
+# --- fuel, air, exhaust
+turbine|~توربين
+turbocharger outlet pressure sensor|حساس ضغط خروج ~تيربو
+turbocharger interstage pressure sensor|حساس ضغط ما بين مرحلتي ~تيربو
+turbocharger compressor outlet switching valve|صمام تحويل خروج كمبروسر ~تيربو
+turbocharger turbine inlet valve motor driver|مرحلة تشغيل محرك صمام دخول توربين التيربو
+turbocharger/supercharger inlet pressure|ضغط دخول التيربو/السوبرتشارجر
+charge air cooler outlet pressure sensor|حساس ضغط خروج ~انتركولر
+charge air cooler outlet temperature sensor|حساس حرارة خروج ~انتركولر
+charge air cooler coolant pump|مضخة تبريد ~انتركولر
+charge air cooler cooling fan|مروحة ~انتركولر
+air assisted injector control|~تحكم بالبخاخ المدعوم بالهواء
+air assisted injector|البخاخ المدعوم بالهواء
+low pressure fuel system pressure|ضغط ~وقود في دورة الضغط المنخفض
+low pressure fuel system sensor|حساس دورة الوقود منخفضة الضغط
+fuel pressure relief control|~تحكم بتصريف ضغط الوقود
+engine coolant flow|تدفق سائل تبريد ~محرك
+fuel composition|تركيبة ~وقود
+engine shutoff solenoid|سولينويد إطفاء ~محرك
+injector/injection timing control|~تحكم بتوقيت الحقن
+injection pulse|نبضة ~حقن
+injection pulse offset|إزاحة نبضة ~حقن
+fuel fill door|غطاء فتحة ~وقود
+fuel fill door position sensor/switch|حساس/مفتاح غطاء فتحة ~وقود
+fuel fill door lock|قفل غطاء فتحة ~وقود
+fuel fill door lock control|~تحكم بقفل غطاء فتحة الوقود
+fuel fill door unlock control|~تحكم بفتح غطاء فتحة الوقود
+fuel fill door lock position sensor/switch|حساس/مفتاح قفل غطاء فتحة ~وقود
+fuel fill door open request sensor/switch|حساس/مفتاح طلب فتح غطاء فتحة ~وقود
+fuel heater control module|وحدة ~تحكم بسخّان الوقود
+fuel injector group|مجموعة ~بخاخات
+fuel injector group a supply|تغذية مجموعة البخاخات A
+fuel injector group b supply|تغذية مجموعة البخاخات B
+fuel injector group supply|تغذية مجموعة ~بخاخات
+crankcase ventilation hose connection sensor|حساس توصيل هوز تهوية علبة ~كرنك
+evap system leak detection pump|مضخة كشف تسرّب أبخرة ~وقود
+evap system high load purge line|خط تنقية الأبخرة عند الحمل العالي
+evap system pressure sensor/switch|حساس/مفتاح ضغط نظام الأبخرة
+evap fuel vapor temperature sensor|حساس حرارة أبخرة ~وقود
+evaporative emission system leak detection control module|وحدة كشف تسرّب أبخرة الوقود
+alternative fuel vaporizer outlet temperature sensor|حساس حرارة خروج مبخّر الوقود البديل
+outlet temperature sensor|حساس حرارة ~خروج
+outlet pressure sensor|حساس ضغط ~خروج
+inlet pressure sensor|حساس ضغط ~دخول
+compression stroke valve control|~تحكم بصمام شوط الضغط
+alternative fuel rail/system pressure|ضغط مسطرة/نظام الوقود البديل
+alternative fuel rail pressure regulator inlet pressure sensor|حساس ضغط دخول منظّم الوقود البديل
+alternative fuel rail pressure regulator inlet pressure|ضغط دخول منظّم الوقود البديل
+alternative fuel return line valve|صمام خط الراجع للوقود البديل
+alternative fuel return line|خط الراجع للوقود البديل
+alternative fuel consumption|استهلاك الوقود البديل
+alternative fuel tank vacuum insulation|عزل التفريغ لخزان الوقود البديل
+vacuum insulation|عزل ~تفريغ
+alternative fuel low pressure system|دورة الضغط المنخفض للوقود البديل
+alternative fuel high pressure system|دورة الضغط العالي للوقود البديل
+diesel fuel presence sensor|حساس وجود الديزل
+hydrogen tank valve enable|تفعيل صمام خزان الهيدروجين
+valve enable|تفعيل ~صمام
+hydrogen tank high pressure sensor|حساس الضغط العالي لخزان الهيدروجين
+sulfur|~كبريت
+reductant/regeneration supply|تغذية اليوريا/إعادة التوليد
+reductant tank cap switch|مفتاح غطاء خزان ~يوريا
+reductant consumption|استهلاك سائل ~يوريا
+reductant tank temperature|حرارة خزان ~يوريا
+reductant control module power relay|ريليه تغذية وحدة ~تحكم باليوريا
+reductant control module power relay/relays|ريليهات تغذية وحدة ~تحكم باليوريا
+reductant system malfunction lamp|لمبة عطل نظام اليوريا
+scr nox catalyst inlet temperature|حرارة دخول محفّز اليوريا (SCR)
+scr nox catalyst outlet temperature|حرارة خروج محفّز اليوريا (SCR)
+particulate filter regeneration|عملية حرق سخام فلتر العادم (DPF)
+particulate filter regeneration duration|مدة حرق سخام فلتر العادم (DPF)
+particulate filter regeneration frequency|تكرار حرق سخام فلتر العادم (DPF)
+diesel particulate filter regeneration duration|مدة حرق سخام فلتر العادم (DPF)
+diesel particulate filter regeneration frequency|تكرار حرق سخام فلتر العادم (DPF)
+catalyst feedgas|الغاز الداخل إلى الكتلايزر
+particulate filter feedgas|الغاز الداخل إلى فلتر العادم (DPF)
+engine pre-ignition|~اشتعال ~مبكر
+engine oil|زيت ~محرك
+engine hot lamp|لمبة حرارة ~محرك
+engine restart|إعادة تشغيل ~محرك
+glow plug sense|مراقبة شمعات ~تسخين
+ion sense system|نظام قياس التأيّن (Ion Sense)
+propulsion system inactive timer|مؤقّت توقف منظومة الدفع
+propulsion torque|عزم ~دفع
+closed throttle position switch|مفتاح وضع إغلاق الثروتل
+fan power/ground|تغذية/أرضي ~مروحة
+generator voltage sense|قياس جهد ~دينمو
+stop-start status signal|إشارة حالة نظام Stop-Start
+economy mode switch|مفتاح ~وضع ~اقتصادي (ECO)
+economy mode lamp|لمبة ~وضع ~اقتصادي (ECO)
+brake pressure sensor|حساس ضغط ~فرامل
+brake pedal position sensor|حساس موضع دواسة ~فرامل
+driver display serial communication|اتصال شاشة العدّادات
+throttle actuator controller|متحكّم الثروتل الكهربائي
+pto enable switch|مفتاح تفعيل مأخذ القدرة (PTO)
+pto sense|مراقبة مأخذ القدرة (PTO)
+pto engaged lamp|لمبة تعشيق مأخذ القدرة (PTO)
+electrical system voltage stabilizer control module|وحدة تثبيت جهد كهرباء السيارة
+battery isolation/voltage stabilization|عزل البطارية/تثبيت الجهد
+battery isolation/voltage stabilization control module|وحدة عزل البطارية/تثبيت الجهد
+engine off timer|مؤقّت إطفاء ~محرك
+ecm/pcm internal engine off timer|مؤقّت إطفاء المحرك داخل الكمبيوتر
+control module power off timer|مؤقّت فصل تغذية وحدة التحكم
+ecm/pcm power relay|ريليه تغذية كمبيوتر المحرك
+tcm power relay|ريليه تغذية كمبيوتر ناقل الحركة
+afcm power relay|ريليه تغذية وحدة الوقود البديل
+intermediate system voltage|~جهد ~وسيط
+starter/generator excitation current|تيار تهييج السلف/الدينمو
+belt integrated starter generator belt tensioner|شدّاد قايش السلف/الدينمو المدمج
+starter / generator control module|وحدة ~تحكم بالسلف/الدينمو
+# --- transmission
+transmission range multi-function select|اختيار وضعيات ناقل الحركة
+transmission fluid filter|فلتر زيت ناقل ~حركة
+transmission fluid|زيت ناقل ~حركة
+transmission adaptive values|قيم تكيّف ناقل ~حركة
+planetary gear set|مجموعة التروس الكوكبية
+planetary gear set control module|وحدة ~تحكم بالتروس الكوكبية
+normal/performance switch|مفتاح الوضع العادي/الرياضي
+up and down shift switch|مفتاح التبديل اليدوي (+/-)
+upshift/skip shift lamp|لمبة التبديل للأعلى
+drive switch input|إشارة مفتاح وضع القيادة (D)
+transfer case control system|نظام ~تحكم بعلبة التوزيع
+transmission control system|نظام ~تحكم بناقل الحركة
+hydraulic accumulator solenoid|سولينويد مجمّع الضغط الهيدروليكي
+hydraulic pressure unit|وحدة ~ضغط ~هيدروليكي
+transmission range select motor|محرك اختيار وضعيات ناقل الحركة
+park pawl motor|محرك قفل ~وقوف (P)
+park lock/pawl actuator|مشغّل قفل ~وقوف (P)
+park lock/pawl control module|وحدة ~تحكم بقفل الوقوف (P)
+four wheel drive (4wd) low switch|مفتاح الدفع الرباعي البطيء (4L)
+four wheel drive (4wd) range signal|إشارة مدى الدفع الرباعي
+gate select direction|اتجاه اختيار مسار ذراع التعشيق
+engine disconnect clutch|كلتش فصل ~محرك
+gear selection actuator position sensor|حساس موضع مشغّل اختيار ~سرعة
+intermediate shaft selection actuator position sensor|حساس موضع مشغّل اختيار ~عمود ~وسيط
+input/turbine speed sensor|حساس سرعة عمود الدخول/التوربين
+gear shift lock solenoid/actuator|سولينويد/مشغّل قفل ~تعشيق
+electronic gear shift|~تعشيق ~إلكتروني
+# --- hybrid / EV
+dc/ac converter high voltage power outlet|مأخذ كهرباء الجهد العالي لمحوّل DC/AC
+high voltage power outlet|مأخذ كهرباء الجهد العالي
+battery charger coupler status indicator|لمبة حالة قابس ~شحن
+charge status indicator|لمبة حالة ~شحن
+hybrid/ev battery pack cooling fan 1 sense|مراقبة مروحة تبريد بطارية الجهد العالي 1
+hybrid/ev battery pack cooling fan 2 sense|مراقبة مروحة تبريد بطارية الجهد العالي 2
+hybrid/ev battery pack cooling fan enable|تفعيل مروحة تبريد بطارية الجهد العالي
+hybrid/ev electronics coolant pump|مضخة تبريد إلكترونيات الجهد العالي
+hybrid/ev battery pack cell thickness|سماكة خلايا بطارية الجهد العالي
+cell thickness sensor|حساس سماكة ~خلايا
+cell thickness|سماكة ~خلايا
+charge sequence signal|إشارة تسلسل ~شحن
+hybrid/ev battery power off|فصل بطارية الجهد العالي
+battery energy control module|وحدة ~تحكم بطاقة البطارية
+hybrid generator|مولّد نظام الهايبرد
+hybrid/ev battery system discharge time|زمن تفريغ نظام الجهد العالي
+hybrid/ev battery system precharge time|زمن الشحن الأولي لنظام الجهد العالي
+battery charger system precharge time|زمن الشحن الأولي للشاحن
+battery charger hybrid/ev system discharge time|زمن تفريغ نظام الجهد العالي للشاحن
+dc/dc converter step down voltage|خفض الجهد في محوّل DC/DC
+dc/dc converter step up voltage|رفع الجهد في محوّل DC/DC
+hybrid/ev battery discharging voltage|جهد تفريغ بطارية الجهد العالي
+hybrid/ev battery discharging current|تيار تفريغ بطارية الجهد العالي
+12 volt power module|وحدة تغذية 12 فولت
+14 volt power module|وحدة تغذية 14 فولت
+42 volt power module|وحدة تغذية 42 فولت
+48 volt power module|وحدة تغذية 48 فولت
+12 volt power module current sensor|حساس تيار وحدة تغذية 12 فولت
+14 volt power module current sensor|حساس تيار وحدة تغذية 14 فولت
+14 volt power module internal|وحدة تغذية 14 فولت
+14 volt power module internal temperature|حرارة وحدة تغذية 14 فولت
+battery charger 12 volt output voltage sensor|حساس جهد خرج الشاحن 12 فولت
+battery charger 12 volt output current sensor|حساس تيار خرج الشاحن 12 فولت
+battery charger 12 volt output power|خرج الشاحن 12 فولت
+battery charger 14 volt output voltage sensor|حساس جهد خرج الشاحن 14 فولت
+battery charger 14 volt output current sensor|حساس تيار خرج الشاحن 14 فولت
+battery charger 14 volt output power|خرج الشاحن 14 فولت
+battery charger input frequency|تردد دخل ~شاحن
+battery charger module forced shutdown voltage|جهد الإيقاف الإجباري لوحدة الشاحن
+hybrid/ev battery system discharge|تفريغ نظام الجهد العالي
+hybrid/ev battery disable|تعطيل بطارية الجهد العالي
+hybrid/ev discharge system|نظام تفريغ ~جهد ~عالي
+hybrid/ev battery inductive charger control module processor|معالج وحدة الشاحن اللاسلكي
+hybrid/ev battery inductive charger control module|وحدة ~تحكم بالشاحن اللاسلكي
+hybrid/ev battery inductive charger|الشاحن اللاسلكي لبطارية الجهد العالي
+hybrid/ev battery inductive charger output voltage|جهد خرج الشاحن اللاسلكي
+hybrid/ev battery inductive charger input voltage|جهد دخل الشاحن اللاسلكي
+hybrid/ev battery inductive charger input|دخل الشاحن اللاسلكي
+hybrid/ev battery inductive charger high voltage interlock|قفل أمان الجهد العالي للشاحن اللاسلكي
+drive motor excitation current sensor|حساس تيار التهييج لمحرك الدفع
+excitation current sensor|حساس تيار ~تهييج
+excitation current|تيار ~تهييج
+clutch enable|تفعيل ~كلتش
+clutch pawl position|موضع لسان قفل ~كلتش
+off-board charger control module|وحدة ~تحكم بالشاحن الخارجي
+battery management control module|وحدة إدارة البطارية (BMS)
+air inlet pressure sensor|حساس ضغط دخول ~هواء
+expander inlet pressure sensor|حساس ضغط دخول ~موسّع
+anode inlet pressure sensor|حساس ضغط دخول ~أنود
+stack outlet coolant temperature sensor|حساس حرارة سائل التبريد الخارج من خلية الوقود
+cathode backpressure valve|صمام الضغط الخلفي للكاثود
+cathode backpressure valve position sensor|حساس موضع صمام الضغط الخلفي للكاثود
+anode multifunction valve|صمام الأنود متعدد الوظائف
+anode drain valve|صمام تصريف ~أنود
+anode header drain valve|صمام تصريف مجمّع ~أنود
+anode drain valve heater relay|ريليه سخّان صمام تصريف الأنود
+anode header drain valve heater relay|ريليه سخّان صمام تصريف مجمّع الأنود
+coolant mixing valve|صمام خلط سائل ~تبريد
+coolant mixing valve position sensor|حساس موضع صمام خلط سائل ~تبريد
+# --- modules on the network
+chassis control module|وحدة ~تحكم بالشاصي
+wireless accessory charging module|وحدة الشحن اللاسلكي للموبايل
+object detection maintenance control module|وحدة صيانة حساسات كشف الأجسام
+front controls interface module|وحدة أزرار التحكم الأمامية
+front controls/display interface module|وحدة الشاشة وأزرار التحكم الأمامية
+comfort and convenience display|شاشة الراحة والرفاهية
+vehicle motion control module|وحدة ~تحكم بحركة السيارة
+emissions critical control information|معلومات التحكم المهمة للانبعاثات
+v2x module|وحدة الاتصال V2X
+active vibration control module|وحدة منع الاهتزاز
+all terrain control module|وحدة أوضاع القيادة على الطرق الوعرة
+audible alert control module|وحدة التنبيه الصوتي
+personal computer|الكمبيوتر الشخصي
+subscription entertainment receiver module|وحدة استقبال البث الترفيهي
+tachograph module|وحدة التاكوغراف (مسجّل السرعة)
+heated steering wheel module|وحدة تدفئة ~مقود
+rear gate module|وحدة الباب الخلفي
+convenience recall module|وحدة ذاكرة إعدادات الراحة
+front distance range sensor - single sensor or center|حساس المسافة الأمامي
+front distance range sensor single sensor or center|حساس المسافة الأمامي
+cruise control front distance range sensor single sensor or center|حساس المسافة الأمامي لمثبّت السرعة
+remote accessory module|وحدة الملحقات عن بُعد
+remote start module|وحدة التشغيل عن بُعد
+radiator anti-tamper device|جهاز حماية الراديتر من العبث
+powertrain control monitor module|وحدة مراقبة كمبيوتر المحرك
+safety integration control module|وحدة تنسيق أنظمة الأمان
+vehicle thermal management control module|وحدة ~تحكم بحرارة السيارة
+localization and mapping module|وحدة تحديد الموقع والخرائط
+trailer backup assist control module|وحدة مساعدة رجوع المقطورة
+low pressure fuel system|نظام الوقود منخفض الضغط
+engine oil level sensor|حساس مستوى زيت ~محرك
+retained accessory power|كهرباء الملحقات بعد الإطفاء (RAP)
+vehicle identification number|رقم الشاصي (VIN)
+control module timer/clock|ساعة/مؤقّت وحدة ~تحكم
+communication authentication signal|إشارة توثيق ~اتصال
+battery monitor module current monitoring|مراقبة التيار في وحدة مراقبة البطارية
+battery monitor module temperature monitoring|مراقبة الحرارة في وحدة مراقبة البطارية
+battery monitor module voltage monitoring|مراقبة الجهد في وحدة مراقبة البطارية
+cruise control off signal|إشارة إيقاف مثبّت ~سرعة
+cruise control resume signal|إشارة استئناف مثبّت ~سرعة
+cruise control set signal|إشارة ضبط مثبّت ~سرعة
+cruise control coast signal|إشارة تخفيف مثبّت ~سرعة
+cruise control increase distance signal|إشارة زيادة المسافة لمثبّت ~سرعة
+cruise control decrease distance signal|إشارة تقليل المسافة لمثبّت ~سرعة
+cruise control cancel signal|إشارة إلغاء مثبّت ~سرعة
+cruise control accelerate signal|إشارة تسريع مثبّت ~سرعة
+input frequency|تردد ~دخل
+vehicle conditions|ظروف ~سيارة
+status indicator|لمبة ~حالة
+status|~حالة
+sense|~مراقبة
+enable|~تفعيل
+fuel injection quantity|كمية حقن ~وقود
+open request switch|مفتاح طلب ~فتح
+open request switch wake-up|إيقاظ مفتاح طلب ~فتح
+camshaft profile system|نظام رفعة الصمامات (VVL)
+high pressure fuel pump calibration|معايرة مضخة ~وقود عالية الضغط
+a/c refrigerant expansion valve actuator|مشغّل صمام تمدد غاز المكيّف
+a/c refrigerant distribution valve actuator|مشغّل صمام توزيع غاز المكيّف
+a/c refrigerant distribution valve|صمام توزيع غاز المكيّف
+variable a/c compressor|كمبروسر المكيّف المتغيّر
+exhaust aftertreatment|معالجة ~عادم
+exhaust aftertreatment power relay|ريليه تغذية نظام معالجة ~عادم
+auto shift manual|الگير نصف الأوتوماتيك

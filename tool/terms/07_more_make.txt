@@ -1,0 +1,929 @@
+# third round: chunks found missing in the make-specific titles
+# --- small words
+coil|ملف
+relay coil|ملف ~ريليه
+relay contact|نقطة تلامس ~ريليه
+power relay coil|ملف ريليه ~تغذية
+potentiometer|~مقاومة ~متغيرة
+feedback potentiometer|حساس ~موضع
+potentiometer feedback|إشارة حساس ~موضع
+feedback|~إشارة ~راجعة
+reference|~إشارة ~مرجعية
+reference voltage|~جهد ~مرجعي
+supply|~تغذية
+supply voltage|جهد ~تغذية
+ground|~أرضي
+heating|~تسخين
+heating circuit|دائرة ~تسخين
+monitor|~مراقبة
+monitoring|~مراقبة
+primary|~ابتدائي
+secondary|~ثانوي
+function|وظيفة
+deviation|انحراف
+offset|إزاحة
+adaptation|تكيّف
+diagnosis|~تشخيص
+diagnostic module|وحدة ~تشخيص
+diagnostic|~تشخيص
+data line|خط ~بيانات
+signal line|خط ~إشارة
+panel|~لوحة
+speed control|مثبّت ~سرعة
+response|استجابة
+lockup solenoid|سولينويد قفل محوّل ~عزم (Lock-up)
+lockup solenoid system|نظام سولينويد قفل محوّل ~عزم (Lock-up)
+lockup solenoid valve|صمام قفل محوّل ~عزم (Lock-up)
+a/t lockup solenoid valve|صمام قفل محوّل العزم (Lock-up)
+o/d|~أوفردرايف (O/D)
+overdrive|~أوفردرايف (O/D)
+overdrive switch|مفتاح ~أوفردرايف (O/D)
+a/t|الگير الأوتوماتيك (A/T)
+m/t|الگير العادي (M/T)
+stator temperature switch|مفتاح حرارة ~ستيتر
+tcc stator temperature switch|مفتاح حرارة ستيتر محوّل ~عزم (TCC)
+analog ground|~أرضي ~تناظري
+chassis ground|أرضي ~شاصي
+# --- abs
+abs inlet valve coil|ملف صمام دخول ~ABS
+abs outlet valve coil|ملف صمام خروج ~ABS
+abs power relay coil|ملف ريليه تغذية ~ABS
+abs acceleration switch|مفتاح تسارع ~ABS
+abs hydraulic pressure differential switch input|إشارة مفتاح فرق ضغط ~ABS
+abs function enabled input|إشارة تفعيل وظيفة ~ABS
+dynamic stability control left front valve|صمام نظام الثبات (DSC) الأمامي الأيسر
+dynamic stability control left rear valve|صمام نظام الثبات (DSC) الخلفي الأيسر
+dynamic stability control right front valve|صمام نظام الثبات (DSC) الأمامي الأيمن
+dynamic stability control right rear valve|صمام نظام الثبات (DSC) الخلفي الأيمن
+dynamic stability control valve|صمام نظام الثبات (DSC)
+stability control inhibit warning|تحذير إيقاف نظام الثبات
+master cylinder pressure|ضغط ماستر ~فرامل
+hydraulic base brake|~فرامل ~هيدروليكية ~أساسية
+brake pressure solenoid valve solenoid|سولينويد ضغط ~فرامل
+booster|سيرفو ~فرامل
+booster pedal force switch|مفتاح قوة دواسة سيرفو ~فرامل
+booster solenoid|سولينويد سيرفو ~فرامل
+extended travel brake switch|مفتاح المشوار الطويل لدواسة ~فرامل
+hpu (hydraulic pump unit) pressurisation|ضغط وحدة المضخة الهيدروليكية (HPU)
+lateral accelerometer|حساس التسارع الجانبي
+lateral accelerometer sensor|حساس التسارع الجانبي
+lateral accelerometer signal|إشارة حساس التسارع الجانبي
+front lateral accelerometer|حساس التسارع الجانبي الأمامي
+left front vertical accelerometer|حساس التسارع العمودي الأمامي الأيسر
+right front vertical accelerometer|حساس التسارع العمودي الأمامي الأيمن
+chassis acceleration sensor|حساس تسارع ~شاصي
+chassis accelerator sensor|حساس تسارع ~شاصي
+chassis acceleration sensor signal|إشارة حساس تسارع ~شاصي
+chassis accelerator sensor signal|إشارة حساس تسارع ~شاصي
+left front wheel pressure reduction|تخفيض ضغط فرامل العجلة الأمامية اليسرى
+left rear wheel pressure reduction|تخفيض ضغط فرامل العجلة الخلفية اليسرى
+right front wheel pressure reduction|تخفيض ضغط فرامل العجلة الأمامية اليمنى
+right rear wheel pressure reduction|تخفيض ضغط فرامل العجلة الخلفية اليمنى
+traction control disable switch|مفتاح إيقاف مانع الانزلاق
+traction control disable lamp|لمبة إيقاف مانع الانزلاق
+traction control active lamp|لمبة عمل مانع الانزلاق
+traction control ventilation solenoid|سولينويد تنفيس مانع الانزلاق
+traction control fuel cut signal|إشارة قطع الوقود من مانع الانزلاق
+traction control motor|محرك مانع الانزلاق
+traction control system fi data line|خط بيانات مانع الانزلاق مع كمبيوتر الحقن
+traction control system stb line|خط STB لمانع الانزلاق
+speed wheel|سرعة ~عجلة
+speed wheel sensor|حساس سرعة ~عجلة
+speed wheel sensor all|حساسات سرعة كل العجلات
+speed wheel sensor rear center|حساس سرعة العجلات الخلفي الوسطي
+# --- steering
+steering vaps ii circuit loop|دائرة المقود المتغيّر (VAPS II)
+vaps solenoid actuator|سولينويد المقود المتغيّر (VAPS)
+vaps solenoid actuator output|خرج سولينويد المقود المتغيّر (VAPS)
+vaps solenoid actuator return|راجع سولينويد المقود المتغيّر (VAPS)
+column reach|مشوار عمود ~مقود (أمام/خلف)
+column reach feedback potentiometer|حساس مشوار عمود ~مقود (أمام/خلف)
+column tilt|ميلان عمود ~مقود
+column tilt feedback potentiometer|حساس ميلان عمود ~مقود
+electronic variable orifice output|خرج صمام المقود المتغيّر (EVO)
+steering wheel angle sensor offset|إزاحة حساس زاوية ~مقود
+# --- 4x4
+transmission transfer case contact plate|صفيحة التلامس في علبة التوزيع (4x4)
+transfer case contact plate|صفيحة التلامس في علبة التوزيع (4x4)
+transfer case contact plate a encoder|حساس الموضع A في علبة التوزيع (4x4)
+transfer case contact plate b encoder|حساس الموضع B في علبة التوزيع (4x4)
+transfer case contact plate c encoder|حساس الموضع C في علبة التوزيع (4x4)
+transfer case contact plate d encoder|حساس الموضع D في علبة التوزيع (4x4)
+transmission transfer case contact plate power|تغذية صفيحة التلامس في علبة التوزيع (4x4)
+transmission transfer case contact plate general|صفيحة التلامس في علبة التوزيع (4x4)
+transmission transfer case contact plate ground return|أرضي صفيحة التلامس في علبة التوزيع (4x4)
+transmission transfer case clockwise shift relay coil|ملف ريليه تبديل علبة التوزيع (باتجاه عقرب الساعة)
+transmission transfer case counter clockwise shift relay coil|ملف ريليه تبديل علبة التوزيع (عكس عقرب الساعة)
+transmission transfer case differential lock-up feedback switch|مفتاح إشارة قفل الدفرنس في علبة التوزيع
+transmission transfer case disengaged solenoid|سولينويد فصل علبة التوزيع (4x4)
+transmission transfer case 4-wheel drive solenoid|سولينويد الدفع الرباعي في علبة التوزيع
+transmission transfer case 2-wheel drive solenoid|سولينويد الدفع الثنائي في علبة التوزيع
+transmission mechanical transfer case 4x4 switch|مفتاح علبة التوزيع الميكانيكي (4x4)
+transmission 4-wheel drive high indicator|لمبة الدفع الرباعي الخفيف (4H)
+transmission 4-wheel drive low indicator|لمبة الدفع الرباعي الثقيل (4L)
+transmission 4-wheel drive clutch relay|ريليه كلتش الدفع الرباعي
+transmission 4-wheel drive low clutch relay|ريليه كلتش الدفع الرباعي الثقيل (4L)
+transmission automatic 4-wheel drive indicator (lamp)|لمبة الدفع الرباعي الأوتوماتيكي
+transmission mechanical 4-wheel drive axle lock lamp|لمبة قفل محور الدفع الرباعي
+transmission automatic hall effect sensor power|تغذية حساس Hall في علبة التوزيع
+transmission 4wd mode select return|راجع مفتاح اختيار الدفع الرباعي
+transfer case neutral indicator|لمبة وضع الحياد في علبة التوزيع
+two speed rear axle input switch|مفتاح المحور الخلفي ثنائي السرعة
+# --- automatic gearbox
+transmission neutral safety switch|مفتاح أمان الحياد (N) في ناقل الحركة
+transmission clutch interlock safety switch|مفتاح أمان دواسة ~كلتش
+transmission mount valves|صمامات قواعد ناقل ~حركة
+transmission coast clutch solenoid|سولينويد كلتش التخفيف في ناقل الحركة
+transmission reverse ip|إشارة الرجوع (R) في لوحة العدّادات
+transmission pressure circuit solenoid|سولينويد ضغط ناقل ~حركة
+transmission slip|انزلاق ناقل ~حركة
+transmission temperature sensor|حساس حرارة ناقل ~حركة
+transmission temperature pull-up resistor|مقاومة دائرة حرارة ناقل الحركة
+transmission control switch|مفتاح ~تحكم بناقل الحركة
+transmission indeterminate|~عطل ~غير محدد في ناقل الحركة
+prndl input|إشارة وضعية الگير (P-R-N-D-L)
+prndl reverse input|إشارة الرجوع (R) من ذراع ~گير
+prndl reverse|وضع الرجوع (R) في ذراع ~گير
+prndl switch|مفتاح وضعية الگير (P-R-N-D-L)
+prndl|وضعية الگير (P-R-N-D-L)
+pnp switch|مفتاح وضع P/N
+park neutral position switch|مفتاح وضع P/N
+park/neutral position switch|مفتاح وضع P/N
+park neutral position pnp switch|مفتاح وضع P/N
+neutral position switch|مفتاح وضع ~حياد (N)
+internal mode switch|مفتاح وضعيات ناقل الحركة الداخلي (IMS)
+vfs|سولينويد القوة المتغيرة (VFS)
+electronic pressure control solenoid|سولينويد ~تحكم بالضغط (EPC)
+epc|سولينويد ~تحكم بالضغط (EPC)
+coast clutch solenoid|سولينويد كلتش التخفيف
+high clutch drum speed sensor|حساس سرعة درام ~كلتش ~عالي
+second gear switch|مفتاح ~سرعة ~ثانية
+first gear switch|مفتاح ~سرعة ~أولى
+hold switch|مفتاح ~تثبيت (HOLD)
+low clutch timing control solenoid valve|سولينويد توقيت الكلتش المنخفض
+overrun clutch solenoid valve|سولينويد كلتش التجاوز
+2-4 brake failsafe valve|صمام أمان فرامل السرعات 2-4
+2-4 brake pressure solenoid valve solenoid|سولينويد ضغط فرامل السرعات 2-4
+2-4 brake timing solenoid valve|سولينويد توقيت فرامل السرعات 2-4
+low and reverse brake failsafe valve|صمام أمان فرامل السرعة المنخفضة والرجوع
+low and reverse brake pressure switch|مفتاح ضغط فرامل السرعة المنخفضة والرجوع
+transmission 3-2 timing solenoid valve|سولينويد توقيت التبديل 3-2
+transmission 12 volt supply relay control|~تحكم بريليه تغذية ناقل الحركة 12 فولت
+transmission control module solenoid internal ground|الأرضي الداخلي للسولينويدات في كمبيوتر ناقل الحركة
+transmission control module output stage|مرحلة الخرج في كمبيوتر ناقل الحركة
+transmission control module checksum|برنامج كمبيوتر ناقل الحركة
+transmission control module reprogrammable memory|ذاكرة كمبيوتر ناقل الحركة
+transmission range pressure switch|مفتاح ضغط وضعيات ناقل الحركة
+transmission fluid life|عمر زيت ناقل ~حركة
+kickdown relay|ريليه ~كيك داون
+kick down switch|مفتاح ~كيك داون
+kick-down switch|مفتاح ~كيك داون
+kickdown hold relay|ريليه تثبيت ~كيك داون
+kickdown pull relay|ريليه سحب ~كيك داون
+torque converter|محوّل ~عزم
+torque converter clutch inductive signature|إشارة ملف كلتش محوّل ~عزم
+tcc pwm solenoid|سولينويد PWM لكلتش محوّل العزم (TCC)
+tcc release switch|مفتاح فصل كلتش محوّل ~عزم (TCC)
+tcc or od solenoid|سولينويد TCC أو الأوفردرايف
+tcc enable/shift light|تفعيل TCC / لمبة التبديل
+tfp valve position switch|مفتاح ضغط زيت الگير (TFP)
+tiptronic switch|مفتاح ~تبديل ~يدوي (Tiptronic)
+tiptronic switch up|مفتاح ~تبديل ~يدوي للأعلى (Tiptronic)
+tiptronic switch down|مفتاح ~تبديل ~يدوي للأسفل (Tiptronic)
+tiptronic switch recognition|تعرّف مفتاح ~تبديل ~يدوي (Tiptronic)
+manually shifted automatic (msa) switch|مفتاح ~تبديل ~يدوي للگير الأوتوماتيك (MSA)
+performance / normal / winter mode input|إشارة اختيار الوضع (رياضي/عادي/شتوي)
+performance normal winter mode input|إشارة اختيار الوضع (رياضي/عادي/شتوي)
+performance selector switch|مفتاح اختيار الأداء
+automatic transmission diagnosis input signal|إشارة تشخيص الگير الأوتوماتيك
+automatic transmission diagnosis input|إشارة تشخيص الگير الأوتوماتيك
+auto transmission diagnosis input signal|إشارة تشخيص الگير الأوتوماتيك
+auto transmission diagnosis input|إشارة تشخيص الگير الأوتوماتيك
+engine torque control cut signal|إشارة تخفيض عزم ~محرك
+torque down signal|إشارة تخفيض ~عزم
+torque down response|استجابة تخفيض ~عزم
+torque reduction|تخفيض ~عزم
+shift up down wire|سلك التبديل (+/-)
+direct clutch speed|سرعة الكلتش المباشر
+slip solenoid|سولينويد ~انزلاق
+slip solenoid system|نظام سولينويد ~انزلاق
+solenoid assembly|مجموعة ~سولينويدات
+linear shift solenoid|سولينويد ~تبديل ~خطي
+pressure sources solenoid valve|سولينويد مصدر الضغط
+pressure sources switching solenoid valve|سولينويد تحويل مصدر الضغط
+pressure sources switching valve|صمام تحويل مصدر الضغط
+input-shaft-speed|سرعة عمود ~دخول
+input shaft speed signal|إشارة سرعة عمود ~دخول
+intermediate speed sensor (iss)|حساس السرعة الوسيط (ISS)
+turbine shaft speed (tss)|سرعة عمود التوربين (TSS)
+output shaft speed (oss)|سرعة عمود الخروج (OSS)
+tss|سرعة عمود التوربين (TSS)
+oss|سرعة عمود الخروج (OSS)
+trs|حساس وضعية ناقل الحركة (TRS)
+governor pressure sensor offset|إزاحة حساس ضغط ~گفرنر
+clutch slip control signal|إشارة ~تحكم بانزلاق الكلتش
+clutch released switch|مفتاح تحرير ~كلتش
+at diagnostic communication line|خط تشخيص الگير الأوتوماتيك
+upshift delay switchover valve atcc y35|صمام تأخير التبديل للأعلى (Y35)
+modulation pressure switchover valve atcc y34 or upshift delay switchover valve atcc y35|صمام تحويل ضغط التعديل (Y34) أو تأخير التبديل (Y35)
+modulation piston displacement sensor|حساس إزاحة مكبس التعديل
+starter lock-out backup lamp switch s161|مفتاح منع السلف/لمبة الرجوع (S161)
+# --- engine
+igniter|~إگنيتر (وحدة ~إشعال)
+injector high side|الطرف الموجب للبخاخ
+injector high sides|الأطراف الموجبة للبخاخات
+high to low side|طرفي ~بخاخ
+crankshaft position (ckp)|موضع الكرنك (CKP)
+crankshaft position sensor ckps|حساس عمود ~كرنك (CKP)
+crankshaft position sensor ref|حساس الكرنك (REF)
+crank / cam sensor|حساس الكرنك / الكامات
+crank rpm|دورات ~كرنك
+crank signal|إشارة ~كرنك
+cyp sensor|حساس عمود ~كامات (CYP)
+ckp|حساس الكرنك (CKP)
+cmp|حساس الكامات (CMP)
+tdc1 sensor|حساس TDC رقم 1
+tdc2 sensor|حساس TDC رقم 2
+tdc sensor|حساس ~نقطة ~ميتة ~عليا (TDC)
+ckp/cmp|حساس الكرنك / الكامات
+sgc|حساس الكامات (SGC)
+variable cam timing|توقيت ~كامات ~متغير (VCT)
+variable cam timing solenoid|سولينويد توقيت ~كامات ~متغير (VCT)
+vvt sensor|حساس توقيت ~كامات ~متغير (VVT)
+vct solenoid valve|صمام توقيت الكامات (VCT)
+ocv|صمام ~تحكم بزيت الكامات (OCV)
+ivc solenoid|سولينويد ~تحكم بصمامات السحب (IVC)
+intake camshaft position (cmp) sensor system|نظام حساس كامات السحب (CMP)
+intake cmp actuator solenoid|سولينويد مشغّل كامات السحب
+control sleeve sensor|حساس جلبة التحكم (مضخة الديزل)
+variable intake solenoid|سولينويد مجمّع السحب المتغيّر
+variable intake solenoid system|نظام سولينويد مجمّع السحب المتغيّر
+intake manifold short runner solenoid|سولينويد الممر القصير لمجمّع السحب
+intake plenum switchover valve|صمام تحويل حجرة السحب
+intake resonance switchover valve|صمام تحويل رنين السحب
+resonance intake line switchover valve y227|صمام تحويل خط السحب (Y227)
+resonance intake manifold switchover valve y226|صمام تحويل مجمّع السحب (Y226)
+manifold switch over|تحويل مجمّع ~سحب
+induction control motor position sensor|حساس موضع محرك ~تحكم بالسحب
+tumble generator valve|صمام تدوير الهواء (TGV)
+swirl control valve control solenoid valve|سولينويد صمام دوّامة الهواء
+swirl control valve control vacuum switch|مفتاح فاكيوم صمام دوّامة الهواء
+sub-throttle position sensor|حساس موضع الثروتل الفرعي
+sub-tp sensor|حساس موضع الثروتل الفرعي
+subsidiary throttle valve solenoid|سولينويد الثروتل الفرعي
+secondary port throttle system|نظام الثروتل الثانوي
+tandem throttle position sensor|حساس موضع الثروتل المزدوج
+series throttle control system|نظام الثروتل المتسلسل
+series throttle control|~تحكم بالثروتل المتسلسل
+throttle position (tp)|موضع ~ثروتل
+throttle position (tp) sensor|حساس موضع ~ثروتل (TPS)
+throttle position tp sensor|حساس موضع ~ثروتل (TPS)
+throttle position (narrow range) sensor|حساس موضع ~ثروتل (المدى الضيق)
+throttle position narrow range sensor|حساس موضع ~ثروتل (المدى الضيق)
+throttle position sensor learned ci|القيمة المتعلَّمة لحساس ~ثروتل
+closed throttle position|وضع إغلاق ~ثروتل
+throttle actuation potentiometer|حساس موضع ~ثروتل
+throttle actuation potentiometer signal|إشارة حساس موضع ~ثروتل
+throttle angle signal|إشارة زاوية ~ثروتل
+throttle offset|إزاحة ~ثروتل
+throttle control unit|وحدة ~تحكم بالثروتل
+throttle control system backup system|النظام الاحتياطي للثروتل
+throttle target|الوضع المطلوب للثروتل
+electronic throttle|~ثروتل ~إلكتروني
+electronic throttle control|~ثروتل ~إلكتروني (ETC)
+electronic throttle control system|نظام الثروتل الإلكتروني (ETC)
+electric throttle control system|نظام الثروتل الإلكتروني (ETC)
+electronic throttle control position|موضع الثروتل الإلكتروني (ETC)
+electronic throttle monitor|مراقبة الثروتل الإلكتروني (ETC)
+ects actuator power source|تغذية مشغّل الثروتل الإلكتروني
+etcs actuator power source|تغذية مشغّل الثروتل الإلكتروني
+throttle actuator control (tac) module|وحدة ~تحكم بمشغّل الثروتل (TAC)
+throttle actuator control tac module|وحدة ~تحكم بمشغّل الثروتل (TAC)
+drive by wire mil|لمبة الثروتل الإلكتروني (Drive-by-Wire)
+service throttle soon lamp|لمبة صيانة الثروتل
+accelerator pedal position (app) system|نظام دواسة ~بنزين (APP)
+accelerator pedal position app system|نظام دواسة ~بنزين (APP)
+accelerator position sensors 1 & 2|حساسي دواسة البنزين 1 و2
+acceleration position sensor|حساس دواسة ~بنزين
+pedal position sensor|حساس موضع دواسة ~بنزين
+pedal position sensor potentiometer|حساس موضع دواسة ~بنزين
+pedal position|موضع دواسة ~بنزين
+pedal demand sensor|حساس طلب دواسة ~بنزين
+accelerator pedal position sensor|حساس موضع دواسة ~بنزين (APP)
+ifi accelerator pedal position sensor r252|حساس دواسة البنزين (R252)
+ifi control module n37|وحدة ~تحكم بحقن الديزل (N37)
+ifi control module n37 supply voltage|جهد تغذية وحدة حقن الديزل (N37)
+quantity adjuster|ضابط كمية ~وقود
+fuel quantity actuator y231|مشغّل كمية الوقود (Y231)
+fuel rack position sensor y2311|حساس موضع مسطرة المضخة (Y231/1)
+inlet air temperature|حرارة هواء ~سحب
+intake air volume|حجم هواء ~سحب
+air assist control valve|صمام ~تحكم بمساعد الهواء
+split air|~هواء ~ثانوي (Split Air)
+secondary air injection system monitor|مراقبة نظام الهواء الثانوي
+sai system monitor|مراقبة نظام الهواء الثانوي (SAI)
+sai system|نظام الهواء الثانوي (SAI)
+port air relief|تصريف الهواء الثانوي
+port air|~هواء ~ثانوي للعادم
+air pump|مضخة ~هواء ~ثانوي
+electric air pump primary|دائرة مضخة الهواء الكهربائية الابتدائية
+electric air pump secondary|دائرة مضخة الهواء الكهربائية الثانوية
+secondary air relief solenoid|سولينويد تصريف الهواء الثانوي
+scair solenoid|سولينويد الهواء الثانوي (SCAIR)
+air system diagnosis solenoid|سولينويد فحص نظام الهواء الثانوي
+aai|الهواء المساعد (AAI)
+switching solenoid for air assisted injection valves|سولينويد هواء البخاخات المساعد
+solenoid valve running losses control|صمام ~تحكم بأبخرة الوقود
+solenoid ev7|السولينويد EV7
+vsv|صمام تحويل الفاكيوم (VSV)
+vics solenoid valve|سولينويد مجمّع السحب المتغيّر (VICS)
+prc solenoid|سولينويد منظّم ضغط الوقود (PRC)
+evr|سولينويد فاكيوم EGR (EVR)
+egrv|سولينويد فاكيوم EGR (EGRV)
+egrc solenoid valve|سولينويد ~تحكم بـ EGR
+egra|سولينويد تنفيس EGR (EGRA)
+egrchk solenoid|سولينويد فحص EGR
+egr stepper motor|محرك EGR الخطوي
+egr valve power stage|مرحلة تشغيل صمام EGR
+egr metering orifice|فتحة قياس EGR
+egr valve lift|رفعة صمام EGR
+egr valve lift sensor|حساس رفعة صمام EGR
+egr valve position sensor|حساس موضع صمام EGR
+egr valve pintle position|موضع إبرة صمام EGR
+egr lifting sender b283|حساس رفعة EGR (B28/3)
+egr barometric pressure sensor vref voltage|الجهد المرجعي لحساس ضغط EGR
+egr flow adaptation|تكيّف تدفق EGR
+exhaust gas recirculation (egr) position sensor|حساس موضع EGR
+exhaust gas recirculation thermistor|حساس حرارة EGR
+exhaust gas recirculation valve|صمام EGR
+differential pressure feedback electronic sensor|حساس فرق الضغط لنظام EGR (DPFE)
+differential pressure feedback electronic sensor circuit downstream hose|الهوز الخلفي لحساس DPFE
+differential pressure feedback electronic sensor circuit upstream hose|الهوز الأمامي لحساس DPFE
+bbv sensor|حساس فاكيوم الفرامل (BBV)
+canister purge volume control solenoid valve|سولينويد تنقية علبة الكربون (EVAP)
+canister drain cut valve|صمام قطع تصريف علبة الكربون
+carbon canister shut off valve control|~تحكم بصمام إغلاق علبة الكربون
+evap canister purge volume control valve|صمام تنقية علبة الكربون (EVAP)
+evap canister vent control valve|صمام تهوية علبة الكربون (EVAP)
+evap control system purge flow monitoring|مراقبة تدفق تنقية الأبخرة (EVAP)
+evap control system vent control function|وظيفة تهوية نظام الأبخرة (EVAP)
+evap ventilation solenoid|سولينويد تهوية نظام الأبخرة (EVAP)
+evap ventilation switch|مفتاح تهوية نظام الأبخرة (EVAP)
+evaporative emission control (evap) system|نظام أبخرة الوقود (EVAP)
+evap emission control sys|نظام أبخرة الوقود (EVAP)
+evap emission control sys vent control valve|صمام تهوية نظام الأبخرة (EVAP)
+evaporative emission control system vacuum test|فحص فاكيوم نظام الأبخرة (EVAP)
+evaporative system vacuum test|فحص فاكيوم نظام الأبخرة (EVAP)
+evaporative vac solenoid|سولينويد فاكيوم نظام الأبخرة (EVAP)
+evaporative vacuum solenoid|سولينويد فاكيوم نظام الأبخرة (EVAP)
+evaporative check solenoid|سولينويد فحص نظام الأبخرة (EVAP)
+elc system|نظام فحص تسرّب الأبخرة (ELC)
+diagnostic module tank leakage dm-tl pump|مضخة فحص تسرّب الخزان (DM-TL)
+diagnostic module tank leakage dm-tl pump control|~تحكم بمضخة فحص تسرّب الخزان (DM-TL)
+diagnostic module tank leakage dm-tl switching solenoid|سولينويد تحويل فحص تسرّب الخزان (DM-TL)
+diagnostic module tank leakage dm-tl switching solenoid control|~تحكم بسولينويد فحص تسرّب الخزان (DM-TL)
+diagnostic module tank leakage dm-tl pump current|تيار مضخة فحص تسرّب الخزان (DM-TL)
+leakage diagnostic pump|مضخة فحص تسرّب الأبخرة (LDP)
+leakage diagnostic pump control|~تحكم بمضخة فحص تسرّب الأبخرة (LDP)
+leak detection pump switch|مفتاح مضخة كشف ~تسريب
+purge solenoid valve low system|نظام صمام التنقية (Purge)
+purge flow sensor|حساس تدفق ~تنقية
+fuel tank pressure relief valve|صمام تصريف ضغط خزان ~وقود
+fuel tank sending unit|عوامة خزان ~وقود
+glow plug monitor|مراقبة شمعات ~تسخين
+egi glow plug primary|دائرة شمعات التسخين الابتدائية
+egi glow plug secondary|دائرة شمعات التسخين الثانوية
+egi temperature sensor|حساس حرارة ~محرك
+eot sensor|حساس حرارة زيت ~محرك (EOT)
+eot|حرارة زيت ~محرك (EOT)
+engine oil temperature|حرارة زيت ~محرك
+preglow control|~تحكم بالتسخين المسبق
+preglow control module n142|وحدة التسخين المسبق (N14/2)
+linear o2 sensor|حساس الأوكسجين العريض
+linear o2 sensor compensation resistor|مقاومة تعويض حساس الأوكسجين العريض
+linear o2 sensor pump current|تيار ضخ حساس الأوكسجين العريض
+linear o2 sensor reference voltage|الجهد المرجعي لحساس الأوكسجين العريض
+linear o2 sensor common ground wire|سلك الأرضي المشترك لحساس الأوكسجين العريض
+linear o2 sensor common ground|الأرضي المشترك لحساس الأوكسجين العريض
+linear o2 sensor control chip|شريحة ~تحكم بحساس الأوكسجين العريض
+air/fuel sensor|حساس الهواء/الوقود (A/F)
+air/fuel ratio sensor|حساس الهواء/الوقود (A/F)
+air/fuel sensor heater|سخّان حساس الهواء/الوقود (A/F)
+front oxygen af sensor|حساس الهواء/الوقود الأمامي (A/F)
+front oxygen af sensor 1 heater|سخّان حساس الهواء/الوقود الأمامي (A/F)
+front oxygen af sensor microcomputer|دائرة حساس الهواء/الوقود داخل الكمبيوتر
+ho2s transition time ratio|نسبة زمن انتقال حساس ~أوكسجين
+ho2s heater power stage|مرحلة تشغيل سخّان حساس الأوكسجين
+ho2s label|دائرة تعريف حساس الأوكسجين
+o2 sensor heater circuit resistance|مقاومة سخّان حساس ~أوكسجين
+o2 sensor heater circuit output|خرج سخّان حساس ~أوكسجين
+o2 sensor correction behind catalyst|تصحيح حساس الأوكسجين بعد الكتلايزر
+rear o2 sensor correction|تصحيح حساس الأوكسجين الخلفي
+closed loop control|التحكم المغلق بالخليط (Closed Loop)
+fuel control mixture|خليط ~وقود
+post-catalyst fuel trim system|نظام تصحيح الوقود بعد الكتلايزر
+bank to bank fuel trim offset|فرق تصحيح الوقود بين البنكين
+fuel shut off solenoid|سولينويد قطع ~وقود
+eso engine shut off solenoid|سولينويد إطفاء المحرك (ESO)
+eso - engine shut off solenoid|سولينويد إطفاء المحرك (ESO)
+engine shut off solenoid|سولينويد إطفاء المحرك
+electrohydraulic shut-off actuator y11|مشغّل الإطفاء الهيدروليكي (Y1/1)
+fuel solenoid response time|زمن استجابة سولينويد ~وقود
+needle lift sensor|حساس رفعة إبرة ~بخاخ
+start injector|بخاخ بداية ~تشغيل
+start of injection solenoid|سولينويد بداية الحقن
+injection start control|~تحكم ببداية الحقن
+injector control pressure sensor|حساس ضغط ~تحكم بالبخاخات (ICP)
+injection control pressure|ضغط ~تحكم بالبخاخات (ICP)
+ipr|منظّم ضغط البخاخات (IPR)
+fuel injection pump controller|متحكّم مضخة حقن الديزل
+fuel injection pump controller calibration|معايرة متحكّم مضخة حقن الديزل
+fuel injection pump controller supply voltage|جهد تغذية متحكّم مضخة الحقن
+internal fuel injection pump controller|متحكّم مضخة الحقن الداخلي
+pump rotor control|~تحكم بروتور المضخة
+rotor control|~تحكم بالروتور
+rotor sensor|حساس ~روتور
+rotor calibration|معايرة ~روتور
+fuel injection air control valve|صمام ~تحكم بهواء الحقن
+additive pump|مضخة سائل الإضافة (DPF)
+fuel pump driver module|وحدة تشغيل مضخة ~وقود
+fuel pump control|~تحكم بمضخة الوقود
+fuel pump relay|ريليه مضخة ~وقود
+second fuel pump|مضخة الوقود الثانية
+fc relay|ريليه مضخة الوقود (FC)
+speed fuel pump positive feed|التغذية الموجبة لمضخة الوقود
+low speed fuel pump primary|دائرة السرعة المنخفضة لمضخة الوقود
+fuel restriction indicator|لمبة انسداد فلتر ~وقود
+fuel restriction|انسداد ~وقود
+fuel demand command|أمر طلب ~وقود
+fuel consumption signal|إشارة استهلاك ~وقود
+alternative fuel controller|وحدة ~تحكم بالوقود البديل
+alternative fuel gas mass sensor|حساس كتلة غاز الوقود البديل
+(alternative fuel) gas mass sensor|حساس كتلة غاز الوقود البديل
+accelerate warmup solenoid|سولينويد تسريع التسخين
+early fuel evaporation heater|سخّان تبخير الوقود المبكر (EFE)
+efe heater|سخّان تبخير الوقود المبكر (EFE)
+barometer pressure|~ضغط ~جوي
+ambient air pressure sensor|حساس ضغط الهواء الخارجي
+atmospheric pressure sensor|حساس الضغط الجوي
+manifold absolute temperature|حرارة مجمّع ~سحب
+manifold temperature sensor|حساس حرارة مجمّع ~سحب
+cylinder head temperature sensor|حساس حرارة رأس ~محرك (الهيد)
+intake air high pressure switch|مفتاح الضغط العالي لهواء السحب
+turbo charge relief|تصريف ضغط ~تيربو
+turbocharge bypass valve|صمام تحويل ~تيربو (Bypass)
+turbo pressure sensor|حساس ضغط ~تيربو
+charge pressure|ضغط ~تيربو
+supercharger system|نظام ~سوبرتشارجر
+wastegate control solenoid valve|سولينويد بوابة تصريف التيربو (Wastegate)
+pressure control flap vacuum transducer y312|محوّل فاكيوم بوابة الضغط (Y31/2)
+intercooler pump driver|دائرة تشغيل مضخة ~انتركولر
+vacuum cut valve bypass valve|صمام تحويل قطع الفاكيوم
+metering oil pump|مضخة زيت ~تزييت (Metering)
+metering oil pump position sensor|حساس موضع مضخة زيت التزييت
+metering oil pump stepping motor|محرك مضخة زيت التزييت
+metering oil pump temperature sensor|حساس حرارة مضخة زيت التزييت
+rcnt solenoid|سولينويد RCNT
+spcut solenoid|سولينويد SPCUT
+aplsol solenoid|سولينويد APLSOL
+tcspl solenoid|سولينويد TCSPL
+idm_en|إشارة تفعيل وحدة البخاخات (IDM_EN)
+idm input|إشارة وحدة تشغيل البخاخات (IDM)
+idle speed control valve closing solenoid|سولينويد الإغلاق لصمام الخمول
+idle speed control valve closing solenoid control|~تحكم بسولينويد الإغلاق لصمام الخمول
+idle speed control valve opening solenoid|سولينويد الفتح لصمام الخمول
+idle speed control valve open solenoid|سولينويد الفتح لصمام الخمول
+idle speed control valve opening solenoid control|~تحكم بسولينويد الفتح لصمام الخمول
+idle air control valve closing coil|ملف الإغلاق لصمام الخمول
+idle air control valve opening coil|ملف الفتح لصمام الخمول
+idle select signal|إشارة اختيار ~خمول
+idle switch (electric control throttle)|مفتاح ~خمول (الثروتل الإلكتروني)
+knock control cpu|معالج ~تحكم بالطرق (النوك)
+knock sensor input chip|شريحة إشارة حساس الطرق (النوك)
+knock sensor power source|تغذية حساس الطرق (النوك)
+mechanical guard|الحماية الميكانيكية
+ignition retard request|طلب تأخير ~إشعال
+ignition retard request duration|مدة طلب تأخير ~إشعال
+ignition control (ic)|~تحكم بالإشعال
+ignition control ic|~تحكم بالإشعال
+ignition tach|إشارة دورات ~إشعال
+ignition spare|دائرة إشعال احتياطية
+ignition coil power output state 1|مرحلة خرج كويل الإشعال 1
+ignition coil power output state 2|مرحلة خرج كويل الإشعال 2
+ignition diagnostic monitor|مراقبة ~إشعال (IDM)
+ignition diagnostic monitor signal|إشارة مراقبة ~إشعال (IDM)
+ignition diagnostic monitor circuit input|دخل مراقبة ~إشعال (IDM)
+spark plug voltage detection circuit malfunction front|كشف جهد البلكات (الأمامي)
+calibration resistor|مقاومة ~معايرة
+octane adjust|ضبط ~أوكتان
+electric current|~تيار ~كهربائي
+additional fan relay|ريليه ~مروحة ~إضافية
+cooling fans|مراوح ~تبريد
+control box fan|مروحة صندوق الكمبيوتر
+radiator fan function|عمل مروحة الراديتر
+high speed radiator fan control relay|ريليه السرعة العالية لمروحة الراديتر
+high speed condenser fan control relay|ريليه السرعة العالية لمروحة الكوندنسر
+high speed fan ctrl relay|ريليه السرعة العالية للمروحة
+hi speed rad fan ctrl relay|ريليه السرعة العالية لمروحة الراديتر
+high speed rad fan ground ctrl rly|ريليه أرضي السرعة العالية لمروحة الراديتر
+low speed fan ctrl relay|ريليه السرعة البطيئة للمروحة
+fan relay (high)|ريليه السرعة العالية للمروحة
+fan relay (low)|ريليه السرعة البطيئة للمروحة
+engine oil life monitor reset|تصفير عمر زيت ~محرك
+oil change lamp|لمبة تبديل ~زيت
+oil change reset button|زر تصفير تبديل ~زيت
+low engine oil level lamp|لمبة نقص زيت ~محرك
+low coolant|نقص سائل ~تبريد
+low coolant lamp output|لمبة نقص سائل ~تبريد
+coolant gage|عدّاد حرارة ~محرك
+engine coolant level switch|مفتاح مستوى سائل تبريد ~محرك
+engine coolant temperature radiator outlet sensor|حساس حرارة خروج الراديتر
+engine coolant temperature pull-up resistor|مقاومة دائرة حرارة المحرك
+engine coolant temperature signal|إشارة حرارة ~محرك
+engine temperature light monitor|مراقبة لمبة حرارة ~محرك
+hydraulic cooling fan solenoid control|~تحكم بسولينويد المروحة الهيدروليكية
+engine mount solenoid valve|سولينويد قاعدة ~محرك
+electronic feedback signal|~إشارة ~راجعة إلكترونية
+inductive signature chip|شريحة مراقبة الملفات
+vehicle speed meter|عدّاد سرعة ~سيارة
+vehicle speed (meter)|عدّاد سرعة ~سيارة
+vehicle speed signal|إشارة سرعة ~سيارة
+vtec system|نظام VTEC
+wait to start lamp|لمبة انتظار التشغيل (الديزل)
+wide open throttle a/c cutoff|فصل المكيّف عند فتح الثروتل الكامل
+wide open throttle a/c cutoff relay|ريليه فصل المكيّف عند فتح الثروتل الكامل
+# --- charging
+alternator fr terminal|طرف FR في الدينمو
+alternator load input|إشارة حمل ~دينمو
+generator terminal|طرف ~دينمو
+internal voltage regulator|منظّم الجهد الداخلي
+dual alternator upper|الدينمو العلوي (نظام دينموين)
+dual alternator lower|الدينمو السفلي (نظام دينموين)
+dual alternator battery lamp|لمبة البطارية (نظام دينموين)
+battery voltage detection circuit for alternator regulator|دائرة قياس جهد البطارية لمنظّم الدينمو
+external charging|~شحن ~خارجي
+electrical load detector|كاشف الحمل الكهربائي (ELD)
+eld|كاشف الحمل الكهربائي (ELD)
+back up power supply|~تغذية ~احتياطية
+backup power supply|~تغذية ~احتياطية
+back-up voltage|~جهد ~احتياطي
+powertrain control module battery direct power|التغذية المباشرة من البطارية لكمبيوتر المحرك
+b+ supply to vcrm fan|تغذية المروحة من وحدة VCRM
+battery saver relay|ريليه توفير ~بطارية
+battery saver relay coil|ملف ريليه توفير ~بطارية
+accessory delay relay|ريليه تأخير ~ملحقات
+accessory delay relay coil|ملف ريليه تأخير ~ملحقات
+accessory delay relay contact|نقطة تلامس ريليه تأخير ~ملحقات
+auto shutdown (asd) relay control|~تحكم بريليه الإيقاف التلقائي (ASD)
+auto shutdown asd relay control|~تحكم بريليه الإيقاف التلقائي (ASD)
+# --- air bag
+air bag crash sensor 1 feed/return|تغذية/راجع حساس التصادم 1
+air bag crash sensor 2 feed/return|تغذية/راجع حساس التصادم 2
+air bag crash sensor|حساس ~تصادم
+air bag diagnostic monitor ground|أرضي وحدة فحص الوسائد الهوائية
+air bag memory clear|مسح ذاكرة الوسائد الهوائية
+air bag deployment indication input|إشارة إطلاق الوسائد الهوائية
+passenger air bag disable module|وحدة تعطيل وسادة الراكب الهوائية
+passenger seat occupant detection|كشف وجود راكب على المقعد
+child seat detection|كشف مقعد ~أطفال
+front crash sensor mount|تثبيت حساس التصادم الأمامي
+driver side satellite communication|اتصال حساس التصادم الجانبي (جهة السائق)
+passenger side satellite communication|اتصال حساس التصادم الجانبي (جهة الراكب)
+driver's seatbelt tension reducer|مخفّف شدّ حزام السائق
+passenger's seatbelt tension reducer|مخفّف شدّ حزام الراكب
+# --- suspension
+air suspension disable switch|مفتاح إيقاف التعليق الهوائي
+air suspension front height sensor|حساس ارتفاع التعليق الهوائي الأمامي
+air suspension rear height sensor|حساس ارتفاع التعليق الهوائي الخلفي
+air suspension front height sensor high (se) signal|الإشارة العالية لحساس ارتفاع التعليق الأمامي
+air suspension rear height sensor high (se) signal|الإشارة العالية لحساس ارتفاع التعليق الخلفي
+air suspension front height sensor high (se)|الإشارة العالية لحساس ارتفاع التعليق الأمامي
+air suspension rear height sensor high (se)|الإشارة العالية لحساس ارتفاع التعليق الخلفي
+air suspension rear height sensor low signal|الإشارة المنخفضة لحساس ارتفاع التعليق الخلفي
+air suspension rear height sensor low|الإشارة المنخفضة لحساس ارتفاع التعليق الخلفي
+air suspension gate solenoid output|خرج سولينويد بوابة التعليق الهوائي
+air suspension gate solenoid|سولينويد بوابة التعليق الهوائي
+air suspension lr air spring/shock solenoid output|خرج سولينويد بالون التعليق الخلفي الأيسر
+air suspension rr air spring/shock solenoid output|خرج سولينويد بالون التعليق الخلفي الأيمن
+air suspension lr air spring/shock solenoid|سولينويد بالون التعليق الخلفي الأيسر
+air suspension rr air spring/shock solenoid|سولينويد بالون التعليق الخلفي الأيمن
+air suspension front pneumatic|هواء التعليق الأمامي
+air suspension rear pneumatic|هواء التعليق الخلفي
+air suspension reservoir pneumatic|خزان هواء التعليق
+air suspension ride height select switch|مفتاح اختيار ارتفاع التعليق
+air suspension lf corner down timeout|تجاوز وقت إنزال الزاوية الأمامية اليسرى
+air suspension lf corner up timeout|تجاوز وقت رفع الزاوية الأمامية اليسرى
+air suspension lr corner down timeout|تجاوز وقت إنزال الزاوية الخلفية اليسرى
+air suspension lr corner up timeout|تجاوز وقت رفع الزاوية الخلفية اليسرى
+air suspension rf corner down timeout|تجاوز وقت إنزال الزاوية الأمامية اليمنى
+air suspension rf corner up timeout|تجاوز وقت رفع الزاوية الأمامية اليمنى
+air suspension rr corner down timeout|تجاوز وقت إنزال الزاوية الخلفية اليمنى
+air suspension rr corner up timeout|تجاوز وقت رفع الزاوية الخلفية اليمنى
+ride control shock actuator|مشغّل ~دبل (المساعد)
+ride control lf shock actuator|مشغّل الدبل الأمامي الأيسر
+ride control lr shock actuator|مشغّل الدبل الخلفي الأيسر
+ride control rf shock actuator|مشغّل الدبل الأمامي الأيمن
+ride control rr shock actuator|مشغّل الدبل الخلفي الأيمن
+damper high side front|الطرف العالي للدبل الأمامي
+damper high side rear|الطرف العالي للدبل الخلفي
+damper low side front|الطرف المنخفض للدبل الأمامي
+damper low side rear|الطرف المنخفض للدبل الخلفي
+adaptive mode switch|مفتاح الوضع المتكيّف
+# --- body: lamps
+lamp headlamp high-beam|~ضوء ~عالي
+lamp headlamp low-beam|~ضوء ~منخفض
+lamp warning relay|ريليه لمبة ~تحذير
+lamp abs warning output|لمبة تحذير ~ABS
+lamp abs warning|لمبة تحذير ~ABS
+lamp adaptive damping warning|لمبة تحذير نظام التعليق المتكيّف
+lamp backup switch input|إشارة مفتاح لمبة الرجوع
+lamp backup switch|مفتاح لمبة الرجوع
+lamp brake warning output|لمبة تحذير ~فرامل
+lamp brake warning|لمبة تحذير ~فرامل
+lamp dome input|إشارة لمبة ~سقف
+lamp dome output|خرج لمبة ~سقف
+lamp dome|لمبة ~سقف
+lamp tail output|خرج ~لمبات ~خلفية
+lamp tail|~لمبات ~خلفية
+high mount stop lamp|لمبة ~بريك ~عليا
+stoplamp switch|مفتاح لمبة ~بريك
+head lamp relay coil|ملف ريليه المصابيح الأمامية
+headlamp aim output relay|ريليه توجيه المصابيح الأمامية
+parklamp output relay driver|دائرة تشغيل ريليه لمبات الوقوف
+park lamp relay coil|ملف ريليه لمبات الوقوف
+lf side repeater lamp output|خرج لمبة الإشارة الجانبية الأمامية اليسرى
+rf side repeater lamp output|خرج لمبة الإشارة الجانبية الأمامية اليمنى
+left lamp outage signal|إشارة تلف لمبة الجهة اليسرى
+right lamp outage signal|إشارة تلف لمبة الجهة اليمنى
+reversing light|لمبة ~رجوع
+turn signal / hazard power feed|تغذية الإشارة/الفليشر
+turn signal / hazard switch|مفتاح الإشارة/الفليشر
+flash to pass switch|مفتاح غمّاز الضوء العالي
+interior lamp override switch|مفتاح إطفاء الإنارة الداخلية
+illuminated entry relay|ريليه إنارة ~دخول
+illuminated entry input|إشارة إنارة ~دخول
+illuminated entry|إنارة ~دخول
+underhood lamp|لمبة غرفة ~محرك
+underhood lamp output|خرج لمبة غرفة ~محرك
+autolamp delay|تأخير الإضاءة التلقائية
+autolamp delay decrease|تقليل تأخير الإضاءة التلقائية
+autolamp delay increase|زيادة تأخير الإضاءة التلقائية
+autolamp on|تشغيل الإضاءة التلقائية
+dim panel decrease input|إشارة تقليل إضاءة العدّادات
+dim panel increase input|إشارة زيادة إضاءة العدّادات
+dim panel decrease|تقليل إضاءة العدّادات
+dim panel increase|زيادة إضاءة العدّادات
+dim panel potentiometer switch|مفتاح إضاءة العدّادات
+panel dim switch|مفتاح إضاءة العدّادات
+diagnostic lamp driver|دائرة تشغيل لمبة الفحص
+check engine mil|لمبة فحص المحرك (Check Engine)
+pad warning lamp|لمبة تعطيل وسادة الراكب (PAD)
+electronic instrument cluster|~عدّادات ~إلكترونية (EIC)
+eic switch-1 assembly|مجموعة مفاتيح العدّادات (EIC) 1
+eic switch-2 assembly|مجموعة مفاتيح العدّادات (EIC) 2
+# --- body: wipers
+wiper rear disable switch|مفتاح إيقاف المسّاحة الخلفية
+wiper rear motor down relay coil|ملف ريليه إنزال المسّاحة الخلفية
+wiper rear motor up relay coil|ملف ريليه رفع المسّاحة الخلفية
+wiper rear motor run relay|ريليه تشغيل المسّاحة الخلفية
+wiper rear high limit input|إشارة الحد الأعلى للمسّاحة الخلفية
+wiper rear low limit input|إشارة الحد الأدنى للمسّاحة الخلفية
+wiper rear high limit|الحد الأعلى للمسّاحة الخلفية
+wiper rear low limit|الحد الأدنى للمسّاحة الخلفية
+wiper washer pump motor relay coil|ملف ريليه مضخة غسيل الزجاج
+wiper hi/low circuit motor|موتور سرعتي ~مسّاحات
+wiper hi/low speed circuit motor|موتور سرعتي ~مسّاحات
+wiper high speed circuit motor|موتور المسّاحات (السرعة العالية)
+wiper low speed circuit motor|موتور المسّاحات (السرعة البطيئة)
+heated windshield relay coil|ملف ريليه تسخين الزجاج الأمامي
+heated wind shield relay|ريليه تسخين الزجاج الأمامي
+# --- body: seats, mirrors, doors
+memory set switch|مفتاح حفظ الذاكرة
+memory off switch|مفتاح إيقاف الذاكرة
+mirror driver down|إنزال مرآة السائق
+mirror driver up|رفع مرآة السائق
+mirror driver up/down|حركة مرآة السائق (فوق/تحت)
+mirror driver right/left|حركة مرآة السائق (يمين/يسار)
+mirror driver drive|موتور مرآة السائق
+mirror driver switch assembly|مجموعة مفاتيح مرآة السائق
+mirror driver vertical switch|المفتاح العمودي لمرآة السائق
+mirror driver vertical feedback potentiometer|حساس الموضع العمودي لمرآة السائق
+mirror driver/passenger switch|مفتاح اختيار مرآة السائق/الراكب
+mirror passenger down|إنزال مرآة الراكب
+mirror passenger up|رفع مرآة الراكب
+mirror passenger up/down|حركة مرآة الراكب (فوق/تحت)
+mirror passenger right/left|حركة مرآة الراكب (يمين/يسار)
+mirror passenger drive|موتور مرآة الراكب
+mirror passenger vertical switch|المفتاح العمودي لمرآة الراكب
+mirror passenger vertical feedback potentiometer|حساس الموضع العمودي لمرآة الراكب
+mirror switch assembly|مجموعة مفاتيح ~مرايا
+mirror switch reference voltage negative common|السالب المشترك لمفاتيح المرايا
+mirror switch reference voltage positive common|الموجب المشترك لمفاتيح المرايا
+mirror switch reference voltage positive common supply|تغذية الموجب المشترك لمفاتيح المرايا
+driver mirror horizontal / vertical feedback potentiometer|حساس موضع مرآة السائق
+passenger mirror horizontal / vertical feedback potentiometer|حساس موضع مرآة الراكب
+seat direction switch assembly|مجموعة مفاتيح اتجاه المقعد
+seat driver backward|حركة مقعد السائق للخلف
+seat driver forward|حركة مقعد السائق للأمام
+seat driver forward/backward|حركة مقعد السائق (أمام/خلف)
+seat driver forward switch|مفتاح تقديم مقعد السائق
+seat driver rearward switch|مفتاح إرجاع مقعد السائق
+seat driver front down|إنزال مقدمة مقعد السائق
+seat driver front down switch|مفتاح إنزال مقدمة مقعد السائق
+seat driver front up|رفع مقدمة مقعد السائق
+seat driver front up switch|مفتاح رفع مقدمة مقعد السائق
+seat driver front up/down|حركة مقدمة مقعد السائق
+seat driver rear down|إنزال مؤخرة مقعد السائق
+seat driver rear down switch|مفتاح إنزال مؤخرة مقعد السائق
+seat driver rear up|رفع مؤخرة مقعد السائق
+seat driver rear up switch|مفتاح رفع مؤخرة مقعد السائق
+seat driver rear up/down|حركة مؤخرة مقعد السائق
+seat driver recline backward|إمالة ظهر مقعد السائق للخلف
+seat driver recline forward|إمالة ظهر مقعد السائق للأمام
+seat driver recline forward switch|مفتاح إمالة ظهر مقعد السائق للأمام
+seat driver recline rearward switch|مفتاح إمالة ظهر مقعد السائق للخلف
+seat driver recline|إمالة ظهر مقعد السائق
+seat driver occupied switch|مفتاح إشغال مقعد السائق
+seat driver occupied input|إشارة إشغال مقعد السائق
+seat driver occupied|إشغال مقعد السائق
+seat front up/down potentiometer feedback|إشارة حساس مقدمة المقعد (فوق/تحت)
+seat rear up/down potentiometer feedback|إشارة حساس مؤخرة المقعد (فوق/تحت)
+seat horizontal forward/rearward potentiometer feedback|إشارة حساس المقعد (أمام/خلف)
+seat recline forward/backward potentiometer feedback|إشارة حساس ظهر المقعد
+seat front vertical motor memory position|موضع ذاكرة موتور مقدمة المقعد
+seat front vertical motor position|موضع موتور مقدمة المقعد
+seat rear vertical motor memory position|موضع ذاكرة موتور مؤخرة المقعد
+seat rear vertical motor position|موضع موتور مؤخرة المقعد
+seat switch lumbar deflate|مفتاح تفريغ مسند أسفل الظهر
+seat switch lumbar inflate|مفتاح نفخ مسند أسفل الظهر
+seat switch reference voltage negative common|السالب المشترك لمفاتيح المقعد
+seat switch reference voltage positive common|الموجب المشترك لمفاتيح المقعد
+seat switch reference voltage positive common supply|تغذية الموجب المشترك لمفاتيح المقعد
+head rest switch|مفتاح مسند ~رأس
+driver's seat seatback autoglide rearward switch|مفتاح إرجاع ظهر مقعد السائق التلقائي
+driver's seat seatback autoglide forward switch|مفتاح تقديم ظهر مقعد السائق التلقائي
+passenger's seatback autoglide rearward switch|مفتاح إرجاع ظهر مقعد الراكب التلقائي
+passenger's seatback autoglide forward switch|مفتاح تقديم ظهر مقعد الراكب التلقائي
+passenger's seat recline back switch|مفتاح إمالة ظهر مقعد الراكب للخلف
+passenger's seat recline forward switch|مفتاح إمالة ظهر مقعد الراكب للأمام
+passenger's seat forward switch|مفتاح تقديم مقعد الراكب
+passenger seat rearward switch|مفتاح إرجاع مقعد الراكب
+passenger seatback forward switch|مفتاح تقديم ظهر مقعد الراكب
+passenger seatback rearward switch|مفتاح إرجاع ظهر مقعد الراكب
+passenger's front seat down switch|مفتاح إنزال مقدمة مقعد الراكب
+passenger's front seat up switch|مفتاح رفع مقدمة مقعد الراكب
+passenger rear seat down switch|مفتاح إنزال مؤخرة مقعد الراكب
+passenger rear seat up switch|مفتاح رفع مؤخرة مقعد الراكب
+passenger's seat occupied switch|مفتاح إشغال مقعد الراكب
+decklid ajar rear door|غطاء الصندوق/الباب الخلفي المفتوح
+decklid release|فتح غطاء ~صندوق
+door unlock disarm switch|مفتاح فتح الباب وإيقاف الإنذار
+door unlock disarm output|خرج فتح الباب وإيقاف الإنذار
+door unlock disarm|فتح الباب وإيقاف الإنذار
+passenger door disarm switch|مفتاح إيقاف الإنذار في باب الراكب
+liftgate disarm switch|مفتاح إيقاف الإنذار في الباب الخلفي
+all doors unlock relay|ريليه فتح كل الأبواب
+central lock motor|موتور القفل المركزي
+central lock feedback|إشارة القفل المركزي
+double lock feedback|إشارة القفل المزدوج
+driver sliding door ajar|باب السائق المنزلق المفتوح
+passenger sliding door ajar|باب الراكب المنزلق المفتوح
+driver's / passenger's door ajar|باب السائق/الراكب المفتوح
+driver's / passenger's door ajar output|إشارة باب السائق/الراكب المفتوح
+rear cargo door lock|قفل باب الحمولة الخلفي
+rear cargo door unlock|فتح باب الحمولة الخلفي
+tailgate release|فتح الباب الخلفي
+fuel filler door|غطاء فتحة ~وقود
+power window master|المفتاح الرئيسي للزجاج الكهربائي
+driver power window down|إنزال زجاج السائق
+driver power window up|رفع زجاج السائق
+driver power window down switch|مفتاح إنزال زجاج السائق
+driver power window up switch|مفتاح رفع زجاج السائق
+driver window up / down power|تغذية زجاج السائق (فوق/تحت)
+passenger window up / down power|تغذية زجاج الراكب (فوق/تحت)
+window driver rear remote down switch|مفتاح إنزال الزجاج الخلفي من جهة السائق
+window driver rear remote up switch|مفتاح رفع الزجاج الخلفي من جهة السائق
+window passenger front down switch|مفتاح إنزال زجاج الراكب الأمامي
+window passenger front up switch|مفتاح رفع زجاج الراكب الأمامي
+window passenger front remote down switch|مفتاح إنزال زجاج الراكب الأمامي (من السائق)
+window passenger front remote up switch|مفتاح رفع زجاج الراكب الأمامي (من السائق)
+window passenger rear remote down switch|مفتاح إنزال زجاج الراكب الخلفي (من السائق)
+window passenger rear remote up switch|مفتاح رفع زجاج الراكب الخلفي (من السائق)
+express window down switch|مفتاح إنزال الزجاج السريع
+convertible top up/down switch|مفتاح السقف المتحرك
+left power sliding door open/close output|خرج فتح/غلق الباب المنزلق الأيسر
+right power sliding door open/close output|خرج فتح/غلق الباب المنزلق الأيمن
+power sliding door on/off switch|مفتاح تشغيل الباب المنزلق الكهربائي
+power sliding door override switch input|إشارة مفتاح تعطيل الباب المنزلق الكهربائي
+ip power sliding door open/close switch|مفتاح الباب المنزلق في الطبلون
+b-pillar power sliding door open/close switch input|إشارة مفتاح الباب المنزلق في العمود الوسطي
+c-pillar power sliding door open/close switch input|إشارة مفتاح الباب المنزلق في العمود الخلفي
+power sliding detent (latch)|لسان قفل الباب المنزلق
+remote open/close signal|إشارة الفتح/الغلق عن بُعد
+remote keyless entry|~ريموت (الدخول بدون مفتاح)
+glass break sensor|حساس كسر ~زجاج
+interior scanning sensor|حساس مسح داخل السيارة
+intrusion sensor|حساس ~اقتحام
+alarm panic input|إشارة زر الاستغاثة
+alarm panic|زر الاستغاثة
+horn relay coil|ملف ريليه ~هورن
+anti theft horn|هورن الحماية من السرقة
+anti theft horn output|خرج هورن الحماية من السرقة
+anti theft input signal|إشارة نظام الحماية من السرقة
+anti theft input|إشارة نظام الحماية من السرقة
+anti theft system|نظام الحماية من السرقة
+hazard flash output|خرج الفليشر
+inertia switch input|إشارة مفتاح قطع الوقود عند التصادم
+electronic throttle|~ثروتل ~إلكتروني
+key-in-ignition|المفتاح داخل السويچ
+# --- body: climate
+air temperature external sensor|حساس حرارة الهواء الخارجي
+air temperature internal sensor|حساس حرارة الهواء الداخلي
+climate control air temperature internal sensor motor|مروحة حساس حرارة المقصورة
+climate control on/off switch|مفتاح تشغيل ~مكيّف
+climate control pushbutton|أزرار ~مكيّف
+climate control a/c post evaporator sensor|حساس حرارة بعد المبخّر (الثلاجة)
+a/c post heater sensor|حساس حرارة ما بعد السخّان
+servo motor potentiometer air intake left|حساس موضع بوابة سحب الهواء اليسرى
+servo motor potentiometer air intake right|حساس موضع بوابة سحب الهواء اليمنى
+servo motor potentiometer cool air|حساس موضع بوابة الهواء البارد
+servo motor potentiometer defrost|حساس موضع بوابة هواء الزجاج
+servo motor potentiometer foot|حساس موضع بوابة هواء الأرجل
+servo motor potentiometer vent|حساس موضع بوابة هواء الوجه
+servo motor air intake left|موتور بوابة سحب الهواء اليسرى
+servo motor air intake right|موتور بوابة سحب الهواء اليمنى
+servo motor cool air bypass|موتور بوابة الهواء البارد
+servo motor defrost|موتور بوابة هواء الزجاج
+servo motor foot|موتور بوابة هواء الأرجل
+servo motor vent|موتور بوابة هواء الوجه
+a/c recirculation|تدوير هواء ~مكيّف
+recirculation override|تدوير الهواء الإجباري
+a/c clutch magnetic control|~تحكم بكلتش كمبروسر المكيّف
+a/c clutch relays|ريليهات كلتش كمبروسر المكيّف
+a/c clutch|كلتش كمبروسر المكيّف
+magnetic clutch|كلتش الكمبروسر المغناطيسي
+a/c compressor|كمبروسر ~مكيّف
+a/c water pump detection|كشف مضخة ماء المكيّف
+a/c refrigerant temperature sensor/circuit|حساس حرارة غاز المكيّف
+a/c cycling period|دورة تشغيل كمبروسر المكيّف
+a/c (a/c) clutch feedback|إشارة كلتش كمبروسر المكيّف
+auxiliary a/c control switch reference|الإشارة المرجعية لمفتاح المكيّف الإضافي
+auxiliary a/c mode position reference|الإشارة المرجعية لوضع المكيّف الإضافي
+auxiliary heater flame sensor|حساس لهب السخّان الإضافي
+auxiliary heater overheat sensor|حساس الحرارة الزائدة للسخّان الإضافي
+auxiliary heater|~سخّان ~إضافي
+auxiliary heater blower|بلاور السخّان الإضافي
+floor temperature switch|مفتاح حرارة ~أرضية
+blower (fan)|~بلاور
+# --- parking brake, cruise
+park brake switch|مفتاح ~بريك ~يدوي
+park brake actuator assembly switch|مفتاح مجموعة ~بريك ~يدوي
+park brake applied warning lamp|لمبة ~بريك ~يدوي
+cruise control command switch assembly|مجموعة مفاتيح مثبّت ~سرعة
+cruise control deactivator brake switch|مفتاح فصل مثبّت السرعة من الفرامل
+cruise control inhibit|منع مثبّت ~سرعة
+cruise control power management mode|وضع إدارة الطاقة لمثبّت السرعة
+cruise control switch s40|مفتاح مثبّت السرعة (S40)
+cruise inhibit|منع مثبّت ~سرعة
+cruise engaged|تفعيل مثبّت ~سرعة
+cruise direction|اتجاه مثبّت ~سرعة
+cruise move|حركة مثبّت ~سرعة
+cruise servo position sensor|حساس موضع سيرفو مثبّت ~سرعة
+speed control command switch|مفتاح أوامر مثبّت ~سرعة
+speed control switch|مفتاح مثبّت ~سرعة
+speed control actuator assembly cable release|تحرير كيبل مثبّت السرعة
+speed control actuator assembly cable slack|ارتخاء كيبل مثبّت السرعة
+speed control output|خرج مثبّت ~سرعة
+steering wheel angle|زاوية ~مقود
+# --- parking aid, navigation, audio
+front echo sensor|حساس المسافة الأمامي (Echo)
+rear echo sensor|حساس المسافة الخلفي (Echo)
+front doppler sensor|حساس دوبلر الأمامي
+rear doppler sensor|حساس دوبلر الخلفي
+front sounder|منبّه ~صوت ~أمامي
+rear sounder|منبّه ~صوت ~خلفي
+gps antenna|أنتين GPS
+gps antenna connection|توصيل أنتين GPS
+gps receiver|مستقبل GPS
+gyroscope|~جيروسكوب
+cd-rom|مشغّل CD-ROM
+cellular phone handset|سماعة ~تلفون
+phone handset|سماعة ~تلفون
+trafficmaster module|وحدة TrafficMaster
+tv module|وحدة ~تلفزيون
+vics module|وحدة معلومات المرور (VICS)
+audio cd/dj|مشغّل ~أقراص (CD)
+audio single-disc cd player|مشغّل ~قرص ~واحد (CD)
+audio tape deck mechanism|آلية مشغّل ~كاسيت
+audio navigation mute|كتم الصوت عند الملاحة
+audio reverse aid mute|كتم الصوت عند الرجوع
+audio voice module|وحدة الأوامر الصوتية
+radio present switch|مفتاح وجود الراديو
+emergency & road side assistance switch|مفتاح الطوارئ والمساعدة على الطريق
+compass module|وحدة ~بوصلة
+rescu/vems input|إشارة نظام الطوارئ (RESCU/VEMS)
+customer snapshot data|بيانات اللقطة المحفوظة
+electric vehicle battery module|وحدة بطارية السيارة الكهربائية
+battery pack voltage|جهد مجموعة ~بطارية
+ev battery pack temperature|حرارة مجموعة البطارية الكهربائية
+traction motor encoder|حساس موضع محرك الدفع (Encoder)

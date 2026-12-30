@@ -1,0 +1,383 @@
+# transmission / driveline
+transmission|ناقل ~حركة
+transaxle|ناقل ~حركة
+trans|ناقل ~حركة
+transmission control system|نظام ~تحكم بناقل الحركة
+transmission control module|كمبيوتر ناقل الحركة (TCM)
+tcm|كمبيوتر ناقل الحركة (TCM)
+tcm power relay|ريليه تغذية كمبيوتر ناقل الحركة
+tcm power input signal|إشارة تغذية كمبيوتر ناقل الحركة
+transmission control module (tcm)|كمبيوتر ناقل الحركة (TCM)
+transmission fluid|زيت ناقل ~حركة
+transmission fluid temperature|حرارة زيت ناقل ~حركة
+transmission fluid temperature sensor|حساس حرارة زيت ناقل ~حركة (TFT)
+transmission fluid level|مستوى زيت ناقل ~حركة
+transmission fluid level sensor|حساس مستوى زيت ناقل ~حركة
+transmission fluid pressure|ضغط زيت ناقل ~حركة
+transmission fluid pressure sensor/switch|حساس/مفتاح ضغط زيت ناقل ~حركة
+transmission fluid pressure sensor|حساس ضغط زيت ناقل ~حركة
+transmission fluid pump|مضخة زيت ناقل ~حركة
+transmission fluid cooler|مبرّد زيت ناقل ~حركة
+transmission fluid cooler control|~تحكم بمبرّد زيت ناقل الحركة
+transmission range|وضعية ناقل ~حركة (P-R-N-D)
+transmission range sensor|حساس وضعية ناقل ~حركة (P-R-N-D)
+transmission range control|~تحكم بوضعية ناقل الحركة
+transmission range display|شاشة وضعية ناقل ~حركة
+transmission friction element|عنصر الاحتكاك في ناقل الحركة
+transmission friction element apply time range|زمن تعشيق عنصر الاحتكاك
+transmission output shaft speed sensor|حساس سرعة عمود خروج ناقل ~حركة
+transmission lubrication|تزييت ناقل ~حركة
+transmission component|جزء ناقل ~حركة
+transmission oil temperature sensor|حساس حرارة زيت ناقل ~حركة
+transmission oil temperature|حرارة زيت ناقل ~حركة
+transmission oil pressure|ضغط زيت ناقل ~حركة
+automatic transmission|ناقل ~حركة ~أوتوماتيكي
+automatic transmission system|نظام ناقل الحركة الأوتوماتيكي
+manual transmission|ناقل الحركة العادي
+manual transaxle|ناقل الحركة العادي
+a/t|ناقل ~حركة ~أوتوماتيكي
+m/t|ناقل الحركة العادي
+range|~وضعية
+shift|تبديل ~سرعات
+shift solenoid|سولينويد تبديل ~سرعات
+shift solenoids|سولينويدات تبديل ~سرعات
+shift timing solenoid|سولينويد توقيت ~تبديل
+shift control|~تحكم بتبديل السرعات
+shift fork|شوكة ~نقل
+shift fork position|موضع شوكة ~نقل
+shift fork position sensor|حساس موضع شوكة ~نقل
+shift lever|ذراع ~تعشيق
+shift interlock solenoid|سولينويد قفل ~تعشيق
+shift lock|قفل ~تعشيق
+shift lock solenoid|سولينويد قفل ~تعشيق
+shift error|خطأ تبديل ~سرعات
+upshift switch|مفتاح ~تبديل للأعلى
+downshift switch|مفتاح ~تبديل للأسفل
+upshift/skip shift solenoid|سولينويد التبديل للأعلى/تخطي السرعة
+upshift/skip shift solenoid control|~تحكم بسولينويد التبديل للأعلى
+skip shift solenoid|سولينويد تخطي ~سرعة
+downshift|~تبديل للأسفل
+upshift|~تبديل للأعلى
+kick down switch|مفتاح ~كيك داون
+kickdown switch|مفتاح ~كيك داون
+gear shift|~تعشيق
+gear shift control module|وحدة ~تحكم بالتعشيق
+gear shift module|وحدة ~تعشيق
+gear shift lock solenoid/actuator|سولينويد/مشغّل قفل ~تعشيق
+gear shift lock solenoid/actuator control|~تحكم بسولينويد قفل التعشيق
+gear shift forward actuator|مشغّل ~تعشيق للأمام
+gear shift reverse actuator|مشغّل ~تعشيق للخلف
+gear shift position|موضع ~تعشيق
+gear shift select|اختيار ~تعشيق
+gear shift direction|اتجاه ~تعشيق
+gear lever|ذراع ~تعشيق
+gear lever position|موضع ذراع ~تعشيق
+gear lever sequence sensor|حساس تسلسل ذراع ~تعشيق
+gear lever module|وحدة ذراع ~تعشيق
+gear lever shift position sensor|حساس موضع ذراع ~تعشيق
+gear lever neutral switch|مفتاح ~حياد لذراع التعشيق
+gear select|اختيار ~سرعة
+gear select actuator|مشغّل اختيار ~سرعة
+gear selector|ذراع ~تعشيق
+gate select actuator|مشغّل اختيار صف ~تعشيق
+gate select position|موضع اختيار صف ~تعشيق
+gate select position sensor|حساس موضع اختيار صف ~تعشيق
+gate select|اختيار صف ~تعشيق
+gear|~سرعة
+gear ratio|نسبة ~تروس
+gear box|علبة ~سرعات
+gearbox|علبة ~سرعات
+reverse|سرعة ~رجوع (R)
+reverse gear|سرعة ~رجوع (R)
+reverse input|إشارة ~رجوع (R)
+reverse inhibit|منع ~رجوع
+reverse switch|مفتاح ~رجوع
+reverse lamp|لمبة ~رجوع
+neutral|وضع ~حياد (N)
+neutral switch|مفتاح ~حياد (N)
+park|وضع ~وقوف (P)
+park/neutral|وضع الوقوف/الحياد (P/N)
+park/neutral switch|مفتاح الوقوف/الحياد (P/N)
+park/neutral position|وضع الوقوف/الحياد (P/N)
+park/neutral position switch|مفتاح الوقوف/الحياد (P/N)
+park neutral position switch|مفتاح الوقوف/الحياد (P/N)
+park pawl|سقّاطة ~وقوف (P)
+park pawl position sensor|حساس موضع سقّاطة ~وقوف
+park lock solenoid|سولينويد قفل ~وقوف
+park lock|قفل ~وقوف
+parking pawl|سقّاطة ~وقوف (P)
+electronic range selector|المحدّد الإلكتروني للوضعية
+torque converter|محوّل ~عزم
+torque converter clutch|كلتش محوّل ~عزم (TCC)
+torque converter clutch solenoid|سولينويد كلتش محوّل ~عزم (TCC)
+torque converter clutch pressure control solenoid|سولينويد ضغط كلتش محوّل ~عزم (TCC)
+torque converter clutch (tcc)|كلتش محوّل العزم (TCC)
+torque converter clutch system|نظام كلتش محوّل ~عزم (TCC)
+torque converter/brake switch|محوّل العزم/مفتاح الفرامل
+tcc|كلتش محوّل العزم (TCC)
+tcc solenoid|سولينويد كلتش محوّل العزم (TCC)
+lock-up clutch|كلتش ~قفل (Lock-up)
+lock-up solenoid|سولينويد ~قفل (Lock-up)
+lockup clutch|كلتش ~قفل (Lock-up)
+pressure control solenoid|سولينويد ~تحكم بالضغط
+pressure control solenoid control|~تحكم بسولينويد الضغط
+pressure control|~تحكم بالضغط
+line pressure|ضغط ~خط
+line pressure solenoid|سولينويد ضغط ~خط
+input shaft|عمود ~دخول
+input shaft speed sensor|حساس سرعة عمود ~دخول
+input/turbine shaft speed sensor|حساس سرعة عمود الدخول/التوربين
+input/turbine shaft speed|سرعة عمود الدخول/التوربين
+turbine shaft speed sensor|حساس سرعة عمود ~توربين
+turbine shaft speed|سرعة عمود ~توربين
+turbine speed sensor|حساس سرعة ~توربين
+input speed sensor|حساس سرعة ~دخول
+input speed|سرعة ~دخول
+output speed sensor|حساس سرعة ~خروج
+output speed|سرعة ~خروج
+output shaft|عمود ~خروج
+output shaft speed|سرعة عمود ~خروج
+output shaft speed sensor|حساس سرعة عمود ~خروج
+output shaft speed sensor/transfer case output shaft speed sensor|حساس سرعة عمود الخروج/علبة التوزيع
+output shaft speed (oss) sensor|حساس سرعة عمود ~خروج (OSS)
+intermediate shaft speed sensor|حساس سرعة ~عمود ~وسيط
+intermediate shaft|~عمود ~وسيط
+clutch|~كلتش
+clutch pedal|دواسة ~كلتش
+clutch pedal switch|مفتاح دواسة ~كلتش
+clutch pedal position|موضع دواسة ~كلتش
+clutch pedal position sensor|حساس دواسة ~كلتش
+clutch switch|مفتاح ~كلتش
+clutch position|موضع ~كلتش
+clutch position sensor|حساس موضع ~كلتش
+clutch position control|~تحكم بموضع الكلتش
+clutch pressure|ضغط ~كلتش
+clutch pressure sensor|حساس ضغط ~كلتش
+clutch pump motor|محرك مضخة ~كلتش
+clutch actuator|مشغّل ~كلتش
+clutch actuator position sensor|حساس موضع مشغّل ~كلتش
+clutch temperature|حرارة ~كلتش
+clutch engagement|تعشيق ~كلتش
+hydraulic pump|~مضخة ~هيدروليكية
+hydraulic pump relay|ريليه المضخة الهيدروليكية
+hydraulic pump relay/control|ريليه/تحكم المضخة الهيدروليكية
+hydraulic pump motor|محرك المضخة الهيدروليكية
+hydraulic pump overtemperature|سخونة المضخة الهيدروليكية
+hydraulic power unit|وحدة ~ضغط ~هيدروليكي
+hydraulic power unit accumulator|خزان ضغط الوحدة الهيدروليكية
+hydraulic pressure unit|وحدة ~ضغط ~هيدروليكي
+hydraulic pressure sensor|حساس ~ضغط ~هيدروليكي
+hydraulic pressure|~ضغط ~هيدروليكي
+electric/auxiliary transmission fluid pump|مضخة زيت ناقل الحركة الكهربائية
+electric/auxiliary transmission fluid pump motor|محرك مضخة زيت ناقل الحركة الكهربائية
+transfer case|علبة ~توزيع (4x4)
+transfer case range|وضعية علبة ~توزيع
+transfer case control module|وحدة ~تحكم بعلبة التوزيع
+transfer case motor|محرك علبة ~توزيع
+transfer case position sensor|حساس موضع علبة ~توزيع
+four wheel drive|~دفع ~رباعي
+four wheel drive (4wd) switch|مفتاح ~دفع ~رباعي
+four-wheel drive|~دفع ~رباعي
+4wd|~دفع ~رباعي
+4wd switch|مفتاح ~دفع ~رباعي
+4wd low switch|مفتاح الدفع الرباعي الثقيل (4L)
+4wd/awd|~دفع ~رباعي
+4wd/awd clutch|كلتش ~دفع ~رباعي
+4x4|~دفع ~رباعي
+awd|~دفع ~كلي
+differential|~دفرنس
+front differential|~دفرنس ~أمامي
+rear differential|~دفرنس ~خلفي
+center differential|~دفرنس ~وسطي
+differential lock|قفل ~دفرنس
+axle|~أكسل
+rear axle disconnect|فصل ~أكسل ~خلفي
+front axle disconnect|فصل ~أكسل ~أمامي
+drive axle|أكسل ~دفع
+driveline|خط ~دفع
+driveline control module|وحدة ~تحكم بخط الدفع
+driveline disconnect|فصل خط ~دفع
+propulsion system|منظومة ~دفع
+powertrain|منظومة ~دفع
+overdrive|~أوفردرايف
+planetary gear|~تروس ~كوكبية
+manual mode|~وضع ~يدوي
+auto shift manual mode|وضع التبديل اليدوي (تبترونيك)
+auto shift manual|وضع التبديل اليدوي
+winter mode|~وضع ~شتوي
+winter mode switch|مفتاح الوضع الشتوي
+performance mode|~وضع ~رياضي
+btsi|قفل التعشيق مع الفرامل (BTSI)
+vehicle speed sensor signal|إشارة حساس سرعة ~سيارة
+hybrid/ev transmission fluid pump|مضخة زيت ناقل حركة الهايبرد
+# hybrid / EV
+hybrid/ev|~هايبرد/الكهربائية
+hybrid/ev battery|بطارية الجهد العالي
+hybrid/ev battery system|نظام بطارية الجهد العالي
+hybrid/ev battery pack|بطارية الجهد العالي
+hybrid/ev battery cell|خلية بطارية الجهد العالي
+hybrid/ev battery cell balancing|موازنة خلايا بطارية الجهد العالي
+hybrid/ev battery cell voltage|جهد خلايا بطارية الجهد العالي
+hybrid/ev battery voltage sense|قياس جهد بطارية الجهد العالي
+hybrid/ev battery pack voltage sense|قياس جهد بطارية الجهد العالي
+hybrid/ev battery pack voltage|جهد بطارية الجهد العالي
+hybrid/ev battery pack voltage variation|تفاوت جهد بطارية الجهد العالي
+hybrid/ev battery voltage|جهد بطارية الجهد العالي
+hybrid/ev battery temperature sensor|حساس حرارة بطارية الجهد العالي
+hybrid/ev battery temperature|حرارة بطارية الجهد العالي
+hybrid/ev battery pack temperature|حرارة بطارية الجهد العالي
+hybrid/ev battery pack air temperature sensor|حساس حرارة هواء بطارية الجهد العالي
+hybrid/ev battery pack current sensor|حساس تيار بطارية الجهد العالي
+hybrid/ev battery pack current|تيار بطارية الجهد العالي
+hybrid/ev battery pack cooling fan|مروحة تبريد بطارية الجهد العالي
+hybrid/ev battery pack cooling system|نظام تبريد بطارية الجهد العالي
+hybrid/ev battery cooling system|نظام تبريد بطارية الجهد العالي
+hybrid/ev battery pack coolant|سائل تبريد بطارية الجهد العالي
+hybrid/ev battery pack coolant pump|مضخة تبريد بطارية الجهد العالي
+hybrid/ev battery pack coolant heater|سخّان سائل بطارية الجهد العالي
+hybrid/ev battery pack coolant temperature sensor|حساس حرارة سائل بطارية الجهد العالي
+hybrid/ev battery pack coolant control valve|صمام سائل تبريد بطارية الجهد العالي
+hybrid/ev battery pack contactor|كونتاكتر بطارية الجهد العالي
+hybrid/ev battery pack deterioration|تدهور بطارية الجهد العالي
+hybrid/ev battery pack remaining range|المدى المتبقي لبطارية الجهد العالي
+hybrid/ev battery pack state of charge|نسبة شحن بطارية الجهد العالي
+hybrid/ev battery pack ground|أرضي بطارية الجهد العالي
+hybrid/ev battery interface control module|وحدة ربط بطارية الجهد العالي
+hybrid/ev battery energy control module|وحدة إدارة بطارية الجهد العالي
+hybrid/ev battery monitor|وحدة مراقبة بطارية الجهد العالي
+hybrid/ev battery precharge contactor|كونتاكتر الشحن المسبق لبطارية الجهد العالي
+hybrid/ev battery positive contactor|الكونتاكتر الموجب لبطارية الجهد العالي
+hybrid/ev battery negative contactor|الكونتاكتر السالب لبطارية الجهد العالي
+hybrid/ev battery heater|سخّان بطارية الجهد العالي
+hybrid/ev battery module|موديول بطارية الجهد العالي
+hybrid/ev battery fuse|فيوز بطارية الجهد العالي
+hybrid/ev powertrain control module|وحدة ~تحكم بمنظومة الهايبرد (HCU)
+hybrid powertrain control module|وحدة ~تحكم بمنظومة الهايبرد (HCU)
+hybrid/ev electronics coolant pump|مضخة تبريد إلكترونيات الهايبرد
+hybrid/ev electronics coolant temperature sensor|حساس حرارة تبريد إلكترونيات الهايبرد
+hybrid/ev system|نظام ~هايبرد
+hybrid/ev high voltage system|نظام الجهد العالي في الهايبرد
+hybrid battery|بطارية ~هايبرد
+high voltage|~جهد ~عالي
+high voltage system|نظام الجهد العالي
+high voltage system interlock|قفل أمان نظام الجهد العالي (Interlock)
+high voltage interlock|قفل أمان الجهد العالي (Interlock)
+high voltage power|طاقة الجهد العالي
+high voltage service disconnect|فاصل صيانة الجهد العالي
+high voltage fuse|فيوز الجهد العالي
+high voltage isolation|عزل الجهد العالي
+high voltage system isolation|عزل نظام الجهد العالي
+isolation/voltage sense|قياس العزل/الجهد
+battery energy control module|وحدة إدارة ~بطارية (BECM)
+battery energy storage system|نظام تخزين ~طاقة
+battery charger|~شاحن ~داخلي
+battery charger control module|وحدة التحكم بالشاحن الداخلي
+battery charger module|وحدة الشاحن الداخلي
+battery charger input|دخل الشاحن الداخلي
+battery charger input voltage|جهد دخل الشاحن الداخلي
+battery charger input voltage sensor|حساس جهد دخل الشاحن الداخلي
+battery charger input current sensor|حساس تيار دخل الشاحن الداخلي
+battery charger input current|تيار دخل الشاحن الداخلي
+battery charger output|خرج الشاحن الداخلي
+battery charger output voltage|جهد خرج الشاحن الداخلي
+battery charger output voltage sensor|حساس جهد خرج الشاحن الداخلي
+battery charger output current sensor|حساس تيار خرج الشاحن الداخلي
+battery charger temperature sensor|حساس حرارة الشاحن الداخلي
+battery charger coupler|مقبس الشحن
+battery charger coupler lock|قفل مقبس الشحن
+battery charger coupler lock position sensor|حساس موضع قفل مقبس الشحن
+battery charger coupler lock control|~تحكم بقفل مقبس الشحن
+battery charger coupler proximity detection|كشف توصيل مقبس الشحن
+battery charger coupler temperature sensor|حساس حرارة مقبس الشحن
+battery charging system|نظام شحن البطارية
+battery charging system voltage|جهد نظام شحن البطارية
+battery charging system current|تيار نظام شحن البطارية
+battery charging system positive contactor|الكونتاكتر الموجب لنظام الشحن
+battery charging system negative contactor|الكونتاكتر السالب لنظام الشحن
+battery charging system high voltage interlock|قفل أمان الجهد العالي لنظام الشحن
+battery charging system isolation|عزل نظام شحن البطارية
+charge port|منفذ ~شحن
+charge port door|غطاء منفذ ~شحن
+charge port door position sensor|حساس غطاء منفذ ~شحن
+charge port door open request switch|مفتاح فتح غطاء منفذ ~شحن
+charge port door lock|قفل غطاء منفذ ~شحن
+charging|~شحن
+charging start switch|مفتاح بدء ~شحن
+charging stop switch|مفتاح إيقاف ~شحن
+control pilot|إشارة الشحن (Control Pilot)
+control pilot charging switch|مفتاح إشارة الشحن (Control Pilot)
+control pilot charging ventilation switch|مفتاح تهوية الشحن (Control Pilot)
+proximity detection|كشف ~توصيل
+drive motor|محرك الدفع الكهربائي
+drive motors|محركات الدفع الكهربائية
+drive motor control module|وحدة التحكم بمحرك الدفع
+drive motor inverter|إنفرتر محرك الدفع
+drive motor inverter temperature sensor|حساس حرارة إنفرتر محرك الدفع
+drive motor inverter voltage sensor|حساس جهد إنفرتر محرك الدفع
+drive motor inverter voltage|جهد إنفرتر محرك الدفع
+drive motor inverter temperature|حرارة إنفرتر محرك الدفع
+drive motor inverter power supply|تغذية إنفرتر محرك الدفع
+drive motor temperature sensor|حساس حرارة محرك الدفع
+drive motor temperature|حرارة محرك الدفع
+drive motor position sensor|حساس موضع محرك الدفع (Resolver)
+drive motor current|تيار محرك الدفع
+drive motor torque|عزم محرك الدفع
+drive motor phase|طور محرك الدفع
+drive motor clutch pawl|سقّاطة كلتش محرك الدفع
+drive motor clutch|كلتش محرك الدفع
+drive motor speed|سرعة محرك الدفع
+generator|~مولّد
+generator control module|وحدة ~تحكم بالمولّد
+generator inverter|إنفرتر ~مولّد
+generator inverter temperature sensor|حساس حرارة إنفرتر ~مولّد
+generator inverter voltage sensor|حساس جهد إنفرتر ~مولّد
+generator temperature sensor|حساس حرارة ~مولّد
+generator position sensor|حساس موضع ~مولّد
+generator torque|عزم ~مولّد
+generator speed|سرعة ~مولّد
+motor/generator|المحرك/المولّد الكهربائي
+phase|~طور
+phase current sensor|حساس تيار ~طور
+inverter|~إنفرتر
+inverter temperature sensor|حساس حرارة ~إنفرتر
+inverter coolant|سائل تبريد ~إنفرتر
+power inverter|~إنفرتر
+dc/dc converter|محوّل الجهد (DC/DC)
+dc/dc converter control module|وحدة ~تحكم بمحوّل الجهد (DC/DC)
+dc/dc converter temperature sensor|حساس حرارة محوّل الجهد (DC/DC)
+dc/dc converter voltage sensor|حساس جهد محوّل الجهد (DC/DC)
+dc/dc converter enable|تفعيل محوّل الجهد (DC/DC)
+dc/dc converter status|حالة محوّل الجهد (DC/DC)
+dc/dc converter step up/down|وضع رفع/خفض محوّل الجهد (DC/DC)
+dc/ac converter|محوّل DC/AC
+dc/ac converter control module|وحدة ~تحكم بمحوّل DC/AC
+ac/dc converter|محوّل AC/DC
+ac/ac converter|محوّل AC/AC
+14 volt power module|موديول تغذية 14 فولت
+converter|~محوّل
+contactor|~كونتاكتر
+positive contactor|~كونتاكتر ~موجب
+negative contactor|~كونتاكتر ~سالب
+precharge contactor|كونتاكتر ~شحن المسبق
+precharge|~شحن ~مسبق
+cell|~خلية
+cell balancing|موازنة ~خلايا
+current sensor|حساس ~تيار
+voltage sensor|حساس ~جهد
+voltage sense|قياس ~جهد
+current sense|قياس ~تيار
+electric motor|~محرك ~كهربائي
+fuel cell|خلية ~وقود
+fuel cell stack|خلايا ~وقود (Stack)
+stack|خلايا الوقود (Stack)
+stack outlet coolant temperature sensor|حساس حرارة سائل خروج خلايا الوقود
+stack inlet coolant temperature sensor|حساس حرارة سائل دخول خلايا الوقود
+hydrogen|~هيدروجين
+hydrogen tank|خزان ~هيدروجين
+hydrogen tank valve|صمام خزان ~هيدروجين
+hydrogen leak|تسرب ~هيدروجين
+hydrogen sensor|حساس ~هيدروجين
+anode|~أنود
+cathode|~كاثود
+12v battery|بطارية 12 فولت
+12 volt battery|بطارية 12 فولت

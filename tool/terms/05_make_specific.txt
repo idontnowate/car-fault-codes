@@ -1,0 +1,212 @@
+# terms that only appear in manufacturer lists
+potentiometer|~بوتنشيوميتر
+a/t kick down|كيك داون ناقل الحركة
+stop lamp switch signal|إشارة مفتاح لمبة ~فرامل
+engine control unit|كمبيوتر المحرك (ECU)
+climate module|وحدة ~تكييف
+g sensor|حساس ~تسارع (G)
+horizontal|~أفقي
+tumble|~دوران داخل المجمّع
+squib circuit|دائرة فتيل ~إطلاق
+ldp|مضخة كشف التسريب (LDP)
+dm-tl|وحدة كشف تسريب الخزان (DM-TL)
+dpfe sensor|حساس تدفق EGR (DPFE)
+dpfe|حساس DPFE
+imrc|~تحكم بممرات مجمّع السحب (IMRC)
+imcc|~تحكم بممرات مجمّع السحب
+vtec|نظام VTEC
+vtec system|نظام VTEC
+vtec pressure switch|مفتاح ضغط VTEC
+vtec solenoid|سولينويد VTEC
+vanos|نظام VANOS (توقيت الكامات)
+valvetronic|نظام Valvetronic
+disa|صمام DISA (مجمّع السحب المتغيّر)
+smg|ناقل الحركة SMG
+tiptronic|نظام تبترونيك
+cng|~غاز ~طبيعي (CNG)
+cng fuel pressure|ضغط الغاز الطبيعي (CNG)
+cng temp sensor|حساس حرارة الغاز الطبيعي (CNG)
+asd relay|ريليه الإطفاء التلقائي (ASD)
+auto shutdown relay|ريليه الإطفاء التلقائي (ASD)
+skim|وحدة مانع التشغيل (SKIM)
+governor pressure|ضغط ~جفرنر
+governor pressure sensor|حساس ضغط ~جفرنر
+governor|~جفرنر
+instrument cluster module|عدّاد السيارة (الطبلون)
+generic electronic module|الوحدة الإلكترونية العامة (GEM)
+gem|الوحدة الإلكترونية العامة (GEM)
+needle lift sensor|حساس حركة إبرة ~بخاخ
+modulating piston displacement sensor|حساس حركة مكبس ~تعديل
+start of injection|بداية ~حقن
+start of cold injection|بداية الحقن البارد
+cold start injector valve|بخاخ ~تشغيل ~بارد
+kick down|~كيك داون
+kickdown|~كيك داون
+clutch circuit|دائرة ~كلتش
+load signal|إشارة ~حمل
+load calculation|حساب ~حمل
+throttle drive|محرك ~ثروتل
+throttle valve potentiometer|حساس موضع ~ثروتل
+throttle valve control module|وحدة ~ثروتل
+secondary air injection valve|صمام ~هواء ~ثانوي
+fuel tank breather valve|صمام تنفيس خزان ~وقود
+tank ventilation valve|صمام تهوية خزان ~وقود
+evap frozen|نظام أبخرة الوقود
+map cooled thermostat|~ثرموستات ~إلكتروني
+map-controlled thermostat|~ثرموستات ~إلكتروني
+engine start|تشغيل المحرك
+engine start control|~تحكم بتشغيل المحرك
+electric fan|~مروحة ~كهربائية
+electric cooling fan|~مروحة ~كهربائية
+electric fan stage|مرحلة المروحة الكهربائية
+exhaust flap|بوابة ~عادم
+intake manifold changeover valve|صمام تحويل مجمّع ~سحب
+intake manifold runner changeover valve|صمام تحويل ممرات مجمّع ~سحب
+main relay (j271)|~ريليه ~رئيسي
+speed signal|إشارة ~سرعة
+throttle position output|إشارة موضع ~ثروتل
+idle/full throttle switch|مفتاح ~خمول/الفتح الكامل
+radiator fan|مروحة ~راديتر
+radiator temperature sensor|حساس حرارة ~راديتر
+low speed fan|~سرعة ~بطيئة للمروحة
+high speed fan|~سرعة ~عالية للمروحة
+fan control|~تحكم بالمروحة
+low fan control|~تحكم بالسرعة البطيئة للمروحة
+high fan control|~تحكم بالسرعة العالية للمروحة
+medium fan control|~تحكم بالسرعة المتوسطة للمروحة
+turbo pressure sensor|حساس ضغط ~تيربو
+turbocharger pressure sensor|حساس ضغط ~تيربو
+turbocharger control|~تحكم بالتيربو
+air conditioner|~مكيف
+shift indicator|مؤشر تبديل ~سرعات
+gear indicator|مؤشر ~سرعة
+gear position|موضع ~سرعة
+gear position switch|مفتاح موضع ~سرعة
+tachometer output|إشارة عدّاد ~دورات
+fuel level input|إشارة مستوى ~وقود
+fuel pump driver|دائرة تشغيل مضخة ~وقود
+fuel pump driver module|وحدة تشغيل مضخة ~وقود
+fuel pump monitor|مراقبة مضخة ~وقود
+fuel pump resistor|مقاومة مضخة ~وقود
+fuel pump resistor/switch|مقاومة/مفتاح مضخة ~وقود
+fuel pump duty cycle|نسبة تشغيل مضخة ~وقود
+engine temperature|حرارة المحرك
+lock up clutch|كلتش ~قفل (Lock-up)
+line pressure control|~تحكم بضغط الخط
+crash signal|إشارة ~صدمة
+crash data|بيانات ~صدمة
+back light|~إضاءة ~خلفية
+backlite|~زجاج ~خلفي
+autoglide|~حزام ~متحرك
+safing sensor|حساس ~أمان
+safing sensors|حساسات ~أمان
+restraint system|نظام الوسائد الهوائية
+restraint deployment|إطلاق الوسائد الهوائية
+air bag crash sensor|حساس صدمة الوسائد الهوائية
+steering wheel switch|أزرار عجلة ~قيادة
+steering wheel switches|أزرار عجلة ~قيادة
+steering vfs|سولينويد جهد ~مقود (VFS)
+speed control switch|مفتاح مثبّت ~سرعة
+speed control disable|تعطيل مثبّت ~سرعة
+speed control command switch|مفتاح مثبّت ~سرعة
+memory seat|ذاكرة ~مقعد
+one touch window|~زجاج بلمسة واحدة
+keypad|لوحة ~أزرار
+key-in|~مفتاح داخل السويچ
+ignition key|مفتاح ~تشغيل
+ignition key-in|~مفتاح داخل السويچ
+ignition run|وضع التشغيل (Run)
+ignition start|وضع التشغيل (Start)
+ignition run/start|وضع التشغيل (Run/Start)
+ignition run/acc|وضع التشغيل/الملحقات
+ignition switch run|وضع التشغيل في السويچ
+fuel gauge|عدّاد ~وقود
+fuel sender|عوّامة ~وقود
+temperature gauge|عدّاد ~حرارة
+electronic crash|~صدمة ~إلكترونية
+electronic control unit|وحدة ~تحكم ~إلكترونية
+vehicle speed signal|إشارة سرعة ~سيارة
+vehicle power|تغذية ~سيارة
+battery saver|موفّر ~بطارية
+battery saver power relay|ريليه موفّر ~بطارية
+accessory delay|تأخير إطفاء ~ملحقات
+accessory delay relay|ريليه تأخير ~ملحقات
+heated backlite|مزيل الضباب الخلفي
+heated backlight|مزيل الضباب الخلفي
+rear window defogger|مزيل الضباب الخلفي
+turn lamp|لمبة ~غمّاز
+corner lamp|لمبة ~زاوية
+cornering lamp|لمبة ~زاوية
+hazard switch|مفتاح ~إشارات ~رباعية
+hazard warning|~إشارات ~رباعية
+flash|~وميض
+luggage compartment|~صندوق
+sliding door switch|مفتاح ~باب ~منزلق
+recliner|ظهر ~مقعد
+recliner motor|محرك ظهر ~مقعد
+seat recliner|ظهر ~مقعد
+seat recliner motor|محرك ظهر ~مقعد
+seat horizontal|حركة المقعد الأفقية
+wash/delay switch|مفتاح ماء/تأخير ~مسّاحات
+wiper wash/delay switch|مفتاح ماء/تأخير ~مسّاحات
+wiper park sense|إشارة وقوف ~مسّاحات
+wiper select|اختيار ~مسّاحات
+wiper mode select switch|مفتاح وضع ~مسّاحات
+wiper hi/low speed relay coil|ريليه سرعة ~مسّاحات
+wiper washer|بخاخ ماء ~مسّاحات
+wiper brake/run relay|ريليه تشغيل ~مسّاحات
+cellular telephone|~هاتف
+compact disc|مشغّل ~أقراص
+cd changer|مبدّل ~أقراص
+cd|مشغّل ~أقراص
+tape|مشغّل ~كاسيت
+tape deck|مشغّل ~كاسيت
+solar|أشعة ~شمس
+adaptive damping|~تحكم بالمخمّد النشط
+spring|~زنبرك
+leveling|مستوى ~سيارة
+air compressor|كمبريسر ~هواء
+compressor motor|محرك ~كمبريسر
+compressor relay|ريليه ~كمبريسر
+vent solenoid valve|صمام سولينويد ~تنفيس
+4x4 low|الدفع الرباعي الثقيل (4L)
+4x4 high|الدفع الرباعي الخفيف (4H)
+4wd low|الدفع الرباعي الثقيل (4L)
+octane adjust|ضبط ~أوكتان
+fuel octane|أوكتان ~وقود
+shift position sensor|حساس موضع ذراع ~تعشيق
+speed sensor signal|إشارة حساس ~سرعة
+transmission fluid temp|حرارة زيت ناقل ~حركة
+transmission temperature sensor|حساس حرارة ناقل ~حركة
+band apply solenoid|سولينويد شد ~شريط
+control module power circuit|دائرة تغذية وحدة ~تحكم
+tcm battery|تغذية كمبيوتر ناقل الحركة
+idle control valve|صمام هواء ~خمول (IAC)
+idle air control solenoid|سولينويد هواء ~خمول (IAC)
+idle air control motor|موتور هواء ~خمول (IAC)
+charge pressure|ضغط ~شحن
+charge pressure control|~تحكم بضغط الشحن
+charge air pressure|ضغط هواء ~شحن
+charge air pressure sensor|حساس ضغط هواء ~شحن
+intake camshaft|عمود كامات ~سحب
+exhaust camshaft|عمود كامات ~عادم
+intake camshaft control|~تحكم بكامات السحب
+exhaust camshaft control|~تحكم بكامات العادم
+intake cam|كامات ~سحب
+exhaust cam|كامات ~عادم
+reference mark|~علامة ~مرجعية لحساس الكرنك
+altitude sensor|حساس ~ارتفاع عن سطح البحر
+long term fuel trim|~تصحيح ~طويل المدى للوقود
+short term fuel trim|~تصحيح ~قصير المدى للوقود
+fuel trim adaptation additive|تكيّف الوقود (الإضافي)
+lambda correction|تصحيح لامدا
+internal resistance|~مقاومة ~داخلية
+data transfer|نقل ~بيانات
+powertrain data bus|شبكة بيانات منظومة الدفع
+engine torque monitoring|مراقبة عزم المحرك
+torque monitoring|مراقبة ~عزم
+torque reduction|تخفيض ~عزم
+engine torque reduction|تخفيض عزم المحرك
+glow plug indicator|لمبة شمعات ~تسخين
+quantity adjuster|منظّم ~كمية
+metering adjuster|منظّم ~كمية

@@ -1,0 +1,235 @@
+# network and modules
+can|شبكة CAN
+can bus|شبكة CAN
+can communication bus|شبكة الاتصال CAN
+can communications bus|شبكة الاتصال CAN
+high speed can communication bus|شبكة CAN السريعة
+low speed can communication bus|شبكة CAN البطيئة
+medium speed can communication bus|شبكة CAN متوسطة السرعة
+high speed can bus|شبكة CAN السريعة
+low speed can bus|شبكة CAN البطيئة
+vehicle communication bus|شبكة اتصال السيارة
+control module communication bus|شبكة اتصال وحدات التحكم
+communication bus|شبكة ~اتصال
+bus|شبكة ~اتصال
+serial communication link|خط الاتصال التسلسلي
+serial data|~بيانات ~تسلسلية
+serial data circuit|دائرة البيانات التسلسلية
+class 2|شبكة Class 2
+data bus|شبكة ~بيانات
+data link|خط ~بيانات
+lin bus|شبكة LIN
+lin|شبكة LIN
+flexray|شبكة FlexRay
+ethernet|شبكة Ethernet
+scp|شبكة SCP (J1850)
+gateway|بوابة ~شبكة (Gateway)
+gateway module|بوابة ~شبكة (Gateway)
+communication|~اتصال
+serial peripheral interface|واجهة الاتصال الداخلية (SPI)
+control module|وحدة ~تحكم
+control modules|وحدات ~تحكم
+internal control module|وحدة ~تحكم (داخلياً)
+module|~وحدة
+control unit|وحدة ~تحكم
+control module power supply|تغذية وحدة ~تحكم
+control module supply voltage|جهد تغذية وحدة ~تحكم
+control module ignition switch|إشارة السويچ في وحدة ~تحكم
+control module input power|تغذية وحدة ~تحكم
+control module cooling fan|مروحة تبريد وحدة ~تحكم
+control module disable|تعطيل وحدة ~تحكم
+control module power|تغذية وحدة ~تحكم
+control module memory|ذاكرة وحدة ~تحكم
+control module software|برنامج وحدة ~تحكم
+control module internal temperature sensor|حساس حرارة وحدة ~تحكم ~داخلي
+internal temperature sensor|حساس ~حرارة ~داخلي
+control module internal temperature|حرارة وحدة ~تحكم
+control processor|معالج ~تحكم
+processor|~معالج
+monitoring processor|معالج ~مراقبة
+knock control processor|معالج ~تحكم بالطرق
+cruise control processor|معالج مثبّت ~سرعة
+torque calculation|حساب ~عزم
+memory|~ذاكرة
+ram|ذاكرة RAM
+rom|ذاكرة ROM
+eeprom|ذاكرة EEPROM
+kam|ذاكرة KAM
+keep alive memory|~ذاكرة ~دائمة (KAM)
+software|~برنامج
+calibration|~معايرة
+vehicle options|خيارات ~سيارة
+battery monitor|مراقبة ~بطارية
+sensor|~حساس
+sensors|~حساسات
+sensor/switch|حساس/مفتاح
+sensor module|وحدة ~حساس
+sensor supply|تغذية ~حساس
+sensor ground|أرضي ~حساس
+sensor power supply|تغذية ~حساس
+sensor signal|إشارة ~حساس
+sensor heater|سخّان ~حساس
+switch|~مفتاح
+switches|~مفاتيح
+valve|~صمام
+valves|~صمامات
+control valve|صمام ~تحكم +ب
+shutoff valve|صمام ~غلق
+solenoid|~سولينويد
+solenoids|~سولينويدات
+solenoid valve|صمام ~سولينويد
+control solenoid|سولينويد ~تحكم +ب
+control solenoid valve|صمام سولينويد ~تحكم +ب
+solenoid/actuator|سولينويد/مشغّل
+solenoid control|~تحكم بالسولينويد
+actuator|~مشغّل
+actuators|~مشغّلات
+actuator control|~تحكم بالمشغّل
+actuator position sensor|حساس موضع ~مشغّل
+actuator motor|محرك ~مشغّل
+actuator supply|تغذية ~مشغّل
+motor|~محرك
+motors|~محركات
+motor control|~تحكم بالمحرك
+motor position sensor|حساس موضع ~محرك
+stepper motor|~محرك ~خطوي
+step motor|~محرك ~خطوي
+stepping motor|~محرك ~خطوي
+pump|~مضخة
+pump control|~تحكم بالمضخة
+compressor|~كمبريسر
+heater control|~تحكم بالسخّان
+filter|~فلتر
+position|~موضع
+position sensor|حساس ~موضع
+position sensor/switch|حساس/مفتاح ~موضع
+position control|~تحكم بالموضع
+speed|~سرعة
+speed sensor|حساس ~سرعة
+speed control|~تحكم بالسرعة
+temperature|~حرارة
+temperature sensor|حساس ~حرارة
+temperature sensor/switch|حساس/مفتاح ~حرارة
+pressure|~ضغط
+pressure sensor|حساس ~ضغط
+pressure sensor/switch|حساس/مفتاح ~ضغط
+pressure switch|مفتاح ~ضغط
+pressure regulator|منظّم ~ضغط
+pressure relief valve|صمام تصريف ~ضغط
+differential pressure sensor|حساس فرق ~ضغط
+differential pressure|فرق ~ضغط
+level|~مستوى
+level sensor|حساس ~مستوى
+level sensor/switch|حساس/مفتاح ~مستوى
+flow|~تدفق
+flow sensor|حساس ~تدفق
+flow/pressure sensor|حساس تدفق/ضغط
+voltage|~جهد
+current|~تيار
+charge|~شحنة
+torque sensor|حساس ~عزم
+angle sensor|حساس ~زاوية
+proximity sensor|حساس ~قرب
+quality sensor|حساس ~جودة
+load|~حمل
+control|~تحكم +ب
+control system|نظام ~تحكم +ب
+signal|~إشارة
+input|~دخل
+output|~خرج
+input signal|إشارة ~دخل
+output signal|إشارة ~خرج
+feedback|إشارة ~رجوع
+feedback signal|إشارة ~رجوع
+request|~طلب
+request signal|إشارة ~طلب
+supply|~تغذية
+power|~تغذية
+power supply circuit|دائرة ~تغذية
+ground|~أرضي
+system|~نظام
+regulator|~منظّم
+indicator|~مؤشر
+warning lamp|لمبة ~تحذير
+warning indicator|مؤشر ~تحذير
+fluid|~سائل
+gas|~غاز
+water|~ماء
+heat|~حرارة
+efficiency|~كفاءة
+resistance|~مقاومة
+timer|~مؤقّت
+data|~بيانات
+information|~معلومات
+interface|واجهة ~ربط
+adaptation|~تكيّف
+learning|~تعلّم
+deterioration|~تدهور
+switch position|موضع ~مفتاح
+vehicle|~سيارة
+brake booster system|نظام سيرفو ~فرامل
+distance|~مسافة
+rate|~معدل
+coupler|~مقبس
+connector|~فيشة
+wiring|~أسلاك
+line|~خط
+side|~جهة
+shaft|~عمود
+shaft speed sensor|حساس سرعة ~عمود
+cooler|~مبرّد
+cooling system|نظام ~تبريد
+cooling|~تبريد
+electronics|~إلكترونيات
+isolation|~عزل
+interlock|قفل ~أمان
+lock|~قفل
+unlock|~فتح
+latch|~قفل
+unit|~وحدة
+element|~عنصر
+tank|~خزان
+door position|موضع ~باب
+washer fluid reservoir|خزان ماء ~مسّاحات
+fluid reservoir level sensor|حساس مستوى خزان ~سائل
+fluid level|مستوى ~سائل
+fluid temperature|حرارة ~سائل
+reservoir|~خزان
+haptic|~اهتزاز ~لمسي
+inductive|~شحن ~لاسلكي
+adjustable pedals|~دواسات ~متحركة
+adjustable pedal|~دواسة ~متحركة
+pedal|~دواسة
+pedals|~دواسات
+lever|~ذراع
+arm|~ذراع
+speech recognition module|وحدة التعرّف على الصوت
+vehicle dynamics|ديناميكية ~سيارة
+personal computer module|وحدة الكمبيوتر الشخصي
+wireless charging module|وحدة ~شحن ~لاسلكي
+controls/display module|وحدة الأزرار/الشاشة
+accessory protocol interface module|وحدة ربط الأجهزة الخارجية
+accessory power relay|ريليه تغذية ~ملحقات
+accessory|~ملحقات
+engine sound control|~تحكم بصوت المحرك
+restraints occupant|~راكب
+maintenance reminder|تذكير ~صيانة
+service|~صيانة
+special purpose|~خاص
+driver mode|وضع ~قيادة
+drive mode|وضع ~قيادة
+mode select switch|مفتاح اختيار ~وضع
+mode switch|مفتاح ~وضع
+mode|~وضع
+selector|~محدّد
+select switch|مفتاح ~اختيار
+select|~اختيار
+tuning valve|صمام ~توليف
+injector driver module|وحدة تشغيل ~بخاخات (IDM)
+idm|وحدة تشغيل البخاخات (IDM)
+anti-tamper|~حماية من العبث
+tamper|~عبث
+object detection|كشف ~أجسام
+speed sensors|حساسات ~سرعة
+position sensors|حساسات ~موضع
+pressure sensors|حساسات ~ضغط
