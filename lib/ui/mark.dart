@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'glass.dart';
+
 /// The sign of the app: the check-engine lamp as a neon tube, with a pulse running through it.
 /// The opening animation, the app icon (tool/icon) and the waiting screens all draw it from here.
 abstract final class Mark {
@@ -163,9 +165,7 @@ abstract final class Mark {
   static void ground(Canvas canvas, Rect rect, [double light = 1]) {
     canvas.drawRect(rect, Paint()..color = night);
     if (light <= 0) return;
-    final centre = Offset(rect.left + rect.width * .5, rect.top + rect.height * .46);
-    final ellipse = Matrix4.translationValues(centre.dx, centre.dy, 0)..multiply(Matrix4.diagonal3Values(rect.width * .7, rect.height * .45, 1));
-    canvas.drawRect(rect, Paint()..shader = ui.Gradient.radial(Offset.zero, 1, [nightCentre.withValues(alpha: light), nightCentre.withValues(alpha: 0)], const [0, .72], TileMode.clamp, ellipse.storage));
+    canvas.drawRect(rect, softLight(rect.topLeft + Offset(rect.width * .5, rect.height * .46), rect.width * .504, rect.height * .324, nightCentre.withValues(alpha: light)));
   }
 }
 

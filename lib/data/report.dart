@@ -1,3 +1,4 @@
+import '../car/places.dart';
 import 'database.dart';
 import 'models.dart';
 import 'store.dart';
@@ -7,13 +8,14 @@ const _from = 'من تطبيق كاشف الأعطال';
 /// The explanation of a code as text, for sending to someone. Each line begins with an Arabic word, so that
 /// it reads from right to left in every app.
 String codeText(CodeDatabase db, CodeEntry e) {
-  final hand = db.handWritten(e);
+  final hand = db.handWritten(e), place = placeOf(db, e);
   return [
     'كود ${e.code}: ${e.ar}',
     if (!e.isGeneric) 'خاص: ${db.tableName(e.table)}',
     '',
     'الخطورة: ${e.severity.label}. ${e.severity.advice}',
     '',
+    if (!place.vague) 'المكان: ${place.name}. ${place.text}',
     'ليش ظهر: ${db.why(e)}',
     if (hand != null && hand.first.isNotEmpty) 'ابدي منين: ${hand.first}',
     if (e.causes.isNotEmpty) ...['', 'الأسباب المحتملة:', for (final c in e.causes) '• ${db.causes[c ~/ 3].text}'],

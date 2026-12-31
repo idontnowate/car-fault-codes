@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../glass.dart';
 import '../theme.dart';
 
 /// Graphite with a dot grid and coloured lights. It stays still while the page scrolls over it.
@@ -45,11 +46,7 @@ void _drawBackdrop(Canvas canvas, Size size, Palette palette) {
   for (final g in palette.glows) {
     final centre = Offset(size.width * g.x, size.height * g.y);
     final w = unit * g.width, h = size.height * g.height;
-    final ellipse = Matrix4.translationValues(centre.dx, centre.dy, 0)..multiply(Matrix4.diagonal3Values(w, h, 1));
-    canvas.drawRect(
-      Rect.fromCenter(center: centre, width: w * 1.4, height: h * 1.4),
-      Paint()..shader = ui.Gradient.radial(Offset.zero, 1, [g.color, g.color.withValues(alpha: 0)], const [0, .7], TileMode.clamp, ellipse.storage),
-    );
+    canvas.drawRect(Rect.fromCenter(center: centre, width: w * 1.4, height: h * 1.4), softLight(centre, w * .7, h * .7, g.color));
   }
   const step = 18.0;
   canvas.drawPoints(
@@ -181,13 +178,16 @@ class EdgePainter extends CustomPainter {
 
 /// A page on the backdrop, with the title bar all pages share.
 class GlassPage extends StatefulWidget {
-  const GlassPage({super.key, this.title, this.titleWidget, this.actions = const [], this.bar = true, required this.body});
+  const GlassPage({super.key, this.title, this.titleWidget, this.actions = const [], this.bar = true, this.under, required this.body});
   final String? title;
   final Widget? titleWidget;
   final List<Widget> actions;
 
   /// false for a page that draws its own top
   final bool bar;
+
+  /// a second row of the title bar; the body always melts away below it
+  final PreferredSizeWidget? under;
   final Widget body;
 
   @override
@@ -196,7 +196,7 @@ class GlassPage extends StatefulWidget {
 
 class _GlassPageState extends State<GlassPage> {
   /// how far the content is behind the title bar, from 0 to 1
-  final _behind = ValueNotifier<double>(0);
+  late final _behind = ValueNotifier<double>(widget.under == null ? 0 : 1);
 
   @override
   void dispose() {
@@ -205,7 +205,7 @@ class _GlassPageState extends State<GlassPage> {
   }
 
   bool _scrolled(ScrollMetrics m, int depth) {
-    if (depth == 0 && m.axis == Axis.vertical) _behind.value = (m.extentBefore / 24).clamp(0, 1);
+    if (depth == 0 && m.axis == Axis.vertical && widget.under == null) _behind.value = (m.extentBefore / 24).clamp(0, 1);
     return false;
   }
 
@@ -224,6 +224,7 @@ class _GlassPageState extends State<GlassPage> {
             for (final a in widget.actions) Padding(padding: const EdgeInsetsDirectional.only(start: 2), child: a),
             if (widget.actions.isNotEmpty) const SizedBox(width: 13),
           ],
+          bottom: widget.under,
           flexibleSpace: CustomPaint(size: Size.infinite, painter: EdgePainter.top(context.palette, _behind)),
         ),
         body: NotificationListener<ScrollMetricsNotification>(

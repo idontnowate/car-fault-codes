@@ -32,6 +32,9 @@ void main() {
       }
       expect(find.byType(CodePage), findsOneWidget);
       expect(find.text(db.entry('generic', 'P0420')!.title), findsWidgets);
+      expect(find.text('وين العطل؟'), findsOneWidget);
+      await tester.drag(find.byType(CodePage), const Offset(0, -600));
+      await tester.pumpAndSettle();
       expect(find.text('ليش ظهر هذا الكود؟'), findsOneWidget);
       expect(store.history, ['generic:P0420']);
       semantics.dispose();
@@ -89,7 +92,7 @@ void main() {
     });
 
     testWidgets('with a car its own meaning is shown', (tester) async {
-      await start(tester, home: const CodePage(code: 'P1135'), saved: {'make': 'toyota'});
+      await start(tester, home: const CodePage(code: 'P1135'), saved: {'make': 'toyota'}, size: const Size(390, 1600));
       expect(find.text(db.entry('toyota', 'P1135')!.title), findsOneWidget);
       expect(find.text('ليش ظهر هذا الكود؟'), findsOneWidget);
     });

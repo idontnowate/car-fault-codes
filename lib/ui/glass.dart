@@ -3,6 +3,13 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+/// A light in the middle of an ellipse, gone at its edge. The colour has no stop in between:
+/// with one, phones that draw with OpenGL show a dotted line at that place.
+Paint softLight(Offset centre, double wide, double high, Color color) {
+  final ellipse = Matrix4.translationValues(centre.dx, centre.dy, 0)..multiply(Matrix4.diagonal3Values(wide, high, 1));
+  return Paint()..shader = ui.Gradient.radial(Offset.zero, 1, [color, color.withValues(alpha: 0)], null, TileMode.clamp, ellipse.storage);
+}
+
 /// How a piece of glass looks: its fill from top to bottom, and the light along its edge.
 @immutable
 class GlassLook {
@@ -74,8 +81,7 @@ class _GlassPainter extends BoxPainter {
     if (look.base case final base?) canvas.drawRRect(shape, Paint()..color = base);
     canvas.drawRRect(shape, look.top == look.bottom ? (Paint()..color = look.top) : (Paint()..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [look.top, look.bottom])));
     if (glass.glow case final glow?) {
-      final ellipse = Matrix4.translationValues(rect.left + rect.width * .09, rect.top, 0)..multiply(Matrix4.diagonal3Values(rect.width * .7, rect.height * 1.2, 1));
-      canvas.drawRRect(shape, Paint()..shader = ui.Gradient.radial(Offset.zero, 1, [glow, glow.withValues(alpha: 0)], const [0, .72], TileMode.clamp, ellipse.storage));
+      canvas.drawRRect(shape, softLight(rect.topLeft + Offset(rect.width * .09, 0), rect.width * .504, rect.height * .864, glow));
     }
     look.drawRim(canvas, shape);
   }

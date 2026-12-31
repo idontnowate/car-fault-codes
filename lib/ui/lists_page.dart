@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/arabic.dart';
 import '../data/models.dart';
 import 'anatomy.dart';
+import 'car/car_page.dart';
 import 'code_page.dart';
 import 'scope.dart';
 import 'theme.dart';
@@ -150,7 +151,17 @@ class _PartPageState extends State<PartPage> {
         ...scope.db.list('generic').where((e) => e.comp == widget.part),
       ];
     }
-    return GlassPage(title: p.name, body: CodeList(header: p.what.isEmpty ? null : p.what, entries: _entries!));
+    return GlassPage(
+      title: p.name,
+      body: CodeList(
+        top: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+          child: GlassRow(leading: const IconTile(Icons.view_in_ar_rounded), title: 'وين مكانها؟', line: 'شوفها على مجسم السيارة', onTap: () => openCar(context, part: widget.part)),
+        ),
+        header: p.what.isEmpty ? null : p.what,
+        entries: _entries!,
+      ),
+    );
   }
 }
 

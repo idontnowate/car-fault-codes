@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kashif_aatal/data/lamps.dart';
 import 'package:kashif_aatal/data/store.dart';
 import 'package:kashif_aatal/ui/about_page.dart';
+import 'package:kashif_aatal/ui/car/car_page.dart';
 import 'package:kashif_aatal/ui/code_page.dart';
 import 'package:kashif_aatal/ui/lamps_page.dart';
 import 'package:kashif_aatal/ui/lists_page.dart';
@@ -43,6 +44,10 @@ void main() {
       'earlier reading': () => ScanResultPage(record: ScanRecord(time: DateTime(2026, 1, 5, 10, 20), makeId: 'toyota', vin: 'JTD00000000000001', stored: const ['P0301', 'P1135'], pending: const ['P0442'], permanent: const ['P0420'])),
       'scan': () => const ScanPage(),
       'about': () => const AboutPage(),
+      'car': () => const CarPage(),
+      'car with a code': () => CarPage(entries: [db.entry('generic', 'P0171')!], explain: false),
+      'car with many codes': () => CarPage(entries: [for (final c in ['P0301', 'P0171', 'P0420', 'P0442', 'C0035', 'B0001', 'U0100', 'P0700']) db.lookup(c, null).entry!], first: 1),
+      'car with a part': () => CarPage(part: db.parts.indexWhere((p) => p.id == 'maf')),
     };
     for (final (name, size, text, look) in const [
       ('small phone', Size(320, 568), 1.0, 'dark'),
@@ -110,7 +115,7 @@ void main() {
     final sample = [for (final e in db.all) if (e.why >= 0 && seen.add(e.why)) e];
     expect(sample.length, db.explanations.length);
     for (final e in sample.take(60)) {
-      await start(tester, home: CodePage(code: e.code, table: e.table));
+      await start(tester, home: CodePage(code: e.code, table: e.table), size: const Size(390, 1800));
       expect(tester.takeException(), isNull, reason: e.id);
       expect(find.text(db.why(e)), findsOneWidget, reason: e.id);
     }

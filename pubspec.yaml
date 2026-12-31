@@ -1,7 +1,7 @@
 name: kashif_aatal
 description: "كاشف الأعطال: شرح أكواد أعطال السيارات بالعربي، بدون إنترنت، مع قراءة الأكواد عبر قطعة ELM327."
 publish_to: 'none'
-version: 1.2.1+4
+version: 2.0.0+5
 
 environment:
   sdk: ^3.14.4
@@ -23,6 +23,7 @@ flutter:
     - assets/db/
     - assets/db/en/
     - assets/logos/
+    - assets/car/
     - assets/fonts/OFL.txt
     - NOTICE.md
   fonts:

@@ -8,7 +8,7 @@ import 'theme.dart';
 import 'widgets/common.dart';
 import 'widgets/page.dart';
 
-const appVersion = '1.2.1';
+const appVersion = '2.0.0';
 
 /// The choice of dark or light, and what the app is made of.
 class AboutPage extends StatelessWidget {

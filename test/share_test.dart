@@ -44,6 +44,7 @@ void main() {
       expect(t, startsWith('كود P0420: ${e.ar}\n'));
       expect(t, contains(db.why(e)));
       expect(t, contains('الخطورة: ${e.severity.label}'));
+      expect(t, contains('\nالمكان: الكتلايزر (دبة التلوث). '));
       for (final c in e.causes) {
         expect(t, contains(db.causes[c ~/ 3].text));
       }

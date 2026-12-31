@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/lamps.dart';
 import '../data/models.dart';
+import 'car/car_page.dart';
 import 'code_page.dart';
 import 'lamp_picture.dart';
 import 'scope.dart';
@@ -301,6 +302,15 @@ class _LampPageState extends State<LampPage> with SingleTickerProviderStateMixin
             if (codes.isNotEmpty) ...[
               const BlockTitle('كودات تجي وياها', note: 'الكود يحدد السبب. اقراه من السيارة وشوف ياهو منهم طلع.'),
               Rows(children: [for (final e in codes) CodeTile(entry: e, note: e.isGeneric ? null : scope.db.tableName(e.table), onTap: () => openEntry(context, e))]),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, rowGap, 16, 0),
+                child: GlassRow(
+                  leading: const IconTile(Icons.view_in_ar_rounded),
+                  title: 'وين مكانها بالسيارة؟',
+                  line: 'شوف أماكن هالكودات على المجسم',
+                  onTap: () => openCar(context, entries: codes),
+                ),
+              ),
             ],
           ],
         ),

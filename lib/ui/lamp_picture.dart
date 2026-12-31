@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/lamps.dart';
+import 'glass.dart';
 import 'theme.dart';
 
 /// The colours of real dashboard lamps, on their dark plate.
@@ -50,7 +51,7 @@ class _PlatePainter extends CustomPainter {
     if (lit > 0) {
       canvas.drawRRect(
         shape,
-        Paint()..shader = RadialGradient(colors: [color.withValues(alpha: .34 * lit), color.withValues(alpha: 0)], stops: const [0, .95]).createShader(rect),
+        softLight(rect.center, size.shortestSide * .475, size.shortestSide * .475, color.withValues(alpha: .34 * lit)),
       );
     }
     canvas.drawRRect(

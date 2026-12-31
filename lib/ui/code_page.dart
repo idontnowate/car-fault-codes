@@ -5,6 +5,7 @@ import '../data/database.dart';
 import '../data/models.dart';
 import '../data/report.dart';
 import 'anatomy.dart';
+import 'car/place_card.dart';
 import 'lists_page.dart';
 import 'makes_page.dart';
 import 'scope.dart';
@@ -298,6 +299,8 @@ class _Explanation extends StatelessWidget {
           ],
         ),
       ),
+      // ---- where it is
+      PlaceCard(key: ValueKey('place ${entry.id}'), entry: entry),
       // ---- why it appeared
       BlockTitle('ليش ظهر هذا الكود؟', note: hand == null ? 'شرح عام حسب نوع العطل' : null),
       Block(

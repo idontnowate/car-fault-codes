@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kashif_aatal/app.dart';
 import 'package:kashif_aatal/data/database.dart';
 import 'package:kashif_aatal/data/store.dart';
+import 'package:kashif_aatal/ui/car/garage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,6 +13,7 @@ late UserStore store;
 /// Loads the real database and the real letter shapes: the square test font would report
 /// overflows that no phone shows.
 Future<void> prepare() async {
+  Garage.atOnce = true;
   db = await CodeDatabase.load();
   for (final (family, files) in const [
     ('PlexArabic', ['IBMPlexSansArabic-Regular', 'IBMPlexSansArabic-Medium', 'IBMPlexSansArabic-SemiBold', 'IBMPlexSansArabic-Bold']),

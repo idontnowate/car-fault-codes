@@ -5,6 +5,7 @@ import '../data/arabic.dart';
 import '../data/models.dart';
 import 'about_page.dart';
 import 'anatomy.dart';
+import 'car/car_page.dart';
 import 'code_page.dart';
 import 'makes_page.dart';
 import 'scope.dart';
@@ -92,7 +93,17 @@ class HomePageState extends State<HomePage> {
             final tall = height > 655;
             // on small phones the codes that fit matter more while typing
             final tools = wide || tall && !short || _code.isEmpty || _code.length == 5;
-            final screen = _Screen(code: _code, short: short, onClear: () => setState(() => _code = ''));
+            // the way into the 3D car: a pane with a picture where there is room for it, otherwise a button at the top
+            final pane = !short && (wide ? height < 460 * scale || height > 600 : height > 580);
+            // where only one of them fits, the pane is worth more than the names of the codes below it
+            final low = pane && !wide && height < 638 + 420 * (scale - 1) && (_code.isEmpty || _code.length == 5);
+            final car = AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: pane && (_code.isEmpty || _code.length == 5) ? _CarPane(low: low) : const SizedBox(width: double.infinity),
+            );
+            final screen = _Screen(code: _code, short: short, car: !pane, onClear: () => setState(() => _code = ''));
             final pad = _Pad(code: _code, onKey: _type, onErase: _erase, room: tall ? 2 : (short ? 0 : 1));
             if (wide) {
               return Row(
@@ -105,6 +116,7 @@ class HomePageState extends State<HomePage> {
                             children: [
                               screen,
                               const _Tools(),
+                              car,
                               _Suggestions(code: _code, compact: true),
                             ],
                           )
@@ -112,6 +124,7 @@ class HomePageState extends State<HomePage> {
                             children: [
                               screen,
                               const _Tools(),
+                              car,
                               Expanded(child: _Suggestions(code: _code)),
                             ],
                           ),
@@ -133,6 +146,7 @@ class HomePageState extends State<HomePage> {
                 children: [
                   PageWidth(child: screen),
                   if (tools) const PageWidth(child: _Tools()),
+                  PageWidth(child: car),
                   PageWidth(child: _Suggestions(code: _code, compact: true)),
                   PageWidth(child: pad),
                 ],
@@ -142,8 +156,9 @@ class HomePageState extends State<HomePage> {
               children: [
                 PageWidth(child: screen),
                 if (tools) const PageWidth(child: _Tools()),
+                PageWidth(child: car),
                 Expanded(
-                  child: PageWidth(child: _Suggestions(code: _code)),
+                  child: PageWidth(child: _Suggestions(code: _code, compact: low)),
                 ),
                 PageWidth(child: pad),
                 SizedBox(height: end),
@@ -158,10 +173,13 @@ class HomePageState extends State<HomePage> {
 
 /// The name of the app, and a pane of glass with the five characters and what they mean so far.
 class _Screen extends StatelessWidget {
-  const _Screen({required this.code, required this.onClear, required this.short});
+  const _Screen({required this.code, required this.onClear, required this.short, required this.car});
   final String code;
   final VoidCallback onClear;
   final bool short;
+
+  /// with a button for the 3D car
+  final bool car;
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +202,7 @@ class _Screen extends StatelessWidget {
           child: Row(
             children: [
               Expanded(child: Text('كاشف الأعطال', style: context.text.titleLarge!.copyWith(fontSize: 20))),
+              if (car) IconButton(tooltip: 'مجسم السيارة', onPressed: () => openCar(context), icon: const Icon(Icons.view_in_ar_rounded)),
               IconButton(
                 tooltip: 'الإعدادات وعن التطبيق',
                 onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const AboutPage())),
@@ -364,6 +383,47 @@ class _Tools extends StatelessWidget {
   }
 }
 
+/// The way into the 3D car. The picture on it is a photo of the model, so that this screen stays light.
+class _CarPane extends StatelessWidget {
+  const _CarPane({this.low = false});
+
+  /// for a screen with little room
+  final bool low;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette, large = MediaQuery.textScalerOf(context).scale(1) > 1.35;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Glass(
+        radius: 20,
+        look: p.hero,
+        glow: p.glow(p.accent, .5),
+        onTap: () => openCar(context),
+        padding: const EdgeInsetsDirectional.only(start: 15, end: 9),
+        child: Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: low ? 8 : 11),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('مجسم السيارة 3D', maxLines: large ? 2 : 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                    Text('فكّكها وشوف مكان كل عطل', maxLines: low ? 1 : 2, overflow: TextOverflow.ellipsis, style: context.text.labelSmall),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Image.asset('assets/car/${p.dark ? 'dark' : 'light'}.webp', width: large || low ? 104 : 152, height: large || low ? 52 : 74, fit: BoxFit.contain, excludeFromSemantics: true),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Codes met most often in the workshop, shown until the user has opened some.
 const _common = ['P0420', 'P0300', 'P0171', 'P0442', 'P0128', 'P0135', 'P0401', 'P0700', 'P0335', 'P0562'];
 
@@ -423,26 +483,28 @@ class _Suggestions extends StatelessWidget {
       ),
     );
     if (compact) {
-      return box(
-        Column(
-          children: [
-            Expanded(child: heading),
-            SizedBox(
-              height: chips,
-              child: ListView(
-                key: PageStorageKey('chips $title'),
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  for (final e in list)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: Pill(hint: e.ar, onTap: () => openCode(context, e.code), child: CodeText(e.code, size: 15)),
-                    ),
-                ],
+      return LayoutBuilder(
+        builder: (context, room) => box(
+          Column(
+            children: [
+              Expanded(child: room.maxHeight < scaler.scale(19) + 12 + chips ? const SizedBox() : heading),
+              SizedBox(
+                height: chips,
+                child: ListView(
+                  key: PageStorageKey('chips $title'),
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    for (final e in list)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: Pill(hint: e.ar, onTap: () => openCode(context, e.code), child: CodeText(e.code, size: 15)),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }

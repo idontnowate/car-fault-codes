@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/database.dart';
 import 'data/store.dart';
+import 'ui/car/ahead.dart';
 import 'ui/home_page.dart';
 import 'ui/lamps_page.dart';
 import 'ui/makes_page.dart';
@@ -73,22 +74,28 @@ class _ShellState extends State<Shell> {
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) _go(0);
         },
-        child: Backdrop(
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            extendBody: true,
-            body: IndexedStack(
-              index: _tab,
-              children: [
-                for (final (i, page) in const [HomePage(), LampsPage(), ScanPage(), MakesPage(), SavedPage()].indexed)
-                  if (_built.contains(i))
-                    TickerMode(enabled: i == _tab, child: HeroMode(enabled: i == _tab, child: ExcludeFocus(excluding: i != _tab, child: page)))
-                  else
-                    const SizedBox.shrink(),
-              ],
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const CarAhead(), // the backdrop covers it
+            Backdrop(
+              child: Scaffold(
+                backgroundColor: Colors.transparent,
+                extendBody: true,
+                body: IndexedStack(
+                  index: _tab,
+                  children: [
+                    for (final (i, page) in const [HomePage(), LampsPage(), ScanPage(), MakesPage(), SavedPage()].indexed)
+                      if (_built.contains(i))
+                        TickerMode(enabled: i == _tab, child: HeroMode(enabled: i == _tab, child: ExcludeFocus(excluding: i != _tab, child: page)))
+                      else
+                        const SizedBox.shrink(),
+                  ],
+                ),
+                bottomNavigationBar: GlassTabBar(tabs: _tabs, selected: _tab, onSelected: _go),
+              ),
             ),
-            bottomNavigationBar: GlassTabBar(tabs: _tabs, selected: _tab, onSelected: _go),
-          ),
+          ],
         ),
       );
 }

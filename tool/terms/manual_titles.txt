@@ -438,3 +438,15 @@ Active Aerodynamic Feature @ Actuator Temperature Too Low | toolow | انخفا�
 Active Aerodynamic Feature @ Position Not Plausible | range | قراءة غير منطقية لموضع الجناح الهوائي المتحرك @
 Active Aerodynamic Feature @ Position Sensor # Circuit High Voltage | high | ارتفاع إشارة حساس موضع الجناح الهوائي المتحرك @ رقم #
 Active Aerodynamic Feature @ Position Sensor # Circuit Low Voltage | low | انخفاض إشارة حساس موضع الجناح الهوائي المتحرك @ رقم #
+
+# --- chassis: an electric motor, which the standard does not name
+Motor Control A Range/Performance | range | قراءة أو أداء غير طبيعي في التحكم بالموتور A
+Motor Control A Circuit/Open | open | خلل أو قطع في دائرة التحكم بالموتور A
+Motor Control A Circuit High | high | إشارة مرتفعة في دائرة التحكم بالموتور A
+Motor Control A Circuit Low | low | إشارة منخفضة في دائرة التحكم بالموتور A
+Motor Control A Supply Voltage Circuit/Open | open | خلل أو قطع في دائرة جهد تغذية التحكم بالموتور A
+Motor Control B Range/Performance | range | قراءة أو أداء غير طبيعي في التحكم بالموتور B
+Motor Control B Circuit/Open | open | خلل أو قطع في دائرة التحكم بالموتور B
+Motor Control B Circuit High | high | إشارة مرتفعة في دائرة التحكم بالموتور B
+Motor Control B Circuit Low | low | إشارة منخفضة في دائرة التحكم بالموتور B
+Motor Control B Supply Voltage Circuit/Open | open | خلل أو قطع في دائرة جهد تغذية التحكم بالموتور B

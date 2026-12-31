@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/report.dart';
 import '../data/store.dart';
+import 'car/place_card.dart';
 import 'code_page.dart';
 import 'saved_page.dart';
 import 'scope.dart';
@@ -24,9 +25,11 @@ class ScanCodes extends StatelessWidget {
       ('كودات معلّقة', 'ظهر مرة وبعده ما تأكد. ممكن يروح وحده أو يصير مؤكد.', record.pending),
       ('كودات دائمة', 'ما تنمسح بالجهاز، تروح وحدها بعد التصليح والسواقة.', record.permanent),
     ];
+    final known = {for (final (_, _, codes) in groups) for (final c in codes) ?scope.db.lookup(c, make).entry};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (known.isNotEmpty) FaultMap(key: ValueKey(known.map((e) => e.id).join(' ')), entries: known.toList()),
         if (record.total == 0)
           const EmptyNote(icon: Icons.check_circle_outline, title: 'كمبيوتر المحرك ما مخزّن أي كود', text: 'هذا الفحص يقرا كودات المحرك والگير القياسية. كودات الـABS والإيرباگ تحتاج جهاز خاص بالماركة.'),
         for (final (title, note, codes) in groups)
