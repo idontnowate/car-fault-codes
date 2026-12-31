@@ -2,6 +2,8 @@
 
 تطبيق موبايل يشرح أكواد أعطال السيارات بالعربي، ويشتغل كله بدون إنترنت. تكتب الكود أو تقراه من السيارة، ويطلعلك معناه، ليش ظهر، أسبابه المحتملة، وشلون تفحصه.
 
+**نزّله للأندرويد:** [kashif-aatal-1.2.0.apk](https://github.com/idontnowate/car-fault-codes/releases/latest/download/kashif-aatal-1.2.0.apk) (أندرويد 7 أو أحدث).
+
 ## شنو بيه
 
 - 12,454 كود مختلف: 9,625 كود عام يشتغل على كل السيارات، والباقي كودات خاصة حسب الماركة.
@@ -59,6 +61,12 @@ flutter build apk --release --target-platform android-arm,android-arm64
 
 ```bash
 flutter build ipa
+```
+
+نسخة المتصفح تنبني وتنتشر لوحدها على GitHub Pages مع كل تحديث على `main`، والخطوات بملف `.github/workflows/pages.yml`. تجربتها على جهازك:
+
+```bash
+flutter run -d chrome
 ```
 
 ## الفحوصات

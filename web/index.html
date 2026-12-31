@@ -1,58 +1,39 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- flutter build fills this in from its argument base-href -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كاشف الأعطال</title>
   <meta name="description" content="شرح أكواد أعطال السيارات بالعربي">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
+  <!-- what a chat shows when somebody sends the link -->
+  <meta property="og:title" content="كاشف الأعطال">
+  <meta property="og:description" content="اكتب كود العطل، ويطلعلك معناه، ليش ظهر، وشلون تفحصه">
+  <meta property="og:image" content="https://idontnowate.github.io/car-fault-codes/icons/Icon-512.png">
 
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <!-- on the home screen of an iPhone -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="كاشف الأعطال">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>كاشف الأعطال</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a0b19; }
+    #wait { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none; transition: opacity .4s; }
+    #wait small { max-width: 300px; font: 400 15px/1.6 "Segoe UI", Tahoma, sans-serif; text-align: center; color: #a4a6b4; }
+    #bar { width: 200px; height: 4px; border-radius: 2px; overflow: hidden; background: #23243a; }
+    #bar i { display: block; width: 8%; height: 100%; background: linear-gradient(270deg, #38b8ef, #8b5cf5, #db6cc5); transition: width .5s; }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <!-- right to left only here: on the whole page it would move the boxes that screen readers use -->
+  <div id="wait" dir="rtl"><div id="bar"><i></i></div><small>يحمّل التطبيق، أول مرة تاخذ شوية وقت</small></div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
