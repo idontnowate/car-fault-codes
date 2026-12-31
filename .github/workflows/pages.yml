@@ -1,4 +1,4 @@
-# Builds the browser version and puts it on GitHub Pages after every change on main.
+# Builds the browser version after every change on main and puts it on GitHub Pages.
 name: Pages
 
 on:
@@ -18,28 +18,26 @@ concurrency:
 
 jobs:
   build:
-    # without the setting Pages > Source > GitHub Actions there is nowhere to put it
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - id: pages
-        uses: actions/configure-pages@v6
       - name: Flutter
         run: |
           git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Build
-        run: flutter build web --release --no-web-resources-cdn --no-wasm-dry-run --base-href "${{ steps.pages.outputs.base_path }}/"
+        run: flutter build web --release --no-web-resources-cdn --no-wasm-dry-run --base-href "/${{ github.event.repository.name }}/"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/web
 
   deploy:
+    # needs the repository setting Pages > Source > GitHub Actions
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
