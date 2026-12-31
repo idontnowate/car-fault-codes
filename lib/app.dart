@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/database.dart';
 import 'data/store.dart';
 import 'ui/home_page.dart';
+import 'ui/lamps_page.dart';
 import 'ui/makes_page.dart';
 import 'ui/saved_page.dart';
 import 'ui/scan_page.dart';
@@ -54,8 +55,9 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
 
   static const _tabs = [
     (Icons.dialpad_rounded, Icons.dialpad_rounded, 'الكود'),
-    (Icons.directions_car_outlined, Icons.directions_car_filled, 'الماركات'),
+    (Icons.lightbulb_outline_rounded, Icons.lightbulb_rounded, 'اللمبات'),
     (Icons.sensors_rounded, Icons.sensors_rounded, 'قراءة السيارة'),
+    (Icons.directions_car_outlined, Icons.directions_car_filled, 'الماركات'),
     (Icons.bookmark_border_rounded, Icons.bookmark_rounded, 'المحفوظ'),
   ];
 
@@ -88,7 +90,7 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
                 child: IndexedStack(
                   index: _tab,
                   children: [
-                    for (final (i, page) in const [HomePage(), MakesPage(), ScanPage(), SavedPage()].indexed)
+                    for (final (i, page) in const [HomePage(), LampsPage(), ScanPage(), MakesPage(), SavedPage()].indexed)
                       TickerMode(enabled: i == _tab, child: HeroMode(enabled: i == _tab, child: ExcludeFocus(excluding: i != _tab, child: page))),
                   ],
                 ),

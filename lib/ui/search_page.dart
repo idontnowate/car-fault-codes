@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic.dart';
+import '../data/lamps.dart';
 import '../data/models.dart';
 import '../data/search.dart';
 import 'code_page.dart';
+import 'lamp_picture.dart';
+import 'lamps_page.dart';
 import 'makes_page.dart';
 import 'scope.dart';
 import 'theme.dart';
@@ -44,6 +47,7 @@ class _SearchPageState extends State<SearchPage> {
     final scope = AppScope.of(context);
     final results = _results(scope);
     final typed = _query.text.trim();
+    final lit = typed.length < 2 || readCode(typed) != null ? const <Lamp>[] : searchLamps(typed).take(3).toList();
     return GlassPage(
       title: 'بحث بالكلام',
       body: PageWidth(
@@ -72,13 +76,19 @@ class _SearchPageState extends State<SearchPage> {
                   : ListView.separated(
                       padding: const EdgeInsets.symmetric(horizontal: 16) + listEnd(context),
                       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                      itemCount: results.length + 1,
-                      separatorBuilder: (_, i) => i == 0 ? const SizedBox.shrink() : const SizedBox(height: rowGap),
-                      itemBuilder: (context, i) {
+                      itemCount: lit.length + 1 + results.length,
+                      separatorBuilder: (_, i) => i == lit.length ? const SizedBox.shrink() : const SizedBox(height: rowGap),
+                      itemBuilder: (context, at) {
+                        if (at < lit.length) {
+                          final l = lit[at];
+                          return GlassRow(leading: LampPlate(l, size: 46), title: 'لمبة ${l.name}', line: 'تگدر تسوق؟ ${l.drive}', onTap: () => openLamp(context, l));
+                        }
+                        final i = at - lit.length;
                         if (i > 0) {
                           final e = results[i - 1];
                           return CodeTile(entry: e, note: e.isGeneric ? null : scope.db.tableName(e.table), onTap: () => openEntry(context, e));
                         }
+                        if (results.isEmpty && lit.isNotEmpty) return const SizedBox.shrink();
                         if (results.isEmpty) {
                           return EmptyNote(
                             icon: Icons.search_off,

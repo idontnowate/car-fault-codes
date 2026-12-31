@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/report.dart';
 import '../data/store.dart';
 import 'code_page.dart';
 import 'saved_page.dart';
 import 'scope.dart';
+import 'share.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 import 'widgets/page.dart';
@@ -57,9 +59,11 @@ class ScanResultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final make = AppScope.of(context).db.make(record.makeId);
+    final db = AppScope.of(context).db;
+    final make = db.make(record.makeId);
     return GlassPage(
       title: 'قراءة محفوظة',
+      actions: [IconButton(tooltip: 'مشاركة التقرير', onPressed: () => shareText(context, scanText(db, record)), icon: const Icon(Icons.share_rounded, size: 19))],
       body: PageWidth(
         child: ListView(
           padding: listEnd(context),

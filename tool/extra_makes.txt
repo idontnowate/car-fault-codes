@@ -1,7 +1,8 @@
 # Make-specific codes added by hand. The open data sets have few or none of them.
 # Taken from service bulletins published by NHTSA, service-manual excerpts and published code lists (links in NOTICE.md).
 # family | code (+N = the N codes after it too, {n} = running number) | English title | fault kind | part id | Arabic title
-# "!" before the title: replaces the wording of the open data set, which is wrong or unclear
+# "!" before the title: replaces the wording of the open data set, which is wrong or unclear,
+#                       or gives a standard number the meaning this make uses it for
 
 # --- Toyota / Lexus: engine, hybrid
 TOYOTA | P1133 | ! Air/Fuel Ratio Sensor Circuit Response (Bank 1 Sensor 1) | slow | o2 | استجابة غير طبيعية من حساس الهواء/الوقود (A/F) (بنك 1، حساس 1)
@@ -161,3 +162,9 @@ HYUNDAI | B1482 | Driver Airbag Resistance Too Low (2nd Stage) | toolow | clocks
 HYUNDAI | B1620 | Airbag Control Module Internal Fault | internal | airbag_mod | عطل داخلي في وحدة تحكم الوسادة الهوائية
 HYUNDAI | B1650 | Crash Recorded in Airbag Control Module | generic | airbag_mod | كمبيوتر الوسائد الهوائية مسجّل حادث
 HYUNDAI | B2500 | Airbag Warning Lamp Failure | fault | airbag_mod | عطل في لمبة تحذير الوسادة الهوائية
+
+# --- General Motors: its cars give these standard numbers to the four wheel speed sensors
+GM | C0035 | ! Left Front Wheel Speed Sensor Circuit | circuit | wheel_speed | خلل في دائرة حساس سرعة العجلة (أمام يسار)
+GM | C0040 | ! Right Front Wheel Speed Sensor Circuit | circuit | wheel_speed | خلل في دائرة حساس سرعة العجلة (أمام يمين)
+GM | C0045 | ! Left Rear Wheel Speed Sensor Circuit | circuit | wheel_speed | خلل في دائرة حساس سرعة العجلة (خلف يسار)
+GM | C0050 | ! Right Rear Wheel Speed Sensor Circuit | circuit | wheel_speed | خلل في دائرة حساس سرعة العجلة (خلف يمين)

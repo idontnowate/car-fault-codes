@@ -326,7 +326,7 @@ def main():
         replace, en = en.startswith("!"), en.lstrip("! ")
         assert fault in faults.FAULTS and comp in ALL and fam in FAMILIES, (fam, tok, fault, comp)
         for code, n in expand(tok):
-            assert code not in generic, f"{code} is a standard code"
+            assert replace or code not in generic, f"{code} is a standard code"
             hand[(fam, code)].append((en.replace("{n}", str(n)), ar.replace("{n}", str(n)), fault, comp, replace))
     for fam, table in makes.items():
         out = {}

@@ -1,14 +1,17 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/report.dart';
 import '../data/store.dart';
 import '../data/vin.dart';
 import '../obd/elm327.dart';
 import '../obd/platform.dart';
 import '../obd/scan_controller.dart';
 import '../obd/transport.dart';
+import 'live_page.dart';
 import 'scan_result_page.dart';
 import 'scope.dart';
+import 'share.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 import 'widgets/page.dart';
@@ -295,6 +298,19 @@ class _ScanPageState extends State<ScanPage> {
             ),
           ),
         ),
+      Rise(
+        1,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
+          child: GlassRow(
+            leading: IconTile(Icons.speed_rounded, color: p.accent),
+            glow: p.glow(systemColors['P']!, .7),
+            title: 'العدادات المباشرة',
+            line: 'الدورات والسرعة والحرارة والسيارة شغالة',
+            onTap: _scan.clearing ? null : () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => LivePage(scan: _scan), settings: const RouteSettings(name: '/live'))),
+          ),
+        ),
+      ),
       if (_scan.problem?.problem == ObdProblem.clearRefused) note(p.severity[2], 'السيارة رفضت المسح. طفّي المحرك وخلي السويچ على ON وحاول مرة ثانية.'),
       if (r.incomplete) note(p.severity[1], 'السيارة تگول عدها كودات أكثر من اللي وصلت. اقرا مرة ثانية حتى تتأكد.'),
       Rise(2, child: ScanCodes(record: record)),
@@ -316,6 +332,13 @@ class _ScanPageState extends State<ScanPage> {
               ),
             ],
           ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+        child: SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(onPressed: () => shareText(context, scanText(scope.db, record, demo: _scan.demo)), icon: const Icon(Icons.share_rounded, size: 19), label: const Text('دز التقرير للفيتر')),
         ),
       ),
       if (!_scan.demo)

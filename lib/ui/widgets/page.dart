@@ -15,12 +15,16 @@ class Backdrop extends StatelessWidget {
     // the tabs share the one of the shell
     if (context.getElementForInheritedWidgetOfExactType<_OnBackdrop>() != null) return RiseScope(child: child);
     return _OnBackdrop(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          RepaintBoundary(child: CustomPaint(painter: _BackdropPainter(context.palette), isComplex: true)),
-          RiseScope(child: child),
-        ],
+      // without this a page that has no title bar gets a black strip behind the phone's own buttons
+      child: AnnotatedRegion(
+        value: context.palette.overlay,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(child: CustomPaint(painter: _BackdropPainter(context.palette), isComplex: true)),
+            RiseScope(child: child),
+          ],
+        ),
       ),
     );
   }

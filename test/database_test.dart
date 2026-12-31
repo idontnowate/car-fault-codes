@@ -76,6 +76,17 @@ void main() {
       }
     });
 
+    test('General Motors gives four standard numbers to its wheel sensors', () {
+      for (final (code, side) in const [('C0035', 'أمام يسار'), ('C0040', 'أمام يمين'), ('C0045', 'خلف يسار'), ('C0050', 'خلف يمين')]) {
+        final e = db.lookup(code, db.make('chevrolet')).entry!;
+        expect((e.table, e.ar.contains('سرعة العجلة ($side)'), db.handWritten(e) != null), ('gm', true, true), reason: code);
+        expect(db.lookup(code, db.make('gmc')).entry!.table, 'gm');
+        expect(db.lookup(code, db.make('toyota')).entry!.table, 'generic');
+        final open = db.lookup(code, null);
+        expect((open.entry!.table, open.others.map((e) => e.table).contains('gm')), ('generic', true));
+      }
+    });
+
     test('a make code uses the table of the selected make', () {
       expect(db.lookup('P1135', db.make('lexus')).entry!.table, 'toyota');
       expect(db.lookup('P1326', db.make('kia')).entry!.table, 'hyundai');

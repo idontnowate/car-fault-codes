@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kashif_aatal/data/database.dart';
 import 'package:kashif_aatal/data/store.dart';
 import 'package:kashif_aatal/main.dart';
 import 'package:kashif_aatal/ui/home_page.dart';
 import 'package:kashif_aatal/ui/intro.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
 
@@ -50,6 +51,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('اكتب كود العطل'), findsOneWidget);
   });
+
+  for (final look in ['dark', 'light']) {
+    testWidgets('the picture reaches behind the buttons of the phone from the first screen on: $look', (tester) async {
+      final colours = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+        if (c.method == 'SystemChrome.setSystemUIOverlayStyle') colours.add((c.arguments as Map)['systemNavigationBarColor']);
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      SharedPreferences.setMockInitialValues({'look': look});
+      final saved = await UserStore.open();
+      final loading = await open(tester);
+      loading.complete((db, saved));
+      await run(tester, whole);
+      await tester.pumpAndSettle();
+      expect(find.byType(HomePage), findsOneWidget);
+      expect(colours, isNotEmpty);
+      expect(colours, everyElement(0), reason: 'see-through');
+    });
+  }
 
   testWidgets('it waits when reading the codes takes longer', (tester) async {
     final loading = await open(tester);

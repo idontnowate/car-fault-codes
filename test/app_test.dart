@@ -233,6 +233,7 @@ void main() {
 
     testWidgets('over Bluetooth, and the reading is kept', (tester) async {
       final car = SimulatedAdapter(ecus: [SimulatedEcu(0x10, stored: ['P0128'], vin: 'JTD00000000000001')]);
+      var plugged = true;
       answer((c) async {
         switch (c.method) {
           case 'bluetoothState':
@@ -242,6 +243,7 @@ void main() {
               {'name': 'OBDII', 'address': '00:00:00:00:00:01'},
             ];
           case 'connect':
+            if (!plugged) throw PlatformException(code: 'connect');
             car.input.listen((b) => bytes.success(Uint8List.fromList(b)));
           case 'write':
             await car.write(c.arguments as Uint8List);
@@ -259,13 +261,14 @@ void main() {
       expect(store.scans.single.stored, ['P0128']);
       expect(store.scans.single.makeId, 'toyota', reason: 'taken from the chassis number');
       expect((await UserStore.open()).scans, hasLength(1));
-      // the adapter is unplugged, then the car is read again
+      // the adapter is unplugged, then the car is read again: the app tries to connect anew
+      plugged = false;
       bytes.error(code: 'lost');
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text('اقرا مرة ثانية'), 300, scrollable: find.byType(Scrollable).hitTestable().first);
       await tester.tap(find.text('اقرا مرة ثانية'));
       await tester.pumpAndSettle();
-      expect(find.text('انقطع الاتصال'), findsOneWidget);
+      expect(find.text('ما گدرنا نتصل بالقطعة'), findsOneWidget);
     });
 
     testWidgets('cancelled while connecting, then tried again', (tester) async {

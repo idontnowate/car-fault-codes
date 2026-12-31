@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'elm327.dart';
+import 'live.dart';
 import 'platform.dart';
 import 'simulator.dart';
 import 'transport.dart';
@@ -27,6 +28,8 @@ class ScanController extends ChangeNotifier {
   bool clearing = false;
 
   Elm327? _elm;
+  LiveFeed? _live;
+  Future<void>? _closing;
   Future<ObdTransport> Function()? _connect;
   Future<void> Function()? _abort;
   bool _connecting = false;
@@ -51,6 +54,22 @@ class ScanController extends ChangeNotifier {
     await read();
   }
 
+  /// Starts reading the values of the running car, or null when there is no link.
+  LiveFeed? openLive() {
+    final elm = _elm;
+    if (elm == null || phase != ScanPhase.done || clearing) return null;
+    final before = closeLive();
+    return (_live = LiveFeed(elm))..start(before);
+  }
+
+  /// The adapter answers one question at a time, so the gauges let go of it first.
+  Future<void> closeLive() {
+    final live = _live;
+    if (live == null) return _closing ?? Future.value(); // the last question may still be on its way
+    _live = null;
+    return _closing = live.stop().whenComplete(live.dispose);
+  }
+
   /// Reads the car, connecting first when there is no link. Returns true when a new reading is ready.
   Future<bool> read() async {
     final connect = _connect;
@@ -60,6 +79,9 @@ class ScanController extends ChangeNotifier {
     step = ReadStep.adapter;
     problem = null;
     notifyListeners();
+    await closeLive();
+    if (_elm?.lost ?? false) await _drop(); // it broke meanwhile: connect again
+    if (run != _run) return false;
     try {
       var elm = _elm;
       if (elm == null) {
@@ -102,6 +124,7 @@ class ScanController extends ChangeNotifier {
     problem = null;
     notifyListeners();
     try {
+      await closeLive();
       await elm.clear();
       // the computers need a moment before they answer again
       await Future<void>.delayed(demo ? Duration.zero : const Duration(seconds: 2));
@@ -132,6 +155,7 @@ class ScanController extends ChangeNotifier {
   Future<void> _drop() async {
     final old = _elm, connecting = _connecting;
     _elm = null;
+    unawaited(closeLive()); // closing the link ends its last question
     _connecting = false;
     if (old != null) _oldLog = [...old.log];
     try {
@@ -163,4 +187,10 @@ class ScanController extends ChangeNotifier {
     unawaited(_drop());
     super.dispose();
   }
+}
+
+/// Lets the tests put their own car behind the controller.
+@visibleForTesting
+abstract final class ScanControllerProbe {
+  static void connect(ScanController scan, Future<ObdTransport> Function() link) => scan._connect = link;
 }

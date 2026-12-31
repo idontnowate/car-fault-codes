@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'live.dart';
 import 'protocol.dart';
 import 'transport.dart';
 
@@ -61,7 +62,13 @@ class Elm327 {
   /// Everything sent and received, to help when a reading fails.
   final log = <String>[];
 
+  void _note(String line) {
+    log.add(line);
+    if (log.length > 600) log.removeRange(200, 400); // the gauges ask without end; the beginning says most
+  }
+
   String? get protocol => _protocol;
+  bool get lost => _lost;
 
   void _received(List<int> bytes) {
     for (final b in bytes) {
@@ -81,7 +88,7 @@ class Elm327 {
   void _broken(String why) {
     if (_lost) return;
     _lost = true;
-    log.add('! $why');
+    _note('! $why');
     final w = _waiting;
     _waiting = null;
     w?.completeError(ObdException(ObdProblem.lostLink, why));
@@ -92,8 +99,8 @@ class Elm327 {
     if (_lost) throw const ObdException(ObdProblem.lostLink);
     assert(_waiting == null, 'one command at a time');
     _buffer.clear();
-    final done = _waiting = Completer<String>();
-    log.add('> $command');
+    final done = _waiting = Completer<String>()..future.ignore(); // the link may break before anyone waits for it
+    _note('> $command');
     try {
       await _link.write('$command\r'.codeUnits);
     } catch (e) {
@@ -104,13 +111,13 @@ class Elm327 {
       text = await done.future.timeout(wait ?? timeout);
     } on TimeoutException {
       _waiting = null;
-      log.add('! no answer');
+      _note('! no answer');
       rethrow;
     }
     var clean = text.replaceAll(RegExp(r'[\r\n]+'), '\n').trim();
     // the echo, until ATE0 has been accepted
     if (clean.toUpperCase().startsWith(command.toUpperCase())) clean = clean.substring(command.length).trim();
-    log.add(clean.isEmpty ? '(empty)' : clean);
+    _note(clean.isEmpty ? '(empty)' : clean);
     return clean;
   }
 
@@ -231,6 +238,19 @@ class Elm327 {
     );
   }
 
+  /// The numbers of the values this car can report while it runs. Each answer covers 32 of them
+  /// and says whether there are more.
+  Future<Set<int>> supported() async {
+    final known = <int>{};
+    for (var from = 0; from == 0 || from < 0x60 && known.contains(from); from += 0x20) {
+      known.addAll(readSupported(await _ask('01${from.toRadixString(16).padLeft(2, '0')}'), from));
+    }
+    return known;
+  }
+
+  /// One value as it is now, or null when the car does not give it.
+  Future<double?> value(Live item) async => readLive(await _ask(item.request), item);
+
   Future<String> _optional(String command) async {
     try {
       return await send(command);
@@ -248,7 +268,7 @@ class Elm327 {
   }
 
   Future<void> close() async {
-    _lost = true;
+    _broken('closed'); // also ends a question that still waits
     unawaited(_sub.cancel()); // closing the link must not depend on it
     await _link.close();
   }

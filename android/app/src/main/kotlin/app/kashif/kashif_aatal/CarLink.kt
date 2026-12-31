@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.WindowManager
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -24,7 +25,7 @@ import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.Executors
 
-/** Serial connection to a paired ELM327 adapter, and the Wi-Fi binding for Wi-Fi adapters. */
+/** Serial connection to a paired ELM327 adapter, the Wi-Fi binding for Wi-Fi adapters, and the system screens the app opens. */
 class CarLink(private val activity: Activity, messenger: BinaryMessenger) :
     MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
 
@@ -77,6 +78,18 @@ class CarLink(private val activity: Activity, messenger: BinaryMessenger) :
                 Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", activity.packageName, null)),
                 result
             )
+            "share" -> open(
+                Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.arguments as String),
+                    null
+                ),
+                result
+            )
+            "keepAwake" -> {
+                val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                if (call.arguments as Boolean) activity.window.addFlags(flag) else activity.window.clearFlags(flag)
+                result.success(null)
+            }
             "connect" -> connect(call.arguments as String, result)
             "write" -> write(call.arguments as ByteArray, result)
             "disconnect" -> {
@@ -94,7 +107,7 @@ class CarLink(private val activity: Activity, messenger: BinaryMessenger) :
             activity.startActivity(intent)
             result.success(null)
         } catch (e: Exception) {
-            result.error("settings", e.message, null)
+            result.error("open", e.message, null)
         }
     }
 

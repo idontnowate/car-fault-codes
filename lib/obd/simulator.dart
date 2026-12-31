@@ -51,6 +51,10 @@ class SimulatedAdapter implements ObdTransport {
 
   bool get _can => '6789'.contains(protocol);
 
+  /// Seconds the pretend car has been driving. It goes on with every value asked for, so that tests
+  /// always see the same drive.
+  double _seconds = 0;
+
   @override
   Stream<List<int>> get input => _out.stream;
 
@@ -67,12 +71,13 @@ class SimulatedAdapter implements ObdTransport {
       final echo = _echo ? '$command\r' : '';
       final lines = _answer(command);
       final end = _feeds ? '\r\n' : '\r';
-      _say('$echo${lines.map((l) => '$l$end').join()}$end>');
+      // a single value comes back much faster than a list of codes
+      _say('$echo${lines.map((l) => '$l$end').join()}$end>', _drive.containsKey(command) ? pace ~/ 6 : pace);
     }
   }
 
-  Future<void> _say(String text) async {
-    if (pace > Duration.zero) await Future<void>.delayed(pace);
+  Future<void> _say(String text, Duration wait) async {
+    if (wait > Duration.zero) await Future<void>.delayed(wait);
     if (_out.isClosed) return;
     var rest = text.codeUnits;
     while (splitAnswers && rest.length > 1) {
@@ -130,8 +135,18 @@ class SimulatedAdapter implements ObdTransport {
   /// Answers of one computer to one request, each starting with the service byte.
   List<List<int>> _service(SimulatedEcu e, String request) {
     switch (request) {
+      // which values there are: the engine names those of [_drive] and a few more, the gearbox only the speed
       case '0100':
-        return [[0x41, 0, 0xBE, 0x3E, 0xA8, 0x13]];
+        return [[0x41, 0, ...(e.address == 0x10 ? const [0xBE, 0x3E, 0xA8, 0x13] : const [0x80, 0x08, 0, 0])]];
+      case '0120' when e.address == 0x10:
+        return [[0x41, 0x20, 0, 2, 0, 1]];
+      case '0140' when e.address == 0x10:
+        return [[0x41, 0x40, 0x40, 0, 0, 0]];
+      case _ when _drive.containsKey(request) && e.address == 0x10:
+        _seconds += .045;
+        final value = _drive[request]!(_seconds);
+        final pid = int.parse(request.substring(2), radix: 16);
+        return [[0x41, pid, if (pid == 0x0C || pid == 0x42) value >> 8, value & 255]];
       case '0101':
         return [[0x41, 1, (e.stored.isEmpty ? 0 : 0x80) | e.stored.length, 7, 0x65, 0]];
       case '03':
@@ -192,3 +207,43 @@ class SimulatedAdapter implements ObdTransport {
     if (!_out.isClosed) unawaited(_out.close());
   }
 }
+
+/// One round of the pretend drive, 46 seconds: waiting, up to 95 km/h through five gears, a while
+/// on the road, and braking to a stop. It begins shortly before the car moves off, so that nobody has
+/// to wait for it. The values are the raw numbers a car would send.
+({double speed, double rpm, double pedal, double load}) _moment(double seconds) {
+  final t = (seconds + 3) % 46;
+  double ease(double x) => x * x * (3 - 2 * x);
+  final speed = switch (t) {
+    < 5 => 0.0,
+    < 23 => 95 * ease((t - 5) / 18),
+    < 33 => 95 + 1.5 * sin(t),
+    < 43 => 95 * (1 - ease((t - 33) / 10)),
+    _ => 0.0,
+  };
+  final gear = speed < 18 ? 130 : (speed < 38 ? 72 : (speed < 60 ? 48 : (speed < 80 ? 36 : 27)));
+  final rpm = max(780 + 18 * sin(seconds * 3), speed * gear);
+  final (pedal, load) = switch (t) {
+    < 5 => (13.0, 24.0),
+    < 23 => (44 + 5 * sin(t), 63 + 4 * sin(t * 1.7)),
+    < 33 => (22 + sin(t), 35 + 2 * sin(t * 2)),
+    < 43 => (12.0, 9.0),
+    _ => (13.0, 24.0),
+  };
+  return (speed: speed, rpm: rpm, pedal: pedal, load: load);
+}
+
+final _drive = <String, int Function(double seconds)>{
+  '010C': (s) => (_moment(s).rpm * 4).round(),
+  '010D': (s) => _moment(s).speed.round(),
+  '0104': (s) => (_moment(s).load * 2.55).round(),
+  '0111': (s) => (_moment(s).pedal * 2.55).round(),
+  '0105': (s) => 40 + (s < 60 ? 74 + 17 * s / 60 : 91 + sin(s / 9)).round(),
+  '010F': (s) => 40 + 36 - (_moment(s).speed / 20).round(),
+  '010B': (s) => (18 + _moment(s).load * .85).round(),
+  '010E': (s) => ((12 + _moment(s).rpm / 160 + 64) * 2).round(),
+  '0106': (s) => 128 + (5 * sin(s * 2.1)).round(),
+  '0107': (_) => 150, // +17 %: the lean mixture of its code P0171
+  '012F': (_) => 117,
+  '0142': (s) => 14100 + (60 * sin(s * 1.3)).round(),
+};

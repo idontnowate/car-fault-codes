@@ -42,6 +42,29 @@ abstract final class CarLink {
     return out;
   }
 
+  /// Shows the phone's list of apps to send [text] with. False where there is none.
+  static Future<bool> share(String text) async {
+    if (!hasBluetooth) return false;
+    try {
+      await _calls.invokeMethod<void>('share', text);
+      return true;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false; // unit tests
+    }
+  }
+
+  /// Keeps the screen on while the gauges are shown.
+  static Future<void> keepAwake(bool on) async {
+    if (!hasBluetooth) return;
+    try {
+      await _calls.invokeMethod<void>('keepAwake', on);
+    } on MissingPluginException {
+      // unit tests
+    }
+  }
+
   static Future<void> openBluetoothSettings() => _calls.invokeMethod('openBluetoothSettings');
   static Future<void> openAppSettings() => _calls.invokeMethod('openAppSettings');
 

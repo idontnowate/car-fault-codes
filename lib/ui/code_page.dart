@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
 import '../data/models.dart';
+import '../data/report.dart';
 import 'anatomy.dart';
 import 'lists_page.dart';
 import 'makes_page.dart';
 import 'scope.dart';
+import 'share.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 import 'widgets/page.dart';
@@ -79,17 +81,8 @@ class _CodePageState extends State<CodePage> {
       titleWidget: _ScrolledTitle(scroll: _scroll, child: CodeText(widget.code, size: 21)),
       actions: [
         if (entry != null) ...[
-          IconButton(
-            tooltip: 'نسخ الشرح',
-            onPressed: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              await Clipboard.setData(ClipboardData(text: plainText(db, entry)));
-              messenger
-                ..hideCurrentSnackBar()
-                ..showSnackBar(const SnackBar(content: Text('انتسخ الشرح. تگدر تلصقه بالواتساب.')));
-            },
-            icon: const Icon(Icons.copy_rounded, size: 19),
-          ),
+          IconButton(tooltip: 'نسخ الشرح', onPressed: () => copyText(context, codeText(db, entry)), icon: const Icon(Icons.copy_rounded, size: 19)),
+          IconButton(tooltip: 'مشاركة الشرح', onPressed: () => shareText(context, codeText(db, entry)), icon: const Icon(Icons.share_rounded, size: 19)),
           IconButton(
             tooltip: saved ? 'شيله من المحفوظ' : 'احفظ الكود',
             onPressed: () {
@@ -595,22 +588,4 @@ class _EnglishState extends State<_English> {
                 ),
         ),
       );
-}
-
-/// The explanation as text for sending to someone.
-String plainText(CodeDatabase db, CodeEntry e) {
-  final hand = db.handWritten(e);
-  return [
-    '${e.code}: ${e.ar}',
-    e.en,
-    if (!e.isGeneric) 'خاص: ${db.tableName(e.table)}',
-    '',
-    'الخطورة: ${e.severity.label}. ${e.severity.advice}',
-    '',
-    'ليش ظهر: ${db.why(e)}',
-    if (hand != null && hand.first.isNotEmpty) 'ابدي منين: ${hand.first}',
-    if (e.causes.isNotEmpty) ...['', 'الأسباب المحتملة:', for (final c in e.causes) '- ${db.causes[c ~/ 3].text}'],
-    '',
-    'من تطبيق كاشف الأعطال',
-  ].join('\n');
 }

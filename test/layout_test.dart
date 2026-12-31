@@ -1,9 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kashif_aatal/data/lamps.dart';
+import 'package:kashif_aatal/data/store.dart';
 import 'package:kashif_aatal/ui/about_page.dart';
 import 'package:kashif_aatal/ui/code_page.dart';
+import 'package:kashif_aatal/ui/lamps_page.dart';
 import 'package:kashif_aatal/ui/lists_page.dart';
 import 'package:kashif_aatal/ui/makes_page.dart';
 import 'package:kashif_aatal/ui/scan_page.dart';
+import 'package:kashif_aatal/ui/scan_result_page.dart';
 import 'package:kashif_aatal/ui/search_page.dart';
 import 'package:kashif_aatal/ui/widgets/tab_bar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +36,11 @@ void main() {
       'parts': () => const PartsPage(),
       'part': () => const PartPage(part: 3),
       'search': () => const SearchPage(initial: 'حساس'),
+      'search with lamps': () => const SearchPage(initial: 'بريك'),
+      'lamps': () => const LampsPage(),
+      'lamp': () => LampPage(lamp: lamps.firstWhere((l) => l.id == 'engine')),
+      'lamp with the longest text': () => LampPage(lamp: lamps.reduce((a, b) => a.meaning.length + a.todo.length > b.meaning.length + b.todo.length ? a : b)),
+      'earlier reading': () => ScanResultPage(record: ScanRecord(time: DateTime(2026, 1, 5, 10, 20), makeId: 'toyota', vin: 'JTD00000000000001', stored: const ['P0301', 'P1135'], pending: const ['P0442'], permanent: const ['P0420'])),
       'scan': () => const ScanPage(),
       'about': () => const AboutPage(),
     };
@@ -58,7 +67,7 @@ void main() {
         }
         // the tabs and the keypad
         await start(tester, size: size, text: text, saved: {...scan, 'look': look});
-        for (final tab in ['الماركات', 'قراءة السيارة', 'المحفوظ', 'الكود']) {
+        for (final tab in ['اللمبات', 'قراءة السيارة', 'الماركات', 'المحفوظ', 'الكود']) {
           await tester.tap(find.descendant(of: find.byType(GlassTabBar), matching: find.text(tab)));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull, reason: 'tab $tab on $name');

@@ -18,7 +18,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 The Arabic titles, explanations, causes and check steps were written for this app.
 
-References for the codes added by hand (Toyota, Lexus, Hyundai, Kia, Nissan, Infiniti):
+References for the codes added by hand (Toyota, Lexus, Hyundai, Kia, Nissan, Infiniti, General Motors):
 https://lc100e.github.io/pdf/rm/rm1072e/m_di_0075.pdf
 https://static.nhtsa.gov/odi/tsbs/2015/MC-10132527-9999.pdf
 https://static.nhtsa.gov/odi/tsbs/2015/MC-10134435-9999.pdf
@@ -41,6 +41,10 @@ https://gearsmagazine.com/magazine/nissan-cvt-judder-codes-and-diagnostics-what-
 https://static.nhtsa.gov/odi/tsbs/2021/MC-10202245-0001.pdf
 https://static.nhtsa.gov/odi/tsbs/2012/SB-10046601-5796.pdf
 https://obdadvisor.com/codes/p1610-nissan/
+https://static.nhtsa.gov/odi/tsbs/2014/MC-10112074-9999.pdf
+https://workshop-manuals.com/vauxhall/astra-j/brakes/antilock_brake_system/other_information/dtc_c0035_c0040_c0045_or_c0050/
+
+The dashboard signs were drawn for this app. The formulas of the live values are those of SAE J1979.
 
 Emblems of the car makes
 
