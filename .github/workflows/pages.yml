@@ -4,10 +4,10 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths-ignore: [README.md, 'android/**', 'ios/**', 'test/**']
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -33,7 +33,7 @@ jobs:
           path: build/web
 
   deploy:
-    # needs the repository setting Pages > Source > GitHub Actions
+    # needs Pages to be switched on in the repository settings
     if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     needs: build
     runs-on: ubuntu-latest
@@ -42,5 +42,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # With Pages > Source > "Deploy from a branch" GitHub also publishes the README
+      # as a page after every push. The last one stays online, so let it finish first.
+      - name: Wait for the README page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 1 60); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?per_page=20" --jq '[.workflow_runs[] | select((.path | startswith("dynamic/pages")) and .status != "completed")] | length' || echo unknown)
+            echo "still running: $left"
+            [ "$left" = 0 ] && break
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v5
