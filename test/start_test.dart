@@ -41,12 +41,12 @@ void main() {
     final loading = await open(tester);
     expect(find.byType(Intro), findsOneWidget);
     loading.complete((db, UserStore(null)));
-    await run(tester, const Duration(milliseconds: 1000));
+    await run(tester, Intro.length * .8);
     expect(find.byType(HomePage), findsNothing, reason: 'the app is not built while the sign is drawn');
-    await run(tester, const Duration(milliseconds: 800));
+    await run(tester, Intro.length * .15);
     expect(find.byType(HomePage), findsOneWidget, reason: 'the app is ready underneath before the picture goes');
     expect(find.byType(Intro), findsOneWidget);
-    await run(tester, whole - const Duration(milliseconds: 1800));
+    await run(tester, whole - Intro.length * .95);
     expect(find.byType(Intro), findsNothing);
     await tester.pumpAndSettle();
     expect(find.text('اكتب كود العطل'), findsOneWidget);

@@ -15,8 +15,8 @@ class Intro extends StatefulWidget {
   final VoidCallback onQuiet;
   final VoidCallback onDone;
 
-  static const length = Duration(milliseconds: 1900);
-  static const leaving = Duration(milliseconds: 420);
+  static const length = Duration(milliseconds: 1200);
+  static const leaving = Duration(milliseconds: 240);
 
   @override
   State<Intro> createState() => _IntroState();
@@ -63,7 +63,7 @@ class _IntroState extends State<Intro> with TickerProviderStateMixin {
   }
 
   void _quiet() {
-    if (_told || _draw.value < .82) return;
+    if (_told || _draw.value < .83) return;
     _told = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.onQuiet();
@@ -105,12 +105,12 @@ class _IntroState extends State<Intro> with TickerProviderStateMixin {
             animation: Listenable.merge([_draw, _wait, _leave]),
             builder: (context, _) {
               final leave = Curves.easeIn.transform(_leave.value);
-              final name = _part(1100, 1500, const Cubic(.2, .9, .3, 1));
-              final line = _part(1280, 1680, const Cubic(.2, .9, .3, 1));
+              final name = _part(640, 880, const Cubic(.2, .9, .3, 1));
+              final line = _part(740, 980, const Cubic(.2, .9, .3, 1));
               return Opacity(
                 opacity: 1 - leave,
                 child: CustomPaint(
-                  painter: _Ground(_part(0, 420)),
+                  painter: _Ground(_part(0, 260)),
                   child: Center(
                     child: Transform.scale(
                       scale: 1 + .08 * leave,
@@ -123,12 +123,12 @@ class _IntroState extends State<Intro> with TickerProviderStateMixin {
                               CustomPaint(
                                 size: Size.square(side),
                                 painter: _Sign(
-                                  outline: _part(100, 720, const Cubic(.6, 0, .3, 1)),
-                                  fill: _part(450, 850),
-                                  parts: _part(600, 900),
-                                  pulse: _part(800, 1240, Curves.easeInOut),
+                                  outline: _part(30, 440, const Cubic(.6, 0, .3, 1)),
+                                  fill: _part(260, 520),
+                                  parts: _part(340, 540),
+                                  pulse: _part(460, 740, Curves.easeInOut),
                                   // flares up, then settles
-                                  glow: _part(980, 1250) * (1 - .25 * _part(1250, 1850, Curves.easeInOut)),
+                                  glow: _part(600, 780) * (1 - .25 * _part(780, 980, Curves.easeInOut)),
                                   spark: _wait.isAnimating ? _wait.value : null,
                                 ),
                               ),
@@ -179,12 +179,12 @@ class _Ground extends CustomPainter {
 }
 
 class _Sign extends CustomPainter {
-  const _Sign({required this.outline, required this.fill, required this.parts, required this.pulse, required this.glow, required this.spark});
+  _Sign({required this.outline, required this.fill, required this.parts, required this.pulse, required this.glow, required this.spark}) : super(repaint: Mark.light);
   final double outline, fill, parts, pulse, glow;
   final double? spark;
 
   @override
-  void paint(Canvas canvas, Size size) => Mark.paint(canvas, Offset.zero & size, outline: outline, fill: fill, parts: parts, pulse: pulse, glow: glow, spark: spark);
+  void paint(Canvas canvas, Size size) => Mark.paint(canvas, Offset.zero & size, outline: outline, fill: fill, parts: parts, pulse: pulse, glow: glow, spark: spark, light: Mark.light.value);
 
   @override
   bool shouldRepaint(_Sign old) => old.outline != outline || old.fill != fill || old.parts != parts || old.pulse != pulse || old.glow != glow || old.spark != spark;

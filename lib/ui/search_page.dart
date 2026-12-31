@@ -53,24 +53,21 @@ class _SearchPageState extends State<SearchPage> {
       body: PageWidth(
         child: Column(
           children: [
-            Rise(0, child: Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 6), child: SearchField(controller: _query, hint: 'مثلاً: حساس الكرنك', autofocus: widget.initial.isEmpty, onChanged: () => setState(() {})))),
+            Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 6), child: SearchField(controller: _query, hint: 'مثلاً: حساس الكرنك', autofocus: widget.initial.isEmpty, onChanged: () => setState(() {}))),
             Expanded(
               child: typed.length < 2
                   ? ListView(
                       children: [
-                        const Rise(1, child: BlockTitle('جرّب تدور على', padding: EdgeInsets.fromLTRB(20, 14, 20, 12))),
-                        Rise(
-                          2,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Wrap(
-                              spacing: 8,
-                              runSpacing: 9,
-                              children: [for (final e in _examples) Pill.text(e, onTap: () => setState(() => _query.text = e))],
-                            ),
+                        const BlockTitle('جرّب تدور على', padding: EdgeInsets.fromLTRB(20, 14, 20, 12)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 9,
+                            children: [for (final e in _examples) Pill.text(e, onTap: () => setState(() => _query.text = e))],
                           ),
                         ),
-                        Rise(3, child: Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 0), child: Text('تگدر تكتب مثل ما تحچي: بلكات، نوزل، دينمو، بريك. البحث يعرف أسماء السوق.', style: context.text.bodySmall))),
+                        Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 0), child: Text('تگدر تكتب مثل ما تحچي: بلكات، نوزل، دينمو، بريك. البحث يعرف أسماء السوق.', style: context.text.bodySmall)),
                       ],
                     )
                   : ListView.separated(

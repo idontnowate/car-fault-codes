@@ -26,11 +26,10 @@ class SavedPage extends StatelessWidget {
           padding: listEnd(context),
           children: [
             if (saved.isEmpty && opened.isEmpty && scans.isEmpty)
-              const Rise(0, child: EmptyNote(icon: Icons.bookmark_border_rounded, title: 'بعد ماكو شي محفوظ', text: 'افتح أي كود واضغط على علامة الحفظ فوق، ويصير هنا حتى توريه للفيتر.')),
+              const EmptyNote(icon: Icons.bookmark_border_rounded, title: 'بعد ماكو شي محفوظ', text: 'افتح أي كود واضغط على علامة الحفظ فوق، ويصير هنا حتى توريه للفيتر.'),
             if (saved.isNotEmpty) ...[
-              const Rise(0, child: BlockTitle('كودات حفظتها', padding: EdgeInsets.fromLTRB(20, 6, 20, 10))),
+              const BlockTitle('كودات حفظتها', padding: EdgeInsets.fromLTRB(20, 6, 20, 10)),
               Rows(
-                order: 1,
                 children: [
                   for (final e in saved)
                     CodeTile(
@@ -48,9 +47,8 @@ class SavedPage extends StatelessWidget {
               ),
             ],
             if (scans.isNotEmpty) ...[
-              const Rise(2, child: BlockTitle('قراءات السيارة')),
+              const BlockTitle('قراءات السيارة'),
               Rows(
-                order: 3,
                 children: [
                   for (final s in scans)
                     GlassRow(
@@ -67,9 +65,8 @@ class SavedPage extends StatelessWidget {
               ),
             ],
             if (opened.isNotEmpty) ...[
-              Rise(4, child: BlockTitle('آخر الكودات اللي فتحتها', action: TextButton(onPressed: scope.store.clearHistory, child: const Text('مسح القائمة')))),
+              BlockTitle('آخر الكودات اللي فتحتها', action: TextButton(onPressed: scope.store.clearHistory, child: const Text('مسح القائمة'))),
               Rows(
-                order: 5,
                 children: [for (final e in opened) CodeTile(entry: e, note: e.isGeneric ? null : scope.db.tableName(e.table), onTap: () => openEntry(context, e))],
               ),
             ],

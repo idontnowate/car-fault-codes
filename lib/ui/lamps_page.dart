@@ -42,12 +42,11 @@ class _LampsPageState extends State<LampsPage> with SingleTickerProviderStateMix
   _Group _group = _Group.all;
 
   /// all lamps light up when the page opens, the way they do when the key is turned
-  late final _key = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  late final _key = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // the tab is built with the app, long before it is seen
     if (_key.value > 0 || _key.isAnimating || !TickerMode.valuesOf(context).enabled) return;
     MediaQuery.disableAnimationsOf(context) ? _key.value = 1 : _key.forward();
   }
@@ -69,25 +68,22 @@ class _LampsPageState extends State<LampsPage> with SingleTickerProviderStateMix
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: Rise(
-                0,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                  child: Row(
-                    children: [
-                      for (final g in _Group.values)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 8),
-                          child: Pill(selected: _group == g, onTap: () => setState(() => _group = g), child: _GroupLabel(g)),
-                        ),
-                    ],
-                  ),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: Row(
+                  children: [
+                    for (final g in _Group.values)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: Pill(selected: _group == g, onTap: () => setState(() => _group = g), child: _GroupLabel(g)),
+                      ),
+                  ],
                 ),
               ),
             ),
             SliverToBoxAdapter(
-              child: Rise(1, child: Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 12), child: Text(_group.line, style: context.text.bodySmall!.copyWith(fontSize: 14)))),
+              child: Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 12), child: Text(_group.line, style: context.text.bodySmall!.copyWith(fontSize: 14))),
             ),
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -212,108 +208,99 @@ class _LampPageState extends State<LampPage> with SingleTickerProviderStateMixin
         child: ListView(
           padding: listEnd(context),
           children: [
-            Rise(
-              0,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Block(
-                  look: p.hero,
-                  radius: 28,
-                  glow: p.glow(lampColor(lamp.light)),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Hero(
-                            tag: 'lamp ${lamp.id}',
-                            child: AnimatedBuilder(
-                              animation: _flash,
-                              // on for a little more than half of the time, like a real one
-                              builder: (context, _) => LampPlate(lamp, size: 104, lit: _flash.value < .55 ? 1 : 0),
-                            ),
-                          ),
-                          const SizedBox(width: 17),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(lamp.name, style: context.text.headlineSmall!.copyWith(height: 1.4)),
-                                Text(
-                                  switch (lamp.light) {
-                                    LampLight.red => 'لمبة حمرة',
-                                    LampLight.amber => 'لمبة صفرة',
-                                    LampLight.green => 'لمبة خضرة: شي شغال، مو عطل',
-                                    LampLight.blue => 'لمبة زرگة: شي شغال، مو عطل',
-                                  },
-                                  style: context.text.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (lamp.blink != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 16),
-                          child: Seg(options: const [(false, 'شاعلة ثابتة'), (true, 'تغمز')], value: _blinks, onChanged: _choose),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            if (_blinks)
-              Rise(
-                1,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 11),
-                  child: Block(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [Text('شنو يعني إذا تغمز؟', style: context.text.titleMedium), const SizedBox(height: 4), Text(lamp.blink!, style: context.text.bodyLarge)],
-                    ),
-                  ),
-                ),
-              )
-            else ...[
-              Rise(
-                1,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 11),
-                  child: Block(
-                    tone: tone,
-                    padding: const EdgeInsets.fromLTRB(13, 13, 16, 13),
-                    child: Row(
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Block(
+                look: p.hero,
+                radius: 28,
+                glow: p.glow(lampColor(lamp.light)),
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        IconTile(
-                          switch (lamp.severity) {
-                            null || Severity.low => Icons.check_circle_outline,
-                            Severity.medium => Icons.error_outline,
-                            Severity.high => Icons.warning_amber_rounded,
-                            Severity.critical => Icons.dangerous_outlined,
-                          },
-                          color: tone,
+                        Hero(
+                          tag: 'lamp ${lamp.id}',
+                          child: AnimatedBuilder(
+                            animation: _flash,
+                            // on for a little more than half of the time, like a real one
+                            builder: (context, _) => LampPlate(lamp, size: 104, lit: _flash.value < .55 ? 1 : 0),
+                          ),
                         ),
-                        const SizedBox(width: 13),
+                        const SizedBox(width: 17),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [Text('تگدر تسوق؟', style: context.text.bodySmall), Text(lamp.drive, style: context.text.titleMedium!.copyWith(color: tone, fontWeight: FontWeight.w700))],
+                            children: [
+                              Text(lamp.name, style: context.text.headlineSmall!.copyWith(height: 1.4)),
+                              Text(
+                                switch (lamp.light) {
+                                  LampLight.red => 'لمبة حمرة',
+                                  LampLight.amber => 'لمبة صفرة',
+                                  LampLight.green => 'لمبة خضرة: شي شغال، مو عطل',
+                                  LampLight.blue => 'لمبة زرگة: شي شغال، مو عطل',
+                                },
+                                style: context.text.bodySmall,
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
+                    if (lamp.blink != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: Seg(options: const [(false, 'شاعلة ثابتة'), (true, 'تغمز')], value: _blinks, onChanged: _choose),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            if (_blinks)
+              Padding(
+                padding: const EdgeInsets.only(top: 11),
+                child: Block(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [Text('شنو يعني إذا تغمز؟', style: context.text.titleMedium), const SizedBox(height: 4), Text(lamp.blink!, style: context.text.bodyLarge)],
+                  ),
+                ),
+              )
+            else ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 11),
+                child: Block(
+                  tone: tone,
+                  padding: const EdgeInsets.fromLTRB(13, 13, 16, 13),
+                  child: Row(
+                    children: [
+                      IconTile(
+                        switch (lamp.severity) {
+                          null || Severity.low => Icons.check_circle_outline,
+                          Severity.medium => Icons.error_outline,
+                          Severity.high => Icons.warning_amber_rounded,
+                          Severity.critical => Icons.dangerous_outlined,
+                        },
+                        color: tone,
+                      ),
+                      const SizedBox(width: 13),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [Text('تگدر تسوق؟', style: context.text.bodySmall), Text(lamp.drive, style: context.text.titleMedium!.copyWith(color: tone, fontWeight: FontWeight.w700))],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              Rise(2, child: const BlockTitle('شنو معناها؟')),
-              Rise(3, child: Block(child: Text(lamp.meaning, style: context.text.bodyLarge))),
-              Rise(4, child: const BlockTitle('شنو تسوي؟')),
-              Rise(5, child: Block(child: Text(lamp.todo, style: context.text.bodyLarge))),
+              const BlockTitle('شنو معناها؟'),
+              Block(child: Text(lamp.meaning, style: context.text.bodyLarge)),
+              const BlockTitle('شنو تسوي؟'),
+              Block(child: Text(lamp.todo, style: context.text.bodyLarge)),
             ],
             if (codes.isNotEmpty) ...[
-              Rise(6, child: const BlockTitle('كودات تجي وياها', note: 'الكود يحدد السبب. اقراه من السيارة وشوف ياهو منهم طلع.')),
-              Rows(order: 7, children: [for (final e in codes) CodeTile(entry: e, note: e.isGeneric ? null : scope.db.tableName(e.table), onTap: () => openEntry(context, e))]),
+              const BlockTitle('كودات تجي وياها', note: 'الكود يحدد السبب. اقراه من السيارة وشوف ياهو منهم طلع.'),
+              Rows(children: [for (final e in codes) CodeTile(entry: e, note: e.isGeneric ? null : scope.db.tableName(e.table), onTap: () => openEntry(context, e))]),
             ],
           ],
         ),

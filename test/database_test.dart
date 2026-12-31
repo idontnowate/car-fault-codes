@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kashif_aatal/data/arabic.dart';
 import 'package:kashif_aatal/data/database.dart';
@@ -58,6 +60,8 @@ void main() {
       for (final p in db.popular) {
         expect(db.make(p), isNotNull, reason: p);
       }
+      final page = File('web/flutter_bootstrap.js').readAsStringSync();
+      expect(RegExp(r"const tables = \[(.*)\]").firstMatch(page)![1]!.replaceAll("'", '').split(', ').toSet(), db.tables.keys.toSet(), reason: 'in a browser the page downloads them beside the app');
     });
 
     test('english details exist for standard codes', () async {
@@ -113,6 +117,13 @@ void main() {
       'P03': 'P03', 'C': 'C', 'P0301X': null, 'P4301': null, 'بخاخ': null, '': null, 'بنزين': null, 'P-0420': 'P0420', '301': 'P0301', //
     };
     cases.forEach((typed, want) => test('"$typed"', () => expect(readCode(typed), want)));
+  });
+
+  test('texts are compared without marks and in one spelling', () {
+    expect(normalize('مُحَرِّك أمـــامي'), 'محرك امامي');
+    expect(normalize('گير آلي، چك، ٣٥٪'), 'كير الي، جك، 35٪');
+    expect(normalize('دبة\u200Cالتلوث ABS'), 'دبهالتلوث abs');
+    expect(db.entry('generic', 'P0420')!.searchKey, endsWith('| catalyst system efficiency below threshold bank 1'));
   });
 
   group('search', () {

@@ -7,6 +7,7 @@ import 'data/database.dart';
 import 'data/store.dart';
 import 'ui/intro.dart';
 import 'ui/mark.dart';
+import 'ui/page_ready.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +18,7 @@ void main() {
   runApp(const Start());
 }
 
-/// Reads the database (about a second) behind the opening animation, then shows the app.
+/// Reads the database behind the opening animation, then shows the app.
 class Start extends StatefulWidget {
   const Start({super.key, this.load = _read});
   final Future<(CodeDatabase, UserStore)> Function() load;
@@ -34,10 +35,9 @@ class _StartState extends State<Start> {
 
   /// building the app takes a moment, so it waits for the part of the animation where nothing moves
   bool _show = false;
-  bool _done = false;
 
-  /// a browser reads the codes on the same thread that draws: there the animation starts afterwards
-  bool _play = !kIsWeb;
+  /// in a browser the page plays the animation itself while it downloads (web/index.html)
+  bool _done = kIsWeb;
 
   @override
   void initState() {
@@ -50,13 +50,11 @@ class _StartState extends State<Start> {
     try {
       final loaded = await widget.load();
       if (!mounted) return;
-      setState(() {
-        _loaded = loaded;
-        _play = true;
-      });
+      setState(() => _loaded = loaded);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) => pageReady());
   }
 
   @override
@@ -70,7 +68,7 @@ class _StartState extends State<Start> {
           if (app != null && (_show || _done)) KashifApp(db: app.$1, store: app.$2),
           if (_failed)
             _Failed(onAgain: _load)
-          else if (!_play)
+          else if (app == null && _done)
             const ColoredBox(color: Mark.night)
           else if (!_done)
             AnnotatedRegion<SystemUiOverlayStyle>(

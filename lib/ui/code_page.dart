@@ -97,15 +97,13 @@ class _CodePageState extends State<CodePage> {
           ),
         ],
       ],
-      body: SingleChildScrollView(
-        controller: _scroll,
-        padding: listEnd(context, 0),
-        child: PageWidth(
-          child: entry == null
-              ? _Choose(lookup: found, onPick: _pick)
-              : RiseScope(key: ValueKey(entry.id), child: _Explanation(entry: entry, others: others, onPick: _pick)),
-        ),
-      ),
+      body: entry == null
+          ? SingleChildScrollView(
+              controller: _scroll,
+              padding: listEnd(context, 0),
+              child: PageWidth(child: _Choose(lookup: found, onPick: _pick)),
+            )
+          : _Explanation(key: ValueKey(entry.id), scroll: _scroll, entry: entry, others: others, onPick: _pick),
     );
   }
 }
@@ -186,25 +184,22 @@ class _Choose extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 4),
-        Rise(
-          0,
-          child: _CodeCard(
-            code: lookup.code,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(make == null ? 'هذا كود خاص، معناه حسب ماركة السيارة' : 'ما لگينا هذا الكود بقائمة ${make.ar}', style: context.text.titleLarge),
-                const SizedBox(height: 4),
-                Text(
-                  make == null ? 'نفس الرقم ممكن يعني عطل مختلف من شركة لشركة. اختار معنى سيارتك:' : 'هذي معانيه بماركات ثانية. لا تعتمد عليها إلا إذا سيارتك من نفس المجموعة.',
-                  style: context.text.bodySmall!.copyWith(fontSize: 14),
-                ),
-              ],
-            ),
+        _CodeCard(
+          code: lookup.code,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(make == null ? 'هذا كود خاص، معناه حسب ماركة السيارة' : 'ما لگينا هذا الكود بقائمة ${make.ar}', style: context.text.titleLarge),
+              const SizedBox(height: 4),
+              Text(
+                make == null ? 'نفس الرقم ممكن يعني عطل مختلف من شركة لشركة. اختار معنى سيارتك:' : 'هذي معانيه بماركات ثانية. لا تعتمد عليها إلا إذا سيارتك من نفس المجموعة.',
+                style: context.text.bodySmall!.copyWith(fontSize: 14),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 14),
-        Rows(order: 1, children: [for (final e in lookup.others) CodeTile(entry: e, note: scope.db.tableName(e.table), onTap: () => onPick(e))]),
+        Rows(children: [for (final e in lookup.others) CodeTile(entry: e, note: scope.db.tableName(e.table), onTap: () => onPick(e))]),
         if (make == null)
           Padding(
             padding: const EdgeInsets.all(16),
@@ -221,7 +216,8 @@ class _Choose extends StatelessWidget {
 }
 
 class _Explanation extends StatelessWidget {
-  const _Explanation({required this.entry, required this.others, required this.onPick});
+  const _Explanation({super.key, required this.scroll, required this.entry, required this.others, required this.onPick});
+  final ScrollController scroll;
   final CodeEntry entry;
   final List<CodeEntry> others;
   final ValueChanged<CodeEntry> onPick;
@@ -248,241 +244,238 @@ class _Explanation extends StatelessWidget {
     ];
     const between = Padding(padding: EdgeInsets.symmetric(vertical: 15), child: Divider());
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 4),
-        // ---- what it is
-        Rise(
-          0,
-          child: _CodeCard(
-            code: entry.code,
-            make: make,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final parts = <Widget>[
+      const SizedBox(height: 4),
+      // ---- what it is
+      _CodeCard(
+        code: entry.code,
+        make: make,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(entry.title, style: context.text.headlineSmall),
+            const SizedBox(height: 3),
+            Text(entry.en, textDirection: TextDirection.ltr, textAlign: TextAlign.left, style: context.text.bodySmall),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 7,
+              runSpacing: 7,
               children: [
-                Text(entry.title, style: context.text.headlineSmall),
-                const SizedBox(height: 3),
-                Text(entry.en, textDirection: TextDirection.ltr, textAlign: TextAlign.left, style: context.text.bodySmall),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 7,
-                  runSpacing: 7,
-                  children: [
-                    Tag(entry.isGeneric ? 'كود عام: نفس المعنى بكل السيارات' : 'كود خاص: ${db.tableName(entry.table)}'),
-                    for (final (icon, label) in tags) Tag(label, icon: icon),
-                  ],
-                ),
+                Tag(entry.isGeneric ? 'كود عام: نفس المعنى بكل السيارات' : 'كود خاص: ${db.tableName(entry.table)}'),
+                for (final (icon, label) in tags) Tag(label, icon: icon),
               ],
             ),
-          ),
+          ],
         ),
-        const SizedBox(height: 11),
-        // ---- can I drive
-        Rise(
-          1,
-          child: Block(
-            tone: tone,
-            padding: const EdgeInsets.fromLTRB(13, 13, 16, 13),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IconTile(
-                  switch (entry.severity) {
-                    Severity.low => Icons.check_circle_outline,
-                    Severity.medium => Icons.error_outline,
-                    Severity.high => Icons.warning_amber_rounded,
-                    Severity.critical => Icons.dangerous_outlined,
-                  },
-                  color: tone,
-                ),
-                const SizedBox(width: 13),
-                Expanded(
-                  child: Column(
+      ),
+      const SizedBox(height: 11),
+      // ---- can I drive
+      Block(
+        tone: tone,
+        padding: const EdgeInsets.fromLTRB(13, 13, 16, 13),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IconTile(
+              switch (entry.severity) {
+                Severity.low => Icons.check_circle_outline,
+                Severity.medium => Icons.error_outline,
+                Severity.high => Icons.warning_amber_rounded,
+                Severity.critical => Icons.dangerous_outlined,
+              },
+              color: tone,
+            ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('تگدر تسوق؟ ${entry.severity.label}', style: context.text.titleMedium!.copyWith(color: tone, fontWeight: FontWeight.w700)),
+                  Text(entry.severity.advice, style: context.text.bodyMedium),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+      // ---- why it appeared
+      BlockTitle('ليش ظهر هذا الكود؟', note: hand == null ? 'شرح عام حسب نوع العطل' : null),
+      Block(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(db.why(entry), style: context.text.bodyLarge),
+            if (hand != null && hand.first.isNotEmpty) ...[
+              between,
+              Text('ابدي منين؟', style: context.text.titleMedium),
+              const SizedBox(height: 4),
+              Text(hand.first, style: context.text.bodyLarge),
+            ],
+          ],
+        ),
+      ),
+      // ---- causes
+      if (entry.causes.isNotEmpty) ...[
+        BlockTitle(
+          'الأسباب المحتملة',
+          note: entry.ownCauses ? 'مرتبة من الأكثر احتمال. اضغط على السبب حتى تعرف شلون تتأكد.' : 'أسباب معتادة لهذا النوع من الأعطال، مو مذكورة لهذا الكود بالتحديد.',
+        ),
+        for (final (i, c) in entry.causes.indexed)
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, i == 0 ? 0 : rowGap, 16, 0),
+            child: _CauseRow(cause: db.causes[c ~/ 3], likelihood: Likelihood.values[c % 3]),
+          ),
+      ],
+      // ---- symptoms
+      if (entry.symptoms.isNotEmpty) ...[
+        const BlockTitle('شنو ممكن تلاحظ على السيارة؟'),
+        Block(
+          child: Column(
+            children: [
+              for (final (i, s) in entry.symptoms.indexed)
+                Padding(
+                  padding: EdgeInsets.only(top: i == 0 ? 0 : 9),
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('تگدر تسوق؟ ${entry.severity.label}', style: context.text.titleMedium!.copyWith(color: tone, fontWeight: FontWeight.w700)),
-                      Text(entry.severity.advice, style: context.text.bodyMedium),
+                      Padding(padding: const EdgeInsets.only(top: 9), child: Container(width: 6, height: 6, decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle))),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text(db.symptoms[s], style: context.text.bodyMedium)),
                     ],
                   ),
                 ),
-              ],
-            ),
+            ],
           ),
         ),
-        // ---- why it appeared
-        Rise(2, child: BlockTitle('ليش ظهر هذا الكود؟', note: hand == null ? 'شرح عام حسب نوع العطل' : null)),
-        Rise(
-          3,
-          child: Block(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(db.why(entry), style: context.text.bodyLarge),
-                if (hand != null && hand.first.isNotEmpty) ...[
-                  between,
-                  Text('ابدي منين؟', style: context.text.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(hand.first, style: context.text.bodyLarge),
-                ],
-              ],
-            ),
-          ),
+      ],
+      // ---- checking
+      const BlockTitle('شلون تفحص؟', note: 'بالترتيب، من الأسهل والأرخص.'),
+      Block(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, s) in entry.steps.indexed)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 15),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    StepNumber(i + 1),
+                    const SizedBox(width: 13),
+                    Expanded(child: Padding(padding: const EdgeInsets.only(top: 2), child: Text(db.steps[s], style: context.text.bodyMedium))),
+                  ],
+                ),
+              ),
+            if (typical != null) ...[
+              between,
+              Text('قراءات تقريبية للمقارنة', style: context.text.titleSmall),
+              const SizedBox(height: 4),
+              Text(typical, style: context.text.bodyMedium),
+            ],
+            if (entry.difficultyLevel > 0) ...[
+              between,
+              Text('صعوبة التصليح', style: context.text.titleSmall),
+              const SizedBox(height: 4),
+              Text(
+                switch (entry.difficultyLevel) {
+                  1 => 'سهل${entry.diy ? '، ممكن تسويه بنفسك إذا عندك عدة بسيطة.' : '، بس الأفضل عند فيتر.'}',
+                  2 => 'متوسط${entry.diy ? '، ممكن بنفسك إذا عندك خبرة وعدة.' : '، يحتاج فيتر.'}',
+                  3 => 'صعب، يحتاج فيتر متمرس وجهاز فحص.',
+                  _ => 'للورشة المختصة فقط.',
+                },
+                style: context.text.bodyMedium,
+              ),
+            ],
+          ],
         ),
-        // ---- causes
-        if (entry.causes.isNotEmpty) ...[
-          Rise(
-            4,
-            child: BlockTitle(
-              'الأسباب المحتملة',
-              note: entry.ownCauses ? 'مرتبة من الأكثر احتمال. اضغط على السبب حتى تعرف شلون تتأكد.' : 'أسباب معتادة لهذا النوع من الأعطال، مو مذكورة لهذا الكود بالتحديد.',
-            ),
-          ),
-          Rows(order: 5, children: [for (final c in entry.causes) _CauseRow(cause: db.causes[c ~/ 3], likelihood: Likelihood.values[c % 3])]),
-        ],
-        // ---- symptoms
-        if (entry.symptoms.isNotEmpty) ...[
-          const BlockTitle('شنو ممكن تلاحظ على السيارة؟'),
-          Block(
-            child: Column(
-              children: [
-                for (final (i, s) in entry.symptoms.indexed)
-                  Padding(
-                    padding: EdgeInsets.only(top: i == 0 ? 0 : 9),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(padding: const EdgeInsets.only(top: 9), child: Container(width: 6, height: 6, decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle))),
-                        const SizedBox(width: 12),
-                        Expanded(child: Text(db.symptoms[s], style: context.text.bodyMedium)),
-                      ],
+      ),
+      // ---- the part
+      if (part.what.isNotEmpty || samePart > 1) ...[
+        BlockTitle('شنو هي القطعة؟', note: part.name),
+        Rows(
+          children: [
+            if (part.what.isNotEmpty) Glass(radius: 22, padding: const EdgeInsets.all(17), child: SizedBox(width: double.infinity, child: Text(part.what, style: context.text.bodyMedium))),
+            if (samePart > 1) GlassRow(leading: const IconTile(Icons.format_list_bulleted_rounded), title: 'كل كودات هذي القطعة (${thousands(samePart)})', onTap: () => openPart(context, entry.comp)),
+          ],
+        ),
+      ],
+      // ---- reading the code itself
+      const BlockTitle('معنى خانات الكود'),
+      Block(
+        child: Column(
+          children: [
+            for (final (i, piece) in dissect(entry.code, entry).indexed)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+                child: Row(
+                  children: [
+                    Tile(width: 54, height: 40, child: CodeText(piece.chars, size: 18)),
+                    const SizedBox(width: 13),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [Text(piece.title, style: context.text.labelSmall), Text(piece.meaning, style: context.text.bodyMedium!.copyWith(height: 1.5))],
+                      ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-        // ---- checking
-        const BlockTitle('شلون تفحص؟', note: 'بالترتيب، من الأسهل والأرخص.'),
+                  ],
+                ),
+              ),
+            if (notes.isNotEmpty) between,
+            for (final (i, (word, text)) in notes.indexed)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text.rich(TextSpan(style: context.text.bodyMedium, children: [TextSpan(text: '$word: ', style: TextStyle(fontWeight: FontWeight.w700, color: p.ink)), TextSpan(text: text)])),
+                ),
+              ),
+          ],
+        ),
+      ),
+      // ---- other meanings
+      if (entry.variants.isNotEmpty) ...[
+        const BlockTitle('معاني ثانية لنفس الكود', note: 'نفس الماركة، حسب الموديل أو السنة.'),
         Block(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final (i, s) in entry.steps.indexed)
-                Padding(
-                  padding: EdgeInsets.only(top: i == 0 ? 0 : 15),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      StepNumber(i + 1),
-                      const SizedBox(width: 13),
-                      Expanded(child: Padding(padding: const EdgeInsets.only(top: 2), child: Text(db.steps[s], style: context.text.bodyMedium))),
-                    ],
-                  ),
-                ),
-              if (typical != null) ...[
-                between,
-                Text('قراءات تقريبية للمقارنة', style: context.text.titleSmall),
-                const SizedBox(height: 4),
-                Text(typical, style: context.text.bodyMedium),
-              ],
-              if (entry.difficultyLevel > 0) ...[
-                between,
-                Text('صعوبة التصليح', style: context.text.titleSmall),
-                const SizedBox(height: 4),
-                Text(
-                  switch (entry.difficultyLevel) {
-                    1 => 'سهل${entry.diy ? '، ممكن تسويه بنفسك إذا عندك عدة بسيطة.' : '، بس الأفضل عند فيتر.'}',
-                    2 => 'متوسط${entry.diy ? '، ممكن بنفسك إذا عندك خبرة وعدة.' : '، يحتاج فيتر.'}',
-                    3 => 'صعب، يحتاج فيتر متمرس وجهاز فحص.',
-                    _ => 'للورشة المختصة فقط.',
-                  },
-                  style: context.text.bodyMedium,
-                ),
-              ],
-            ],
-          ),
-        ),
-        // ---- the part
-        if (part.what.isNotEmpty || samePart > 1) ...[
-          BlockTitle('شنو هي القطعة؟', note: part.name),
-          Rows(
-            children: [
-              if (part.what.isNotEmpty) Glass(radius: 22, padding: const EdgeInsets.all(17), child: SizedBox(width: double.infinity, child: Text(part.what, style: context.text.bodyMedium))),
-              if (samePart > 1) GlassRow(leading: const IconTile(Icons.format_list_bulleted_rounded), title: 'كل كودات هذي القطعة (${thousands(samePart)})', onTap: () => openPart(context, entry.comp)),
-            ],
-          ),
-        ],
-        // ---- reading the code itself
-        const BlockTitle('معنى خانات الكود'),
-        Block(
-          child: Column(
-            children: [
-              for (final (i, piece) in dissect(entry.code, entry).indexed)
+              for (final (i, v) in entry.variants.indexed)
                 Padding(
                   padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-                  child: Row(
-                    children: [
-                      Tile(width: 54, height: 40, child: CodeText(piece.chars, size: 18)),
-                      const SizedBox(width: 13),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [Text(piece.title, style: context.text.labelSmall), Text(piece.meaning, style: context.text.bodyMedium!.copyWith(height: 1.5))],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              if (notes.isNotEmpty) between,
-              for (final (i, (word, text)) in notes.indexed)
-                Padding(
-                  padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text.rich(TextSpan(style: context.text.bodyMedium, children: [TextSpan(text: '$word: ', style: TextStyle(fontWeight: FontWeight.w700, color: p.ink)), TextSpan(text: text)])),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [Text(v.$1, style: context.text.bodyMedium), Text(v.$2, textDirection: TextDirection.ltr, style: context.text.labelSmall)],
                   ),
                 ),
             ],
           ),
         ),
-        // ---- other meanings
-        if (entry.variants.isNotEmpty) ...[
-          const BlockTitle('معاني ثانية لنفس الكود', note: 'نفس الماركة، حسب الموديل أو السنة.'),
-          Block(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final (i, v) in entry.variants.indexed)
-                  Padding(
-                    padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [Text(v.$1, style: context.text.bodyMedium), Text(v.$2, textDirection: TextDirection.ltr, style: context.text.labelSmall)],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-        if (others.isNotEmpty) ...[
-          const BlockTitle('معناه بماركات ثانية', note: 'نفس الرقم يعني شي مختلف من شركة لشركة.'),
-          Rows(children: [for (final e in others) CodeTile(entry: e, note: db.tableName(e.table), onTap: () => onPick(e))]),
-        ],
-        if (entry.related.isNotEmpty) ...[
-          const BlockTitle('كودات تجي وياه أو قريبة منه'),
-          Rows(
-            children: [
-              for (final r in entry.related)
-                if (db.entry('generic', r) case final e?) CodeTile(entry: e, onTap: () => openEntry(context, e)),
-            ],
-          ),
-        ],
-        if (entry.isGeneric) Padding(padding: const EdgeInsets.only(top: 24), child: _English(entry: entry)),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-          child: Text('الشرح يساعدك تفهم الكود وتناقش الفيتر، وما يغني عن فحص السيارة. لا تبدّل قطعة بس لأن اسمها مذكور بالكود.', style: context.text.bodySmall),
+      ],
+      if (others.isNotEmpty) ...[
+        const BlockTitle('معناه بماركات ثانية', note: 'نفس الرقم يعني شي مختلف من شركة لشركة.'),
+        Rows(children: [for (final e in others) CodeTile(entry: e, note: db.tableName(e.table), onTap: () => onPick(e))]),
+      ],
+      if (entry.related.isNotEmpty) ...[
+        const BlockTitle('كودات تجي وياه أو قريبة منه'),
+        Rows(
+          children: [
+            for (final r in entry.related)
+              if (db.entry('generic', r) case final e?) CodeTile(entry: e, onTap: () => openEntry(context, e)),
+          ],
         ),
+      ],
+      if (entry.isGeneric) Padding(padding: const EdgeInsets.only(top: 24), child: _English(entry: entry)),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+        child: Text('الشرح يساعدك تفهم الكود وتناقش الفيتر، وما يغني عن فحص السيارة. لا تبدّل قطعة بس لأن اسمها مذكور بالكود.', style: context.text.bodySmall),
+      ),
+    ];
+    // a long page: each part is built when it comes near the screen, so the page opens at once
+    return ListView(
+      controller: scroll,
+      padding: listEnd(context, 0),
+      children: [
+        for (final part in parts) PageWidth(child: SizedBox(width: double.infinity, child: part)),
       ],
     );
   }
@@ -497,11 +490,20 @@ class _CauseRow extends StatefulWidget {
   State<_CauseRow> createState() => _CauseRowState();
 }
 
-class _CauseRowState extends State<_CauseRow> {
+class _CauseRowState extends State<_CauseRow> with AutomaticKeepAliveClientMixin {
   bool _open = false;
 
   @override
+  bool get wantKeepAlive => _open;
+
+  void _turn() {
+    setState(() => _open = !_open);
+    updateKeepAlive();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     final p = context.palette;
     final level = 3 - widget.likelihood.index;
     final label = const ['احتمال كبير', 'احتمال متوسط', 'احتمال قليل'][widget.likelihood.index];
@@ -509,7 +511,7 @@ class _CauseRowState extends State<_CauseRow> {
       expanded: _open,
       child: Glass(
         radius: 18,
-        onTap: () => setState(() => _open = !_open),
+        onTap: _turn,
         padding: const EdgeInsets.fromLTRB(16, 13, 12, 13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

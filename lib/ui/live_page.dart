@@ -111,43 +111,40 @@ class _LivePageState extends State<LivePage> {
             child: Text('سيارة وهمية: السواقة والأرقام محاكاة.', style: context.text.titleSmall!.copyWith(color: p.severity[1])),
           ),
         ),
-      Rise(
-        0,
-        child: Block(
-          look: p.hero,
-          radius: 28,
-          glow: p.glow(systemColors['P']!),
-          padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
-          child: Column(
-            children: [
-              // as in a car: engine speed on the left
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Row(
-                  children: [
-                    for (final i in const [Live.rpm, Live.speed])
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 5),
-                          child: _Dial(item: i, value: feed.values[i], picked: i == picked, onTap: () => _pick(i)),
-                        ),
+      Block(
+        look: p.hero,
+        radius: 28,
+        glow: p.glow(systemColors['P']!),
+        padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
+        child: Column(
+          children: [
+            // as in a car: engine speed on the left
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                children: [
+                  for (final i in const [Live.rpm, Live.speed])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: _Dial(item: i, value: feed.values[i], picked: i == picked, onTap: () => _pick(i)),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
-              if (rpm != null && !feed.running)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text('المحرك مطفي. شغّله حتى تتحرك العدادات.', textAlign: TextAlign.center, style: context.text.bodySmall),
-                ),
-            ],
-          ),
+            ),
+            if (rpm != null && !feed.running)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text('المحرك مطفي. شغّله حتى تتحرك العدادات.', textAlign: TextAlign.center, style: context.text.bodySmall),
+              ),
+          ],
         ),
       ),
       const SizedBox(height: 11),
-      Rise(1, child: _graph(context, feed, picked)),
+      _graph(context, feed, picked),
       if (rest.isNotEmpty) ...[
-        Rise(2, child: const BlockTitle('باقي القراءات', note: 'اضغط على أي قراءة حتى تشوف رسمها وشنو الطبيعي.')),
+        const BlockTitle('باقي القراءات', note: 'اضغط على أي قراءة حتى تشوف رسمها وشنو الطبيعي.'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
@@ -155,22 +152,19 @@ class _LivePageState extends State<LivePage> {
               for (var i = 0; i < rest.length; i += wide ? 1 : 2)
                 Padding(
                   padding: EdgeInsets.only(top: i == 0 ? 0 : rowGap),
-                  child: Rise(
-                    3 + i ~/ 2,
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var j = i; j < i + (wide ? 1 : 2); j++) ...[
-                            if (j > i) const SizedBox(width: rowGap),
-                            Expanded(
-                              child: j < rest.length
-                                  ? _Field(item: rest[j], value: feed.values[rest[j]], note: _note(feed, rest[j]), picked: rest[j] == picked, onTap: () => _pick(rest[j]))
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var j = i; j < i + (wide ? 1 : 2); j++) ...[
+                          if (j > i) const SizedBox(width: rowGap),
+                          Expanded(
+                            child: j < rest.length
+                                ? _Field(item: rest[j], value: feed.values[rest[j]], note: _note(feed, rest[j]), picked: rest[j] == picked, onTap: () => _pick(rest[j]))
+                                : const SizedBox.shrink(),
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
                 ),

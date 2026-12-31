@@ -103,29 +103,27 @@ class _ScanPageState extends State<ScanPage> {
       title: 'قراءة السيارة',
       actions: [if (ended) TextButton(onPressed: _scan.stop, child: Text(_scan.connected ? 'قطع الاتصال' : 'رجوع'))],
       body: PageWidth(
-        child: RiseScope(
-          key: ValueKey(_scan.phase),
-          child: ListView(
-            padding: listEnd(context),
-            children: [
-              if (_scan.demo && _scan.phase != ScanPhase.idle)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2, bottom: 10),
-                  child: Block(
-                    tone: p.severity[1],
-                    radius: 18,
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
-                    child: Text('هاي تجربة على سيارة وهمية، مو سيارتك.', style: context.text.titleSmall!.copyWith(color: p.severity[1])),
-                  ),
+        child: ListView(
+          key: ValueKey(_scan.phase), // every step begins at the top
+          padding: listEnd(context),
+          children: [
+            if (_scan.demo && _scan.phase != ScanPhase.idle)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 10),
+                child: Block(
+                  tone: p.severity[1],
+                  radius: 18,
+                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+                  child: Text('هاي تجربة على سيارة وهمية، مو سيارتك.', style: context.text.titleSmall!.copyWith(color: p.severity[1])),
                 ),
-              ...switch (_scan.phase) {
-                ScanPhase.idle => _start(context),
-                ScanPhase.working => [_Progress(step: _scan.step, onCancel: _scan.stop)],
-                ScanPhase.failed => _failed(context),
-                ScanPhase.done => _done(context),
-              },
-            ],
-          ),
+              ),
+            ...switch (_scan.phase) {
+              ScanPhase.idle => _start(context),
+              ScanPhase.working => [_Progress(step: _scan.step, onCancel: _scan.stop)],
+              ScanPhase.failed => _failed(context),
+              ScanPhase.done => _done(context),
+            },
+          ],
         ),
       ),
     );
@@ -133,21 +131,18 @@ class _ScanPageState extends State<ScanPage> {
 
   List<Widget> _start(BuildContext context) {
     final p = context.palette;
-    Widget intro(String text) => Rise(
-      0,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: Block(
-          look: p.hero,
-          radius: 28,
-          glow: p.glow(systemColors['P']!),
-          child: Column(
-            children: [
-              const Socket(),
-              const SizedBox(height: 16),
-              Text(text, style: context.text.bodyMedium),
-            ],
-          ),
+    Widget intro(String text) => Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Block(
+        look: p.hero,
+        radius: 28,
+        glow: p.glow(systemColors['P']!),
+        child: Column(
+          children: [
+            const Socket(),
+            const SizedBox(height: 16),
+            Text(text, style: context.text.bodyMedium),
+          ],
         ),
       ),
     );
@@ -195,50 +190,41 @@ class _ScanPageState extends State<ScanPage> {
     );
     // a browser reaches neither kind of adapter
     if (!CarLink.hasBluetooth && !CarLink.hasWifi) {
-      return [intro('القراءة من السيارة تشتغل بتطبيق الموبايل فقط، مو من المتصفح. هنا تگدر تشوف شلون تطلع النتيجة على سيارة وهمية.'), Rise(1, child: demo)];
+      return [intro('القراءة من السيارة تشتغل بتطبيق الموبايل فقط، مو من المتصفح. هنا تگدر تشوف شلون تطلع النتيجة على سيارة وهمية.'), demo];
     }
     return [
       intro('تحتاج قطعة فحص نوعها ELM327، بلوتوث أو واي فاي. بدونها تگدر تكتب الكود بإيدك من صفحة «الكود».'),
       const SizedBox(height: 11),
-      Rise(
-        1,
-        child: Block(
-          child: Column(
+      Block(
+        child: Column(
+          children: [
+            step(1, 'ركّب القطعة بفيشة الفحص. الفيشة بيها 16 سن، وغالباً تحت الستيرن.'),
+            step(2, 'خلي السويچ على ON. المحرك شغال أو مطفي، القراءة تشتغل بالحالتين.'),
+            step(3, CarLink.hasBluetooth ? 'اختار نوع قطعتك:' : 'اتصل بالقطعة:'),
+          ],
+        ),
+      ),
+      const SizedBox(height: 11),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              step(1, 'ركّب القطعة بفيشة الفحص. الفيشة بيها 16 سن، وغالباً تحت الستيرن.'),
-              step(2, 'خلي السويچ على ON. المحرك شغال أو مطفي، القراءة تشتغل بالحالتين.'),
-              step(3, CarLink.hasBluetooth ? 'اختار نوع قطعتك:' : 'اتصل بالقطعة:'),
+              if (CarLink.hasBluetooth) adapter(Icons.bluetooth, 'قطعة بلوتوث', systemColors['P']!, _bluetooth),
+              if (CarLink.hasBluetooth && CarLink.hasWifi) const SizedBox(width: 10),
+              if (CarLink.hasWifi) adapter(Icons.wifi, 'قطعة واي فاي', systemColors['C']!, _wifi),
             ],
           ),
         ),
       ),
-      const SizedBox(height: 11),
-      Rise(
-        2,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (CarLink.hasBluetooth) adapter(Icons.bluetooth, 'قطعة بلوتوث', systemColors['P']!, _bluetooth),
-                if (CarLink.hasBluetooth && CarLink.hasWifi) const SizedBox(width: 10),
-                if (CarLink.hasWifi) adapter(Icons.wifi, 'قطعة واي فاي', systemColors['C']!, _wifi),
-              ],
-            ),
-          ),
-        ),
-      ),
-      Rise(3, child: demo),
-      Rise(
-        4,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-          child: Text(
-            'القراءة تجيب كودات المحرك والگير القياسية. كودات الـABS والإيرباگ أغلب السيارات ما تنطيها إلا لجهاز خاص بالماركة، بس تگدر تكتبها هنا وتشوف شرحها.\n'
-            '${CarLink.hasBluetooth ? 'قطع البلوتوث نوع BLE ما مدعومة بهذا الإصدار.' : 'الآيفون يشتغل ويا قطع الواي فاي فقط.'}',
-            style: context.text.bodySmall,
-          ),
+      demo,
+      Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+        child: Text(
+          'القراءة تجيب كودات المحرك والگير القياسية. كودات الـABS والإيرباگ أغلب السيارات ما تنطيها إلا لجهاز خاص بالماركة، بس تگدر تكتبها هنا وتشوف شرحها.\n'
+          '${CarLink.hasBluetooth ? 'قطع البلوتوث نوع BLE ما مدعومة بهذا الإصدار.' : 'الآيفون يشتغل ويا قطع الواي فاي فقط.'}',
+          style: context.text.bodySmall,
         ),
       ),
     ];
@@ -248,16 +234,13 @@ class _ScanPageState extends State<ScanPage> {
     final (title, text) = _explain(_scan.problem!.problem, _scan.wifi);
     final denied = _scan.problem!.problem == ObdProblem.bluetoothDenied;
     return [
-      Rise(
-        0,
-        child: EmptyNote(
-          icon: Icons.link_off,
-          title: title,
-          text: text,
-          action: FilledButton(onPressed: denied ? CarLink.openAppSettings : () => _keep(_scan.read()), child: Text(denied ? 'افتح إعدادات التطبيق' : 'حاول مرة ثانية')),
-        ),
+      EmptyNote(
+        icon: Icons.link_off,
+        title: title,
+        text: text,
+        action: FilledButton(onPressed: denied ? CarLink.openAppSettings : () => _keep(_scan.read()), child: Text(denied ? 'افتح إعدادات التطبيق' : 'حاول مرة ثانية')),
       ),
-      if (_scan.log.isNotEmpty) Rise(1, child: _Log(lines: _scan.log)),
+      if (_scan.log.isNotEmpty) _Log(lines: _scan.log),
     ];
   }
 
@@ -278,42 +261,33 @@ class _ScanPageState extends State<ScanPage> {
       ),
     );
     return [
-      Rise(
-        0,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: _Dashboard(reading: r),
-        ),
+      Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: _Dashboard(reading: r),
       ),
       if (suggest)
-        Rise(
-          1,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
-            child: GlassRow(
-              leading: MakeLogo(fromVin),
-              glow: p.glow(makeColor(fromVin.id), .8),
-              title: 'رقم الشاصي يدل على ${fromVin.ar}',
-              trailing: TextButton(onPressed: () => scope.store.setMake(fromVin.id), child: const Text('اختارها')),
-            ),
-          ),
-        ),
-      Rise(
-        1,
-        child: Padding(
+        Padding(
           padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
           child: GlassRow(
-            leading: IconTile(Icons.speed_rounded, color: p.accent),
-            glow: p.glow(systemColors['P']!, .7),
-            title: 'العدادات المباشرة',
-            line: 'الدورات والسرعة والحرارة والسيارة شغالة',
-            onTap: _scan.clearing ? null : () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => LivePage(scan: _scan), settings: const RouteSettings(name: '/live'))),
+            leading: MakeLogo(fromVin),
+            glow: p.glow(makeColor(fromVin.id), .8),
+            title: 'رقم الشاصي يدل على ${fromVin.ar}',
+            trailing: TextButton(onPressed: () => scope.store.setMake(fromVin.id), child: const Text('اختارها')),
           ),
+        ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
+        child: GlassRow(
+          leading: IconTile(Icons.speed_rounded, color: p.accent),
+          glow: p.glow(systemColors['P']!, .7),
+          title: 'العدادات المباشرة',
+          line: 'الدورات والسرعة والحرارة والسيارة شغالة',
+          onTap: _scan.clearing ? null : () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => LivePage(scan: _scan), settings: const RouteSettings(name: '/live'))),
         ),
       ),
       if (_scan.problem?.problem == ObdProblem.clearRefused) note(p.severity[2], 'السيارة رفضت المسح. طفّي المحرك وخلي السويچ على ON وحاول مرة ثانية.'),
       if (r.incomplete) note(p.severity[1], 'السيارة تگول عدها كودات أكثر من اللي وصلت. اقرا مرة ثانية حتى تتأكد.'),
-      Rise(2, child: ScanCodes(record: record)),
+      ScanCodes(record: record),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
         child: Row(
@@ -472,53 +446,47 @@ class _Progress extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 4),
-        Rise(
-          0,
-          child: Block(
-            look: p.hero,
-            radius: 28,
-            glow: p.glow(systemColors['P']!),
-            padding: const EdgeInsets.fromLTRB(18, 24, 18, 12),
-            child: Column(
-              children: [
-                const Socket(busy: true, width: 190),
-                const SizedBox(height: 18),
-                for (final s in ReadStep.values)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 9),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: s.index < step.index
-                              ? Icon(Icons.check_circle, color: p.severity[0])
-                              : s == step
-                              ? const Padding(padding: EdgeInsets.all(2), child: CircularProgressIndicator(strokeWidth: 2.4))
-                              : Icon(Icons.circle_outlined, color: p.ink.withValues(alpha: .2)),
+        Block(
+          look: p.hero,
+          radius: 28,
+          glow: p.glow(systemColors['P']!),
+          padding: const EdgeInsets.fromLTRB(18, 24, 18, 12),
+          child: Column(
+            children: [
+              const Socket(busy: true, width: 190),
+              const SizedBox(height: 18),
+              for (final s in ReadStep.values)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 9),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: s.index < step.index
+                            ? Icon(Icons.check_circle, color: p.severity[0])
+                            : s == step
+                            ? const Padding(padding: EdgeInsets.all(2), child: CircularProgressIndicator(strokeWidth: 2.4))
+                            : Icon(Icons.circle_outlined, color: p.ink.withValues(alpha: .2)),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(names[s]!.$1, style: context.text.titleMedium!.copyWith(fontSize: 15, color: s.index > step.index ? p.faint : null)),
+                            if (s == step && names[s]!.$2.isNotEmpty) Text(names[s]!.$2, style: context.text.bodySmall),
+                          ],
                         ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(names[s]!.$1, style: context.text.titleMedium!.copyWith(fontSize: 15, color: s.index > step.index ? p.faint : null)),
-                              if (s == step && names[s]!.$2.isNotEmpty) Text(names[s]!.$2, style: context.text.bodySmall),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
         const SizedBox(height: 16),
-        Rise(
-          1,
-          child: OutlinedButton(onPressed: onCancel, child: const Text('إلغاء')),
-        ),
+        OutlinedButton(onPressed: onCancel, child: const Text('إلغاء')),
       ],
     );
   }

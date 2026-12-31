@@ -48,10 +48,11 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
-  late final _change = AnimationController(vsync: this, duration: const Duration(milliseconds: 300), value: 1);
-  late final _move = _change.drive(CurveTween(curve: soft));
+class _ShellState extends State<Shell> {
   int _tab = 0;
+
+  /// a tab is built when it is first opened, and then kept
+  final _built = {0};
 
   static const _tabs = [
     (Icons.dialpad_rounded, Icons.dialpad_rounded, 'الكود'),
@@ -61,17 +62,10 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
     (Icons.bookmark_border_rounded, Icons.bookmark_rounded, 'المحفوظ'),
   ];
 
-  @override
-  void dispose() {
-    _change.dispose();
-    super.dispose();
-  }
-
-  void _go(int tab) {
-    if (tab == _tab) return;
-    setState(() => _tab = tab);
-    MediaQuery.disableAnimationsOf(context) ? _change.value = 1 : _change.forward(from: 0);
-  }
+  void _go(int tab) => setState(() {
+        _tab = tab;
+        _built.add(tab);
+      });
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -83,18 +77,15 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
           child: Scaffold(
             backgroundColor: Colors.transparent,
             extendBody: true,
-            body: FadeTransition(
-              opacity: _move,
-              child: SlideTransition(
-                position: _move.drive(Tween(begin: const Offset(0, .012), end: Offset.zero)),
-                child: IndexedStack(
-                  index: _tab,
-                  children: [
-                    for (final (i, page) in const [HomePage(), LampsPage(), ScanPage(), MakesPage(), SavedPage()].indexed)
-                      TickerMode(enabled: i == _tab, child: HeroMode(enabled: i == _tab, child: ExcludeFocus(excluding: i != _tab, child: page))),
-                  ],
-                ),
-              ),
+            body: IndexedStack(
+              index: _tab,
+              children: [
+                for (final (i, page) in const [HomePage(), LampsPage(), ScanPage(), MakesPage(), SavedPage()].indexed)
+                  if (_built.contains(i))
+                    TickerMode(enabled: i == _tab, child: HeroMode(enabled: i == _tab, child: ExcludeFocus(excluding: i != _tab, child: page)))
+                  else
+                    const SizedBox.shrink(),
+              ],
             ),
             bottomNavigationBar: GlassTabBar(tabs: _tabs, selected: _tab, onSelected: _go),
           ),

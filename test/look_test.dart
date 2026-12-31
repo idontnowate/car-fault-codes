@@ -8,6 +8,7 @@ import 'package:kashif_aatal/data/store.dart';
 import 'package:kashif_aatal/ui/about_page.dart';
 import 'package:kashif_aatal/ui/makes_page.dart';
 import 'package:kashif_aatal/ui/widgets/common.dart';
+import 'package:kashif_aatal/ui/widgets/page.dart';
 import 'package:kashif_aatal/ui/widgets/tab_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,6 +53,16 @@ void main() {
       final store = UserStore(null)..setLook('nonsense');
       expect(UserStore.looks, contains(store.look));
     });
+  });
+
+  testWidgets('the backdrop is drawn once and then kept as a picture', (tester) async {
+    await start(tester, size: const Size(412, 777), ratio: 2.5);
+    final backdrop = find.descendant(of: find.byType(Backdrop).first, matching: find.byType(CustomPaint)).first;
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump();
+    expect(backdrop, paints..scale(x: 1 / 2.5));
+    expect(backdrop, paintsExactlyCountTimes(#drawImage, 1));
+    expect(backdrop, paintsExactlyCountTimes(#drawPoints, 0), reason: 'the dots are in the picture');
   });
 
   group('emblems', () {

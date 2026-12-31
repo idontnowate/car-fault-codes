@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The sign of the app: the check-engine lamp as a neon tube, with a pulse running through it.
@@ -55,19 +57,67 @@ abstract final class Mark {
     return out;
   }
 
+  static final _light = ValueNotifier<ui.Image?>(null);
+  static bool _asked = false;
+
+  /// The light around the finished sign, for [paint]. Blurring is slow, so it is done once, on a small picture; null until that is ready.
+  static ValueListenable<ui.Image?> get light {
+    if (!_asked) {
+      _asked = true;
+      unawaited(_blur());
+    }
+    return _light;
+  }
+
+  static const _lightScale = .5;
+
+  static Future<void> _blur() async {
+    final recorder = ui.PictureRecorder();
+    final around = _around(15);
+    _paintLight(
+      Canvas(recorder)
+        ..scale(_lightScale)
+        ..translate(-around.left, -around.top),
+      _parts.fold(Path.from(_body), (all, p) => all..addPath(p, Offset.zero)),
+      _pulse,
+      1,
+      15,
+    );
+    final drawing = recorder.endRecording();
+    _light.value = await drawing.toImage((around.width * _lightScale).ceil(), (around.height * _lightScale).ceil());
+    drawing.dispose();
+  }
+
+  static Rect _around(double stroke) => const Rect.fromLTWH(0, 0, box, box).inflate(stroke * 5);
+
+  static ui.Shader get _colours => ui.Gradient.linear(const Offset(120, 130), const Offset(400, 390), _tube, const [0, .3, .5, .7, 1]);
+
+  static Paint _pen(double width) => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+
+  /// Both strokes on one layer, blurred once.
+  static void _paintLight(Canvas canvas, Path tubes, Path? beat, double glow, double stroke) {
+    canvas.saveLayer(
+      _around(stroke),
+      Paint()
+        ..color = Color.fromRGBO(0, 0, 0, .85 * glow)
+        ..imageFilter = ui.ImageFilter.blur(sigmaX: stroke * 1.3, sigmaY: stroke * 1.3, tileMode: TileMode.decal),
+    );
+    canvas.drawPath(tubes, _pen(stroke * 1.5)..shader = _colours);
+    if (beat != null) canvas.drawPath(beat, _pen(stroke * 1.3)..color = const Color(0xFF22D3EE));
+    canvas.restore();
+  }
+
   /// Every argument runs from 0 to 1. [spark] moves a bright point along the pulse, null for none.
-  static void paint(Canvas canvas, Rect rect, {double outline = 1, double fill = 1, double parts = 1, double pulse = 1, double glow = 1, double? spark, double stroke = 15}) {
+  /// With [light] the glow is that picture, without it the glow is blurred on the spot.
+  static void paint(Canvas canvas, Rect rect, {double outline = 1, double fill = 1, double parts = 1, double pulse = 1, double glow = 1, double? spark, double stroke = 15, ui.Image? light}) {
     canvas
       ..save()
       ..translate(rect.left, rect.top)
       ..scale(rect.width / box);
-    final colours = ui.Gradient.linear(const Offset(120, 130), const Offset(400, 390), _tube, const [0, .3, .5, .7, 1]);
-    Paint pen(double width) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
     if (fill > 0) canvas.drawPath(_body, Paint()..color = _inside.withValues(alpha: .92 * fill));
     final tubes = Path();
     if (outline > 0) tubes.addPath(outline < 1 ? _cut(_body, 0, outline) : _body, Offset.zero);
@@ -77,19 +127,21 @@ abstract final class Mark {
     }
     final beat = pulse <= 0 ? null : (pulse < 1 ? _cut(_pulse, 0, pulse) : _pulse);
     if (glow > 0) {
-      // the light: both strokes on one layer, blurred once
-      canvas.saveLayer(
-        const Rect.fromLTWH(0, 0, box, box).inflate(stroke * 5),
-        Paint()
-          ..color = Color.fromRGBO(0, 0, 0, .85 * glow)
-          ..imageFilter = ui.ImageFilter.blur(sigmaX: stroke * 1.3, sigmaY: stroke * 1.3, tileMode: TileMode.decal),
-      );
-      canvas.drawPath(tubes, pen(stroke * 1.5)..shader = colours);
-      if (beat != null) canvas.drawPath(beat, pen(stroke * 1.3)..color = const Color(0xFF22D3EE));
-      canvas.restore();
+      if (light == null) {
+        _paintLight(canvas, tubes, beat, glow, stroke);
+      } else {
+        canvas.drawImageRect(
+          light,
+          Offset.zero & Size(light.width.toDouble(), light.height.toDouble()),
+          _around(15),
+          Paint()
+            ..color = Color.fromRGBO(0, 0, 0, glow)
+            ..filterQuality = FilterQuality.low,
+        );
+      }
     }
-    canvas.drawPath(tubes, pen(stroke)..shader = colours);
-    if (beat != null) canvas.drawPath(beat, pen(stroke * .86)..color = const Color(0xFFE8FBFF));
+    canvas.drawPath(tubes, _pen(stroke)..shader = _colours);
+    if (beat != null) canvas.drawPath(beat, _pen(stroke * .86)..color = const Color(0xFFE8FBFF));
     final head = spark ?? (pulse > 0 && pulse < 1 ? pulse : null);
     if (head != null) {
       final metric = _pulse.computeMetrics().first;
@@ -123,14 +175,14 @@ class MarkPicture extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: const _MarkPainter());
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _MarkPainter());
 }
 
 class _MarkPainter extends CustomPainter {
-  const _MarkPainter();
+  _MarkPainter() : super(repaint: Mark.light);
 
   @override
-  void paint(Canvas canvas, Size size) => Mark.paint(canvas, Offset.zero & size);
+  void paint(Canvas canvas, Size size) => Mark.paint(canvas, Offset.zero & size, light: Mark.light.value);
 
   @override
   bool shouldRepaint(_MarkPainter oldDelegate) => false;

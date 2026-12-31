@@ -34,11 +34,15 @@ class _GlassState extends State<Glass> {
       decoration: GlassDecoration(widget.look ?? context.palette.card, radius: widget.radius, glow: widget.glow),
       child: Material(
         type: MaterialType.transparency,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(widget.radius)),
         child: widget.onTap == null
             ? inside
-            : InkWell(onTap: widget.onTap, canRequestFocus: widget.takesFocus, onHighlightChanged: (down) => setState(() => _down = down), child: inside),
+            : InkWell(
+                borderRadius: BorderRadius.circular(widget.radius),
+                onTap: widget.onTap,
+                canRequestFocus: widget.takesFocus,
+                onHighlightChanged: (down) => setState(() => _down = down),
+                child: inside,
+              ),
       ),
     );
     return widget.onTap == null ? pane : AnimatedScale(scale: _down ? .975 : 1, duration: const Duration(milliseconds: 130), curve: Curves.easeOut, child: pane);
@@ -182,7 +186,7 @@ class Seg<T> extends StatelessWidget {
           children: [
             Positioned.fill(
               child: AnimatedAlign(
-                duration: const Duration(milliseconds: 320),
+                duration: const Duration(milliseconds: 200),
                 curve: soft,
                 alignment: AlignmentDirectional(options.length < 2 ? 0 : 2 * at / (options.length - 1) - 1, 0),
                 child: FractionallySizedBox(widthFactor: 1 / options.length, heightFactor: 1, child: DecoratedBox(decoration: GlassDecoration(p.picked, radius: 99))),
@@ -308,18 +312,15 @@ class CodeTile extends StatelessWidget {
 
 /// Rows one under the other, with a little air between them.
 class Rows extends StatelessWidget {
-  const Rows({super.key, required this.children, this.order});
+  const Rows({super.key, required this.children});
   final List<Widget> children;
-
-  /// place of the first one in the entrance of the page
-  final int? order;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            for (final (i, c) in children.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : rowGap), child: order == null ? c : Rise(order! + i, child: c)),
+            for (final (i, c) in children.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : rowGap), child: c),
           ],
         ),
       );
@@ -390,45 +391,56 @@ class Fold extends StatefulWidget {
   State<Fold> createState() => _FoldState();
 }
 
-class _FoldState extends State<Fold> {
+class _FoldState extends State<Fold> with AutomaticKeepAliveClientMixin {
   bool _open = false;
 
+  /// an opened one stays open when it is scrolled away
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Glass(
-          radius: 18,
-          child: Column(
-            children: [
-              Semantics(
-                button: true,
-                expanded: _open,
-                child: InkWell(
-                  onTap: () {
-                    if (!_open) widget.onOpen?.call();
-                    setState(() => _open = !_open);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-                    child: Row(
-                      children: [
-                        Expanded(child: Text(widget.title, style: context.text.titleSmall)),
-                        AnimatedRotation(turns: _open ? .5 : 0, duration: const Duration(milliseconds: 220), curve: soft, child: Icon(Icons.expand_more, color: context.palette.faint)),
-                      ],
-                    ),
+  bool get wantKeepAlive => _open;
+
+  void _turn() {
+    if (!_open) widget.onOpen?.call();
+    setState(() => _open = !_open);
+    updateKeepAlive();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Glass(
+        radius: 18,
+        child: Column(
+          children: [
+            Semantics(
+              button: true,
+              expanded: _open,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: _turn,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(widget.title, style: context.text.titleSmall)),
+                      AnimatedRotation(turns: _open ? .5 : 0, duration: const Duration(milliseconds: 220), curve: soft, child: Icon(Icons.expand_more, color: context.palette.faint)),
+                    ],
                   ),
                 ),
               ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 240),
-                curve: soft,
-                alignment: Alignment.topCenter,
-                child: _open ? Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: widget.builder(context)) : const SizedBox(width: double.infinity),
-              ),
-            ],
-          ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 240),
+              curve: soft,
+              alignment: Alignment.topCenter,
+              child: _open ? Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: widget.builder(context)) : const SizedBox(width: double.infinity),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// The emblem of a make on a light plate: most emblems are made for a light ground.

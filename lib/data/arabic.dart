@@ -2,7 +2,10 @@
 /// stored text and the query go through [normalize].
 library;
 
-final _marks = RegExp('[\u064B-\u065F\u0670\u0640\u200C-\u200F]');
+import 'dart:typed_data';
+
+/// Marks above and below letters, and the line that only stretches a word.
+const _marks = '\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652\u0653\u0654\u0655\u0656\u0657\u0658\u0659\u065A\u065B\u065C\u065D\u065E\u065F\u0670\u0640';
 const _letters = {
   'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ة': 'ه', 'ى': 'ي', 'ی': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ء': '',
   'گ': 'ك', 'ک': 'ك', 'چ': 'ج', 'پ': 'ب', 'ڤ': 'ف', 'ژ': 'ز', //
@@ -10,12 +13,29 @@ const _letters = {
   '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
 };
 
-String normalize(String text) {
-  final out = StringBuffer();
-  for (final ch in text.replaceAll(_marks, '').toLowerCase().split('')) {
-    out.write(_letters[ch] ?? ch);
+/// What becomes of each of the 256 characters of the Arabic block, 0 for those that are left out.
+final _arabic = () {
+  final table = Uint16List.fromList([for (var i = 0; i < 256; i++) 0x600 + i]);
+  for (final MapEntry(:key, :value) in _letters.entries) {
+    table[key.codeUnitAt(0) - 0x600] = value.isEmpty ? 0 : value.codeUnitAt(0);
   }
-  return out.toString();
+  for (final mark in _marks.codeUnits) {
+    table[mark - 0x600] = 0;
+  }
+  return table;
+}();
+
+String normalize(String text) {
+  final lower = text.toLowerCase();
+  final out = Uint16List(lower.length);
+  var n = 0;
+  for (var i = 0; i < lower.length; i++) {
+    var ch = lower.codeUnitAt(i);
+    if (ch >= 0x600 && ch < 0x700) ch = _arabic[ch - 0x600];
+    if (ch == 0 || ch >= 0x200C && ch <= 0x200F) continue; // the second are invisible: joiners and directions
+    out[n++] = ch;
+  }
+  return String.fromCharCodes(out, 0, n);
 }
 
 /// The code a person most likely means, or null: "p 0301", "P0301", "0301", "301", "٠٣٠١", "پ0301".

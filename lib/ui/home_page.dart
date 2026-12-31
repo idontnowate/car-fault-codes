@@ -92,10 +92,7 @@ class HomePageState extends State<HomePage> {
             final tall = height > 655;
             // on small phones the codes that fit matter more while typing
             final tools = wide || tall && !short || _code.isEmpty || _code.length == 5;
-            final screen = Rise(
-              0,
-              child: _Screen(code: _code, short: short, onClear: () => setState(() => _code = '')),
-            );
+            final screen = _Screen(code: _code, short: short, onClear: () => setState(() => _code = ''));
             final pad = _Pad(code: _code, onKey: _type, onErase: _erase, room: tall ? 2 : (short ? 0 : 1));
             if (wide) {
               return Row(
@@ -352,20 +349,17 @@ class _Tools extends StatelessWidget {
     );
     // large letters need the whole width
     final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.35;
-    return Rise(
-      1,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-        child: stacked
-            ? Column(children: [car, const SizedBox(height: 8), search])
-            : Row(
-                children: [
-                  Expanded(child: car),
-                  const SizedBox(width: 10),
-                  Expanded(child: search),
-                ],
-              ),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: stacked
+          ? Column(children: [car, const SizedBox(height: 8), search])
+          : Row(
+              children: [
+                Expanded(child: car),
+                const SizedBox(width: 10),
+                Expanded(child: search),
+              ],
+            ),
     );
   }
 }
@@ -454,7 +448,7 @@ class _Suggestions extends StatelessWidget {
     }
     return Column(
       children: [
-        Rise(2, child: heading),
+        heading,
         Expanded(
           child: SoftEnds(
             child: ListView.separated(
@@ -462,21 +456,18 @@ class _Suggestions extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               itemCount: list.length,
               separatorBuilder: (_, _) => const SizedBox(height: 7),
-              itemBuilder: (context, i) => Rise(
-                3 + i,
-                child: Glass(
-                  radius: 16,
-                  onTap: () => openCode(context, list[i].code),
-                  padding: const EdgeInsets.fromLTRB(9, 8, 14, 8),
-                  child: Row(
-                    children: [
-                      Tile(width: 70, height: 33, child: CodeText(list[i].code, size: 15.5)),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(list[i].ar, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium!.copyWith(fontSize: 14, height: 1.4)),
-                      ),
-                    ],
-                  ),
+              itemBuilder: (context, i) => Glass(
+                radius: 16,
+                onTap: () => openCode(context, list[i].code),
+                padding: const EdgeInsets.fromLTRB(9, 8, 14, 8),
+                child: Row(
+                  children: [
+                    Tile(width: 70, height: 33, child: CodeText(list[i].code, size: 15.5)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(list[i].ar, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium!.copyWith(fontSize: 14, height: 1.4)),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -501,7 +492,7 @@ class _Pad extends StatelessWidget {
 
   Widget _letters(BuildContext context) => Column(
     children: [
-      for (final (r, row) in const ['PC', 'BU'].indexed)
+      for (final row in const ['PC', 'BU'])
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Directionality(
@@ -513,28 +504,25 @@ class _Pad extends StatelessWidget {
                   for (final (i, l) in row.split('').indexed) ...[
                     if (i > 0) const SizedBox(width: 8),
                     Expanded(
-                      child: Rise(
-                        3 + r * 2 + i,
-                        child: _Key(
-                          onTap: () => onKey(l),
-                          semantic: '$l، ${systems[l]!.$1}',
-                          glow: systemColors[l],
-                          radius: 22,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: const [4.0, 8.0, 14.0][room], horizontal: 10),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CodeText(l, size: room == 0 ? 28 : 34),
-                                const SizedBox(height: 3),
-                                Text(
-                                  systems[l]!.$1,
-                                  textAlign: TextAlign.center,
-                                  textDirection: TextDirection.rtl,
-                                  style: context.text.titleSmall!.copyWith(color: context.palette.ink2),
-                                ),
-                              ],
-                            ),
+                      child: _Key(
+                        onTap: () => onKey(l),
+                        semantic: '$l، ${systems[l]!.$1}',
+                        glow: systemColors[l],
+                        radius: 22,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: const [4.0, 8.0, 14.0][room], horizontal: 10),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              CodeText(l, size: room == 0 ? 28 : 34),
+                              const SizedBox(height: 3),
+                              Text(
+                                systems[l]!.$1,
+                                textAlign: TextAlign.center,
+                                textDirection: TextDirection.rtl,
+                                style: context.text.titleSmall!.copyWith(color: context.palette.ink2),
+                              ),
+                            ],
                           ),
                         ),
                       ),

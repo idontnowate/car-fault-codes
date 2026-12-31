@@ -8,6 +8,9 @@ import 'models.dart';
 
 const _dir = 'assets/db/';
 
+/// Reads JSON straight from the bytes of a file.
+final _json = utf8.decoder.fuse(json.decoder);
+
 /// What the database knows about a code for the selected car.
 class Lookup {
   const Lookup(this.code, this.entry, this.others);
@@ -67,7 +70,7 @@ class CodeDatabase {
   int get genericCount => tables['generic']!.length;
   Iterable<CodeEntry> get all => tables.values.expand((rows) => rows);
 
-  static List<String> _tableNames(Uint8List kb) => (jsonDecode(utf8.decode(kb))['counts'] as Map<String, dynamic>).keys.toList();
+  static List<String> _tableNames(Uint8List kb) => ((_json.convert(kb) as Map<String, dynamic>)['counts'] as Map<String, dynamic>).keys.toList();
 
   static Future<CodeDatabase> load([AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
@@ -152,7 +155,7 @@ class CodeDatabase {
 
 CodeDatabase _parse((Uint8List, Map<String, Uint8List>) input) {
   final (kbBytes, files) = input;
-  final kb = jsonDecode(utf8.decode(kbBytes)) as Map<String, dynamic>;
+  final kb = _json.convert(kbBytes) as Map<String, dynamic>;
   List<String> strings(Object? v) => (v as List).cast<String>();
   final parts = [for (final p in kb['comps'] as List) Part(p[0], p[1], p[2], p[3], p[4])];
   final partKeys = [for (final p in parts) normalize(p.name)];
@@ -175,13 +178,13 @@ CodeDatabase _parse((Uint8List, Map<String, Uint8List>) input) {
         why: r[13],
         related: strings(r[14]),
         variants: [for (final v in r[15] as List) (v[0] as String, v[1] as String)],
-        searchKey: '${normalize(r[1])} | ${partKeys[r[3]]} | ${(r[2] as String).toLowerCase()}',
+        partKey: partKeys[r[3]],
       );
 
   return CodeDatabase._(
     tables: {
       for (final f in files.entries)
-        f.key: [for (final r in jsonDecode(utf8.decode(f.value)) as List) entry(f.key, r as List)],
+        f.key: [for (final r in _json.convert(f.value)! as List) entry(f.key, r as List)],
     },
     parts: parts,
     faults: [for (final f in kb['faults'] as List) FaultKind(f[0], f[1], (f[2] as Map).cast<String, String>())],

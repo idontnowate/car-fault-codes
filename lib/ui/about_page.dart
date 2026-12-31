@@ -8,7 +8,7 @@ import 'theme.dart';
 import 'widgets/common.dart';
 import 'widgets/page.dart';
 
-const appVersion = '1.2.0';
+const appVersion = '1.2.1';
 
 /// The choice of dark or light, and what the app is made of.
 class AboutPage extends StatelessWidget {
@@ -19,15 +19,12 @@ class AboutPage extends StatelessWidget {
     final p = context.palette;
     final scope = AppScope.of(context);
     final db = scope.db;
-    List<Widget> block(int order, String title, List<String> lines) => [
-          Rise(order, child: BlockTitle(title)),
-          Rise(
-            order + 1,
-            child: Block(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [for (final (i, l) in lines.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 10), child: Text(l, style: context.text.bodyMedium))],
-              ),
+    List<Widget> block(String title, List<String> lines) => [
+          BlockTitle(title),
+          Block(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [for (final (i, l) in lines.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 10), child: Text(l, style: context.text.bodyMedium))],
             ),
           ),
         ];
@@ -37,56 +34,50 @@ class AboutPage extends StatelessWidget {
         child: ListView(
           padding: listEnd(context),
           children: [
-            const Rise(0, child: BlockTitle('المظهر', padding: EdgeInsets.fromLTRB(20, 6, 20, 10))),
-            Rise(
-              1,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Seg(options: const [('dark', 'داكن'), ('light', 'فاتح'), ('system', 'حسب الموبايل')], value: scope.store.look, onChanged: scope.store.setLook),
-              ),
+            const BlockTitle('المظهر', padding: EdgeInsets.fromLTRB(20, 6, 20, 10)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Seg(options: const [('dark', 'داكن'), ('light', 'فاتح'), ('system', 'حسب الموبايل')], value: scope.store.look, onChanged: scope.store.setLook),
             ),
             const SizedBox(height: 22),
-            Rise(
-              2,
-              child: Block(
-                look: p.hero,
-                radius: 28,
-                glow: p.glow(const Color(0xFF8B5CF5)),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 78,
-                      height: 78,
-                      decoration: BoxDecoration(color: Mark.night, borderRadius: BorderRadius.circular(22)),
-                      child: const Center(child: MarkPicture(size: 70)),
+            Block(
+              look: p.hero,
+              radius: 28,
+              glow: p.glow(const Color(0xFF8B5CF5)),
+              child: Row(
+                children: [
+                  Container(
+                    width: 78,
+                    height: 78,
+                    decoration: BoxDecoration(color: Mark.night, borderRadius: BorderRadius.circular(22)),
+                    child: const Center(child: MarkPicture(size: 70)),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('كاشف الأعطال', style: context.text.titleLarge),
+                        Text('الإصدار ${ltr(appVersion)}', style: context.text.bodySmall),
+                      ],
                     ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('كاشف الأعطال', style: context.text.titleLarge),
-                          Text('الإصدار ${ltr(appVersion)}', style: context.text.bodySmall),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            ...block(3, 'شنو بيه', [
+            ...block('شنو بيه', [
               '${thousands(db.uniqueCodes)} كود مختلف، منها ${thousands(db.genericCount)} كود عام يشتغل على كل السيارات، والباقي كودات خاصة حسب الماركة.',
               '${db.makes.length} ماركة. اللي ماكو إلها قائمة مفتوحة منشورة تلگي جواها «كودات عامة» فقط.',
               '${lamps.length} لمبة من لمبات الطبلون: شنو معناها، تگدر تسوق لو لا، وشنو تسوي.',
               'من توصل قطعة ${ltr('ELM327')}: قراءة الكودات ومسحها، وعدادات مباشرة، وتقرير تدزه للفيتر.',
               'كلشي مخزّن داخل الموبايل ويشتغل بدون إنترنت. التطبيق ما يرسل أي معلومة عنك أو عن سيارتك، إلا إذا انت شاركتها.',
             ]),
-            ...block(5, 'شلون انكتب الشرح', [
+            ...block('شلون انكتب الشرح', [
               'الكودات الأكثر شيوع إلها شرح مكتوب إلها خصيصاً.',
               'باقي الكودات شرحها ينبني من نوع القطعة ونوع العطل، وتلگي عليها عبارة «شرح عام حسب نوع العطل».',
               'العناوين مترجمة للعربي من الأصل الإنكليزي، والأصل مكتوب تحت كل عنوان حتى تگدر تتأكد.',
             ]),
-            ...block(7, 'قبل لا تعتمد عليه', [
+            ...block('قبل لا تعتمد عليه', [
               'الكود يدلّك على الدائرة أو المنظومة اللي بيها الخلل، ومو دائماً على القطعة التالفة. الفحص قبل التبديل يوفر عليك.',
               'الكودات الخاصة تختلف حسب الموديل والسنة. إذا المعنى ما يطابق سيارتك، دليل الشركة هو الصحيح.',
               'لا تشتغل على الإيرباگ أو على كيبلات الجهد العالي البرتقالية بالهايبرد. هاي شغلة مختص.',

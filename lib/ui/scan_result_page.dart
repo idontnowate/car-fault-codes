@@ -68,19 +68,16 @@ class ScanResultPage extends StatelessWidget {
         child: ListView(
           padding: listEnd(context),
           children: [
-            Rise(
-              0,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                child: GlassRow(
-                  leading: make == null ? const IconTile(Icons.car_repair) : MakeLogo(make, width: 54, height: 48),
-                  glow: make == null ? null : p.glow(makeColor(make.id), .8),
-                  title: make?.ar ?? (record.total == 0 ? 'ماكو كودات' : codesCount(record.total)),
-                  line: [when(record), if (record.vin != null) 'رقم الشاصي ${ltr(record.vin!)}'].join('، '),
-                ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: GlassRow(
+                leading: make == null ? const IconTile(Icons.car_repair) : MakeLogo(make, width: 54, height: 48),
+                glow: make == null ? null : p.glow(makeColor(make.id), .8),
+                title: make?.ar ?? (record.total == 0 ? 'ماكو كودات' : codesCount(record.total)),
+                line: [when(record), if (record.vin != null) 'رقم الشاصي ${ltr(record.vin!)}'].join('، '),
               ),
             ),
-            Rise(1, child: ScanCodes(record: record)),
+            ScanCodes(record: record),
           ],
         ),
       ),

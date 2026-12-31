@@ -1,6 +1,8 @@
 /// The tables built by tool/build_db.py, as typed objects.
 library;
 
+import 'arabic.dart';
+
 /// How serious a code is for the driver.
 enum Severity {
   low('بسيط', 'تگدر تسوق عادي، صلّحه من يصير عندك وقت.'),
@@ -15,7 +17,7 @@ enum Severity {
 
 /// One meaning of one code. The same code can have other meanings in other tables.
 class CodeEntry {
-  const CodeEntry({
+  CodeEntry({
     required this.table,
     required this.code,
     required this.ar,
@@ -33,7 +35,7 @@ class CodeEntry {
     required this.why,
     required this.related,
     required this.variants,
-    required this.searchKey,
+    required this.partKey,
   });
 
   /// "generic", a make family such as "toyota", or "other" (make not recorded in the source).
@@ -66,8 +68,11 @@ class CodeEntry {
   final List<String> related;
   final List<(String, String)> variants;
 
-  /// normalised Arabic title, part name and English title
-  final String searchKey;
+  /// normalised name of the part
+  final String partKey;
+
+  /// Normalised Arabic title, part name and English title. Made for the first search and not at the start of the app.
+  late final String searchKey = '${normalize(ar)} | $partKey | ${en.toLowerCase()}';
 
   bool get isGeneric => table == 'generic';
   bool get lightsMil => flags & 1 != 0;

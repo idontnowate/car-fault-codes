@@ -28,7 +28,6 @@ class _PickPage extends StatelessWidget {
         selected: scope.make?.id,
         onTap: (m) => choose(m.id),
         header: Rows(
-          order: 1,
           children: [
             GlassRow(
               onTap: () => choose(null),
@@ -58,7 +57,6 @@ class MakesPage extends StatelessWidget {
         flies: true,
         onTap: (m) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => MakePage(make: m))),
         header: Rows(
-          order: 1,
           children: [
             GlassRow(
               leading: const IconTile(Icons.public),
@@ -150,10 +148,10 @@ class _MakeGridState extends State<MakeGrid> {
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           SliverToBoxAdapter(
-            child: Rise(0, child: Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 14), child: SearchField(controller: _query, hint: 'اكتب اسم الماركة', onChanged: () => setState(() {})))),
+            child: Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 14), child: SearchField(controller: _query, hint: 'اكتب اسم الماركة', onChanged: () => setState(() {}))),
           ),
           if (q.isEmpty && widget.header != null) SliverToBoxAdapter(child: widget.header),
-          for (final (s, (name, makes)) in sections.indexed) ...[
+          for (final (name, makes) in sections) ...[
             SliverToBoxAdapter(child: BlockTitle(name, padding: const EdgeInsets.fromLTRB(20, 20, 20, 10))),
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -167,8 +165,7 @@ class _MakeGridState extends State<MakeGrid> {
                 ),
                 itemBuilder: (context, i) {
                   final m = makes[i];
-                  final tile = _MakeTile(make: m, chosen: m.id == widget.selected, count: m.family == null ? null : db.tables[m.family]!.length, flies: widget.flies, onTap: () => widget.onTap(m));
-                  return s == 0 ? Rise(3 + i, child: tile) : tile;
+                  return _MakeTile(make: m, chosen: m.id == widget.selected, count: m.family == null ? null : db.tables[m.family]!.length, flies: widget.flies, onTap: () => widget.onTap(m));
                 },
               ),
             ),

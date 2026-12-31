@@ -66,31 +66,28 @@ class _CodeListState extends State<CodeList> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (widget.top != null) Rise(0, child: widget.top!),
-                if (widget.header != null) Rise(1, child: Padding(padding: EdgeInsets.fromLTRB(20, widget.top == null ? 4 : 14, 20, 0), child: Text(widget.header!, style: context.text.bodySmall))),
-                Rise(2, child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: SearchField(controller: _query, hint: 'كود أو كلمة داخل هذه القائمة', onChanged: _filter))),
+                if (widget.top != null) widget.top!,
+                if (widget.header != null) Padding(padding: EdgeInsets.fromLTRB(20, widget.top == null ? 4 : 14, 20, 0), child: Text(widget.header!, style: context.text.bodySmall)),
+                Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 0), child: SearchField(controller: _query, hint: 'كود أو كلمة داخل هذه القائمة', onChanged: _filter)),
                 if (present.length > 1)
-                  Rise(
-                    3,
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
-                      child: Row(
-                        children: [
-                          for (final s in [null, ...systems.keys.where(present.contains)])
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(end: 8),
-                              child: Pill.text(
-                                s == null ? 'الكل' : '${ltr(s)}  ${systems[s]!.$1}',
-                                selected: _system == s,
-                                onTap: () {
-                                  _system = s;
-                                  _filter();
-                                },
-                              ),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.fromLTRB(16, 11, 16, 0),
+                    child: Row(
+                      children: [
+                        for (final s in [null, ...systems.keys.where(present.contains)])
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 8),
+                            child: Pill.text(
+                              s == null ? 'الكل' : '${ltr(s)}  ${systems[s]!.$1}',
+                              selected: _system == s,
+                              onTap: () {
+                                _system = s;
+                                _filter();
+                              },
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                   ),
                 Padding(padding: const EdgeInsets.fromLTRB(20, 13, 20, 9), child: Text(codesCount(_shown.length), style: context.text.labelSmall)),
@@ -105,7 +102,7 @@ class _CodeListState extends State<CodeList> {
               sliver: SliverList.separated(
                 itemCount: _shown.length,
                 separatorBuilder: (_, _) => const SizedBox(height: rowGap),
-                itemBuilder: (context, i) => Rise(4 + i, child: CodeTile(entry: _shown[i], onTap: () => openEntry(context, _shown[i]))),
+                itemBuilder: (context, i) => CodeTile(entry: _shown[i], onTap: () => openEntry(context, _shown[i])),
               ),
             ),
           SliverPadding(padding: listEnd(context)),
@@ -196,18 +193,15 @@ class _PartsPageState extends State<PartsPage> {
           separatorBuilder: (_, _) => const SizedBox(height: rowGap),
           itemBuilder: (context, i) {
             if (i == 0) {
-              return Rise(0, child: Padding(padding: const EdgeInsets.only(top: 4, bottom: 3), child: SearchField(controller: _query, hint: 'اكتب اسم القطعة', onChanged: () => setState(() {}))));
+              return Padding(padding: const EdgeInsets.only(top: 4, bottom: 3), child: SearchField(controller: _query, hint: 'اكتب اسم القطعة', onChanged: () => setState(() {})));
             }
             final part = db.parts[parts[i - 1]];
-            return Rise(
-              i,
-              child: GlassRow(
-                onTap: () => openPart(context, parts[i - 1]),
-                title: part.name,
-                line: part.what.isEmpty ? null : part.what,
-                lineMaxLines: 2,
-                trailing: Tag(thousands(count[parts[i - 1]])),
-              ),
+            return GlassRow(
+              onTap: () => openPart(context, parts[i - 1]),
+              title: part.name,
+              line: part.what.isEmpty ? null : part.what,
+              lineMaxLines: 2,
+              trailing: Tag(thousands(count[parts[i - 1]])),
             );
           },
         ),

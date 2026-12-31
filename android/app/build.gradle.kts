@@ -54,6 +54,11 @@ android {
         }
     }
 
+    // packed inside the file: it is less than half the size to download, and the phone unpacks only what it needs
+    packaging {
+        jniLibs.useLegacyPackaging = true
+    }
+
     buildTypes {
         release {
             // Without key.properties the test key is used: fine for installing by hand, refused by Google Play.

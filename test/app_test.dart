@@ -128,6 +128,40 @@ void main() {
     expect(find.text('P0171'), findsWidgets);
   });
 
+  testWidgets('a long explanation is built while it is read, and an opened cause stays open', (tester) async {
+    await start(tester);
+    openCode(tester.element(find.byType(Scaffold).first), 'P0420');
+    await tester.pumpAndSettle();
+    final cause = db.causes[db.entry('generic', 'P0420')!.causes.first ~/ 3];
+    final list = find.descendant(of: find.byType(CodePage), matching: find.byType(Scrollable)).first;
+    expect(find.text('معنى خانات الكود', skipOffstage: false), findsNothing, reason: 'the end is far below the screen');
+    await tester.scrollUntilVisible(find.text(cause.text), 200, scrollable: list);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(cause.text));
+    await tester.pumpAndSettle();
+    expect(find.text(cause.tip), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('معنى خانات الكود'), 400, scrollable: list);
+    await tester.pumpAndSettle();
+    expect(find.text(cause.tip), findsNothing);
+    await tester.scrollUntilVisible(find.text(cause.tip), -400, scrollable: list);
+    expect(find.text(cause.tip), findsOneWidget);
+  });
+
+  testWidgets('a tab is built when it is first opened, and keeps what was typed', (tester) async {
+    await start(tester);
+    expect(find.byType(MakesPage, skipOffstage: false), findsNothing);
+    await tester.tap(find.text('الماركات'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'كيا');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('المحفوظ'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MakesPage), findsNothing);
+    await tester.tap(find.text('الماركات'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'كيا'), findsOneWidget);
+  });
+
   testWidgets('damaged saved data does not stop the app', (tester) async {
     await start(tester, saved: {
       'make': 'no-such-make',

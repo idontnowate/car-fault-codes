@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 /// How a piece of glass looks: its fill from top to bottom, and the light along its edge.
 @immutable
 class GlassLook {
-  const GlassLook({this.base, required this.top, required this.bottom, required this.rimTop, required this.rimSide, required this.rimBottom, this.rim = 1, this.shadow = const []});
+  const GlassLook({this.base, required this.top, required this.bottom, required this.rimTop, required this.rimSide, required this.rimBottom, this.rim = 1});
 
   const GlassLook.flat(Color fill, Color edge) : this(top: fill, bottom: fill, rimTop: edge, rimSide: edge, rimBottom: edge);
 
@@ -20,7 +20,21 @@ class GlassLook {
 
   /// width of the edge
   final double rim;
-  final List<BoxShadow> shadow;
+
+  /// Draws the edge as a line. One shape cut out of another looks the same, but costs the whole area in between.
+  void drawRim(Canvas canvas, RRect shape) {
+    if (rim <= 0) return;
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = rim;
+    if (rimTop == rimSide && rimSide == rimBottom) {
+      pen.color = rimSide;
+    } else {
+      final turn = (shape.tlRadiusY / shape.height).clamp(0.0, .5);
+      pen.shader = ui.Gradient.linear(Offset(shape.center.dx, shape.top), Offset(shape.center.dx, shape.bottom), [rimTop, rimSide, rimSide, rimBottom], [0, turn, 1 - turn, 1]);
+    }
+    canvas.drawRRect(shape.deflate(rim / 2), pen);
+  }
 }
 
 /// Paints a [GlassLook] with round corners, and a coloured light in the left corner when [glow] is given.
@@ -57,30 +71,13 @@ class _GlassPainter extends BoxPainter {
     if (rect.isEmpty) return;
     final look = glass.look;
     final shape = glass.shape(rect);
-    for (final s in look.shadow) {
-      // only outside the shape: it would show through the glass
-      canvas
-        ..save()
-        ..clipPath(
-          Path()
-            ..fillType = PathFillType.evenOdd
-            ..addRect(rect.inflate(s.blurRadius * 2 + s.offset.distance))
-            ..addRRect(shape),
-        )
-        ..drawRRect(shape.shift(s.offset), s.toPaint())
-        ..restore();
-    }
     if (look.base case final base?) canvas.drawRRect(shape, Paint()..color = base);
-    Shader down(List<Color> colors, List<double> stops) => ui.Gradient.linear(rect.topCenter, rect.bottomCenter, colors, stops);
-    canvas.drawRRect(shape, look.top == look.bottom ? (Paint()..color = look.top) : (Paint()..shader = down([look.top, look.bottom], const [0, 1])));
+    canvas.drawRRect(shape, look.top == look.bottom ? (Paint()..color = look.top) : (Paint()..shader = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [look.top, look.bottom])));
     if (glass.glow case final glow?) {
       final ellipse = Matrix4.translationValues(rect.left + rect.width * .09, rect.top, 0)..multiply(Matrix4.diagonal3Values(rect.width * .7, rect.height * 1.2, 1));
       canvas.drawRRect(shape, Paint()..shader = ui.Gradient.radial(Offset.zero, 1, [glow, glow.withValues(alpha: 0)], const [0, .72], TileMode.clamp, ellipse.storage));
     }
-    if (look.rim > 0) {
-      final turn = (shape.tlRadiusY / rect.height).clamp(0.0, .5);
-      canvas.drawDRRect(shape, shape.deflate(look.rim), Paint()..shader = down([look.rimTop, look.rimSide, look.rimSide, look.rimBottom], [0, turn, 1 - turn, 1]));
-    }
+    look.drawRim(canvas, shape);
   }
 }
 
@@ -115,9 +112,15 @@ class GlassInputBorder extends InputBorder {
   void paint(Canvas canvas, Rect rect, {double? gapStart, double gapExtent = 0, double gapPercentage = 0, TextDirection? textDirection}) {
     if (rect.isEmpty) return;
     final shape = _shape(rect);
-    final turn = (shape.tlRadiusY / rect.height).clamp(0.0, .5);
-    final edge = ui.Gradient.linear(rect.topCenter, rect.bottomCenter, [look.rimTop, look.rimSide, look.rimSide, look.rimBottom], [0, turn, 1 - turn, 1]);
-    canvas.drawDRRect(shape, shape.deflate(look.rim), Paint()..shader = edge);
-    if (ring case final ring?) canvas.drawDRRect(shape.inflate(3), shape, Paint()..color = ring);
+    look.drawRim(canvas, shape);
+    if (ring case final ring?) {
+      canvas.drawRRect(
+        shape.inflate(1.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..color = ring,
+      );
+    }
   }
 }
