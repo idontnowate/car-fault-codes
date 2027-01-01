@@ -17,7 +17,7 @@ enum Fail {
   value('قراءة غير منطقية', 'الإشارة توصل، بس القراءة طالعة من الحدود الطبيعية (الأخضر).'),
   under('أوطأ من المطلوب', 'المؤشر نازل تحت الحد الطبيعي (الأخضر).'),
   over('أعلى من المطلوب', 'المؤشر صاعد فوق الحد الطبيعي (الأخضر).'),
-  differ('قراءتين ما تتطابق', 'السيارة تقارن قراءتين لازم يكونن سوة، وطلعن مختلفات.'),
+  differ('قراءتين ما تتطابق', 'السيارة تقارن قراءتين لازم يكونن سوية، وطلعن مختلفات.'),
   calib('يحتاج تعيير', 'نقطة الصفر مالت القطعة مو بمكانها: تحتاج تعيير أو برمجة.'),
   slow('استجابة بطيئة', 'القطعة تستجيب، بس متأخرة عن أمر الكمبيوتر.'),
   lean('الخليط فقير', 'الهواء (الأزرق) أكثر من البنزين (البرتقالي): هواء زايد يدخل، أو البنزين اللي يوصل قليل.'),
@@ -34,7 +34,7 @@ enum Fail {
   knock('طرق بالمحرك', 'موجات الطرق تطلع من السلندر ويسمعها الحساس.'),
   inner('خلل داخلي', 'الخلل داخل القطعة نفسها، مو بالسلك.'),
   slip('انزلاق', 'الجهتين لازم يندارن بنفس السرعة، ووحدة منهن تتأخر.'),
-  timing('التوقيت مو مضبوط', 'العلامتين لازم يجن سوة، ووحدة منهن متقدمة أو متأخرة.'),
+  timing('التوقيت مو مضبوط', 'العلامتين لازم يجن سوية، ووحدة منهن متقدمة أو متأخرة.'),
   worn('الكفاءة ضعيفة', 'القطعة تشتغل، بس أضعف من المطلوب.'),
   plain('عطل مسجّل', 'هنا مكان القطعة اللي يحچي عنها الكود.');
 
@@ -67,8 +67,16 @@ const _byPart = {
 
 final _aboutWire = RegExp('دائرة|تغذية|سلك|أسلاك|فيشة|خط البيانات'), _aboutSignal = RegExp('إشارة|قراءة|قيمة');
 
+/// Titles where not the signal is low or high, but what is measured.
+final _aboutAmount = RegExp('^(انخفاض|ارتفاع) (ضغط|مستوى|عزم|تيار)|الفاكيوم ضعيف');
+
 Fail failOf(String part, FaultKind fault, String title) {
   final f = _byFault[fault.id] ?? Fail.plain;
+  if (f == Fail.ground || f == Fail.power) {
+    if (_aboutAmount.hasMatch(title)) return f == Fail.ground ? Fail.under : Fail.over;
+    // so little resistance means that the current has found a shorter way
+    if (title.contains('مقاومة منخفضة')) return Fail.short;
+  }
   if (title.contains('عزل') && (part.startsWith('hv_') || f == Fail.plain)) return Fail.isolation;
   // the voltage of the car itself
   if (part == 'batt12' && f == Fail.ground) return Fail.under;

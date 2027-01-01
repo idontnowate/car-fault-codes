@@ -5,6 +5,7 @@ import '../data/database.dart';
 import '../data/models.dart';
 import '../data/report.dart';
 import 'anatomy.dart';
+import 'car/inside_card.dart';
 import 'car/place_card.dart';
 import 'lists_page.dart';
 import 'makes_page.dart';
@@ -317,6 +318,8 @@ class _Explanation extends StatelessWidget {
           ],
         ),
       ),
+      // ---- the piece of the part that is to blame
+      InsideCard(key: ValueKey('inside ${entry.id}'), entry: entry),
       // ---- causes
       if (entry.causes.isNotEmpty) ...[
         BlockTitle(

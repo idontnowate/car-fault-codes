@@ -238,7 +238,7 @@ void main() {
     final spot = tester.widget<CarView>(find.byType(CarView)).spot!;
     expect(tester.widget<CarView>(find.byType(CarView)).car.model.pieces[spot.pieces.first].id, 'cylinder_1');
 
-    await tester.tap(find.text('كبّر'));
+    await tester.tap(find.text('كبّر').first);
     await tester.pumpAndSettle();
     expect(find.byType(CarPage), findsOneWidget);
     expect(find.text('مكان العطل'), findsOneWidget);
@@ -316,7 +316,7 @@ void main() {
 
     await tester.tap(find.text('V8'));
     await tester.pumpAndSettle();
-    expect(view().car.layout, Layout.v8);
+    expect((view().car as Car).layout, Layout.v8);
 
     await tester.drag(find.byType(Slider), const Offset(120, 0));
     await tester.pumpAndSettle();
@@ -328,7 +328,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(s.works), findsOneWidget, reason: s.name);
       expect(view().system == null, s == CarSystem.all);
-      if (s.layout != null) expect(view().car.layout, s.layout);
+      if (s.layout != null) expect((view().car as Car).layout, s.layout);
     }
   });
 

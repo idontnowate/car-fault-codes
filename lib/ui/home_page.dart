@@ -6,6 +6,7 @@ import '../data/models.dart';
 import 'about_page.dart';
 import 'anatomy.dart';
 import 'car/car_page.dart';
+import 'car/gallery.dart';
 import 'code_page.dart';
 import 'makes_page.dart';
 import 'scope.dart';
@@ -101,7 +102,7 @@ class HomePageState extends State<HomePage> {
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
               alignment: Alignment.topCenter,
-              child: pane && (_code.isEmpty || _code.length == 5) ? _CarPane(low: low) : const SizedBox(width: double.infinity),
+              child: pane && (_code.isEmpty || _code.length == 5) ? _Models(low: low) : const SizedBox(width: double.infinity),
             );
             final screen = _Screen(code: _code, short: short, car: !pane, onClear: () => setState(() => _code = ''));
             final pad = _Pad(code: _code, onKey: _type, onErase: _erase, room: tall ? 2 : (short ? 0 : 1));
@@ -383,42 +384,40 @@ class _Tools extends StatelessWidget {
   }
 }
 
-/// The way into the 3D car. The picture on it is a photo of the model, so that this screen stays light.
-class _CarPane extends StatelessWidget {
-  const _CarPane({this.low = false});
+/// The ways into the 3D: the whole car, and its parts from inside. The pictures are photos of the models, so that this screen stays light.
+class _Models extends StatelessWidget {
+  const _Models({this.low = false});
 
   /// for a screen with little room
   final bool low;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.palette, large = MediaQuery.textScalerOf(context).scale(1) > 1.35;
+    final p = context.palette, height = low ? 34.0 : 52.0;
+    Widget door(String title, List<Widget> pictures, VoidCallback onTap) => Expanded(
+          child: Glass(
+            radius: 20,
+            look: p.hero,
+            glow: p.glow(p.accent, .5),
+            onTap: onTap,
+            padding: EdgeInsets.fromLTRB(9, low ? 5 : 8, 9, low ? 5 : 7),
+            child: Column(
+              children: [
+                SizedBox(height: height, child: Row(mainAxisAlignment: MainAxisAlignment.center, children: pictures)),
+                SizedBox(height: low ? 1 : 3),
+                FittedBox(fit: BoxFit.scaleDown, child: Text(title, maxLines: 1, style: context.text.titleSmall)),
+              ],
+            ),
+          ),
+        );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-      child: Glass(
-        radius: 20,
-        look: p.hero,
-        glow: p.glow(p.accent, .5),
-        onTap: () => openCar(context),
-        padding: const EdgeInsetsDirectional.only(start: 15, end: 9),
-        child: Row(
-          children: [
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: low ? 8 : 11),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('مجسم السيارة 3D', maxLines: large ? 2 : 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
-                    Text('فكّكها وشوف مكان كل عطل', maxLines: low ? 1 : 2, overflow: TextOverflow.ellipsis, style: context.text.labelSmall),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Image.asset('assets/car/${p.dark ? 'dark' : 'light'}.webp', width: large || low ? 104 : 152, height: large || low ? 52 : 74, fit: BoxFit.contain, excludeFromSemantics: true),
-          ],
-        ),
+      child: Row(
+        children: [
+          door('مجسم السيارة 3D', [Image.asset('assets/car/${p.dark ? 'dark' : 'light'}.webp', height: height, fit: BoxFit.contain, excludeFromSemantics: true)], () => openCar(context)),
+          const SizedBox(width: rowGap),
+          door('القطع من داخل', [for (final id in const ['turbo', 'injector', 'gears']) Flexible(child: PartThumb(id, width: height * 1.3, height: height))], () => openGallery(context)),
+        ],
       ),
     );
   }

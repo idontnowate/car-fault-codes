@@ -42,6 +42,11 @@ const _skins = {
   Stuff.orange: _Skin(.96, .42, .08, shine: .4, gloss: 20),
   Stuff.lamp: _Skin(.86, .94, 1, shine: .9, gloss: 50),
   Stuff.tail: _Skin(.95, .13, .20, shine: .8, gloss: 40),
+  Stuff.white: _Skin(.90, .89, .86, shine: .6, gloss: 40),
+  Stuff.paper: _Skin(.86, .74, .52, shine: .10, gloss: 8),
+  Stuff.board: _Skin(.07, .36, .24, shine: .35, gloss: 26),
+  Stuff.grey: _Skin(.46, .49, .55, shine: .3, gloss: 18),
+  Stuff.cut: _Skin(.80, .84, .90, shine: .12, gloss: 10, rim: .15),
 };
 
 /// What the light does to a surface, for each of the 64 by 64 directions that it can face. Worked out once.

@@ -4,20 +4,38 @@ import 'dart:typed_data';
 import 'shape.dart';
 
 /// What a surface looks like. ui/car_look.dart has the colours of each.
-enum Stuff { shell, glass, steel, alloy, iron, dark, rubber, seat, copper, gold, red, blue, green, amber, orange, lamp, tail }
+enum Stuff { shell, glass, steel, alloy, iron, dark, rubber, seat, copper, gold, red, blue, green, amber, orange, lamp, tail, white, paper, board, grey, cut }
 
 /// Cars come with different equipment: these pieces are shown only when a code is about them.
-enum Extra { turbo, diesel, gas, allWheel, air, smog }
+/// The [lid] is what was cut out of a part to look inside.
+enum Extra { turbo, diesel, gas, allWheel, air, smog, lid }
 
 /// How a piece moves while the engine runs.
 abstract class Motion {
   const Motion(this.at, this.axis);
+
+  /// where the crankshaft stands as long as nothing runs
+  static const rest = .7;
 
   /// the line it turns around
   final V at, axis;
 
   /// how far it has moved and turned when the crankshaft is at [angle]
   (V, double) pose(double angle);
+
+  /// where a place on the piece is then, and [back] to where that was in the model
+  V moved(V p, double angle) {
+    final (move, turn) = pose(angle);
+    return at + (p - at).turned(axis, turn) + move;
+  }
+
+  V back(V p, double angle) {
+    final (move, turn) = pose(angle);
+    return at + (p - move - at).turned(axis, -turn);
+  }
+
+  /// the same movement in a model that was made [by] times as large and moved by [to]
+  Motion placed(double by, V to);
 }
 
 /// Turns [speed] times as fast as the crankshaft.
@@ -27,6 +45,43 @@ class Spin extends Motion {
 
   @override
   (V, double) pose(double angle) => (V.zero, angle * speed);
+
+  @override
+  Spin placed(double by, V to) => Spin(at * by + to, axis, speed);
+}
+
+/// Goes to and fro along [axis], or turns to and fro around it with [Sway], once in each turn of the engine or [speed] times.
+/// A piece that is switched on and off is [hard]: it jumps and waits.
+class Slide extends Motion {
+  const Slide(V way, this.far, {this.speed = 1, this.late = 0, this.hard = false}) : super(V.zero, way);
+  final double far, speed, late;
+  final bool hard;
+
+  @override
+  (V, double) pose(double angle) => (axis * (far * Sway.part(angle, speed, late, hard)), 0);
+
+  @override
+  Slide placed(double by, V to) => Slide(axis, far * by, speed: speed, late: late, hard: hard);
+}
+
+class Sway extends Motion {
+  const Sway(super.at, super.axis, this.far, {this.speed = 1, this.late = 0, this.hard = false});
+  final double far, speed, late;
+  final bool hard;
+
+  /// 0 at home and 1 at the other end
+  static double part(double angle, double speed, double late, bool hard) {
+    final t = .5 - .5 * math.cos((angle - .7) * speed - late);
+    if (!hard) return t;
+    final s = ((t - .30) / .24).clamp(0.0, 1.0);
+    return s * s * (3 - 2 * s);
+  }
+
+  @override
+  (V, double) pose(double angle) => (V.zero, far * part(angle, speed, late, hard));
+
+  @override
+  Sway placed(double by, V to) => Sway(at * by + to, axis, far, speed: speed, late: late, hard: hard);
 }
 
 /// A piston, or the rod under it: [at] is the pin between them when the piston is at the top.
@@ -46,6 +101,9 @@ class Stroke extends Motion {
     final s = crank * math.sin(angle - fire);
     return (up * (crank * math.cos(angle - fire) + math.sqrt(rod * rod - s * s) - crank - rod), swings ? -math.asin(s / rod) : 0);
   }
+
+  @override
+  Stroke placed(double by, V to) => Stroke(at * by + to, axis, up, fire, crank: crank * by, rod: rod * by, swings: swings);
 }
 
 /// A valve that is pushed open once in two turns, most of all at [open].
@@ -59,6 +117,9 @@ class Push extends Motion {
     final d = (angle - open + turn / 2) % turn - turn / 2;
     return (d.abs() > half ? V.zero : axis * (far * math.pow(math.cos(d / half * math.pi / 2), 2)), 0);
   }
+
+  @override
+  Push placed(double by, V to) => Push(axis, open, far * by);
 }
 
 /// One piece of the car that has a name, can glow and can be touched.
@@ -70,7 +131,7 @@ class Piece {
 
   /// hidden inside another piece: drawn only when the view is close to it
   final bool inside;
-  final Motion? motion;
+  Motion? motion;
 
   /// edges drawn as thin lines, with their width in millimetres
   final List<(List<V>, double)> line;
@@ -80,6 +141,12 @@ class Piece {
 
   /// the part of it that matters, when it has a cable or a hose
   V? heart;
+
+  /// a place on it that is seen, for its number and its name to point at
+  V? mark;
+
+  /// where that place is when the crankshaft is at [angle]
+  V markAt(double angle) => motion?.moved(mark ?? spot, angle) ?? mark ?? spot;
 
   /// the longest edge of a triangle; pieces that stand close together need short ones to be sorted well
   final double grain;
@@ -112,6 +179,22 @@ class Piece {
     final a = V(lo[0], lo[1], lo[2]), b = V(hi[0], hi[1], hi[2]);
     return (V.mix(a, b, .5), (b - a).length / 2);
   }();
+
+  /// Makes it [by] times as large and moves it by [to], as long as it is not in a model yet.
+  void place(double by, V to) {
+    final old = Map.of(skins);
+    skins.clear();
+    for (final MapEntry(key: (stuff, lift), value: m) in old.entries) {
+      final p = m.points.all, shift = [to.x, to.y, to.z];
+      for (var i = 0; i < p.length; i++) {
+        p[i] = p[i] * by + shift[i % 3];
+      }
+      skins[(stuff, lift * by)] = m;
+    }
+    away = away == null ? null : away! * by;
+    heart = heart == null ? null : heart! * by + to;
+    motion = motion?.placed(by, to);
+  }
 
   bool _fine = false;
 

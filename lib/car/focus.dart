@@ -97,8 +97,10 @@ class CarFocus {
   Pose fit(Pose pose, Size size, {double apart = 0}) {
     final all = [
       for (final (i, e) in _edges) e + _way(i, apart),
-      // these reach out of the body only when they have left it
-      if (apart > 0)
+      // these reach out of the body only when they have left it; an opened part has no body
+      if (_edges.isEmpty)
+        for (final (i, c) in _corners) c + _way(i, apart)
+      else if (apart > 0)
         for (final (i, c) in _corners) V.mix(model.pieces[i].centre, c, apart) + _way(i, apart),
     ];
     var p = pose;
@@ -157,8 +159,10 @@ class CarFocus {
     final scale = math.min(size.height / math.max(room, radius * 3.0), size.width / math.max(room, radius * 2.7)) / unit;
     final spots = _spots(hot.take(4).toList());
     var best = const Pose(), least = double.infinity;
-    for (final pitch in [.34, .62, 1.0, -.30]) {
-      for (var k = 0; k < 12; k++) {
+    // a part is cut open on one side, so it is not seen from behind
+    final open = _edges.isEmpty;
+    for (final pitch in open ? const [.30, .62] : const [.34, .62, 1.0, -.30]) {
+      for (var k = open ? -2 : 0; k < (open ? 3 : 12); k++) {
         final yaw = -.62 + k * math.pi / 6;
         final p = Pose(yaw: yaw, pitch: pitch, scale: math.max(1, scale), target: middle), near = Eye(p, size).near;
         var cost = 0.0;
@@ -167,7 +171,7 @@ class CarFocus {
             cost += model.pieces[i].radius > .12 ? 1.0 : .5;
           }
         }
-        cost = cost / spots.length + (pitch < 0 ? .9 : (pitch - .34) * .7) + .16 * math.min(k, 12 - k);
+        cost = cost / spots.length + (pitch < 0 ? .9 : (pitch - .34) * .7) + .16 * math.min(k.abs(), 12 - k);
         // from the middle of the car outwards
         final out = V(centre.x / 2.2, 0, centre.z / .8);
         cost -= .35 * (out.dot(near));

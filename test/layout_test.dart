@@ -3,6 +3,8 @@ import 'package:kashif_aatal/data/lamps.dart';
 import 'package:kashif_aatal/data/store.dart';
 import 'package:kashif_aatal/ui/about_page.dart';
 import 'package:kashif_aatal/ui/car/car_page.dart';
+import 'package:kashif_aatal/ui/car/gallery.dart';
+import 'package:kashif_aatal/ui/car/inside_page.dart';
 import 'package:kashif_aatal/ui/code_page.dart';
 import 'package:kashif_aatal/ui/lamps_page.dart';
 import 'package:kashif_aatal/ui/lists_page.dart';
@@ -48,6 +50,10 @@ void main() {
       'car with a code': () => CarPage(entries: [db.entry('generic', 'P0171')!], explain: false),
       'car with many codes': () => CarPage(entries: [for (final c in ['P0301', 'P0171', 'P0420', 'P0442', 'C0035', 'B0001', 'U0100', 'P0700']) db.lookup(c, null).entry!], first: 1),
       'car with a part': () => CarPage(part: db.parts.indexWhere((p) => p.id == 'maf')),
+      'parts from inside': () => const GalleryPage(),
+      'part from inside': () => const InsidePage(id: 'valve_body'),
+      'part from inside with a code': () => InsidePage(id: 'spark', entry: db.entry('generic', 'P0301')!),
+      'part from inside with a piece': () => const InsidePage(id: 'hv_battery', piece: 5),
     };
     for (final (name, size, text, look) in const [
       ('small phone', Size(320, 568), 1.0, 'dark'),

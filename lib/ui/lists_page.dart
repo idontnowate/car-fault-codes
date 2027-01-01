@@ -1,9 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../car/inside/links.dart';
+import '../car/inside/parts.dart';
 import '../data/arabic.dart';
 import '../data/models.dart';
 import 'anatomy.dart';
 import 'car/car_page.dart';
+import 'car/gallery.dart';
+import 'car/inside_page.dart';
 import 'code_page.dart';
 import 'scope.dart';
 import 'theme.dart';
@@ -141,7 +145,7 @@ class _PartPageState extends State<PartPage> {
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
-    final p = scope.db.parts[widget.part];
+    final p = scope.db.parts[widget.part], inside = partsFor(p.id).first;
     final family = scope.make?.family;
     // kept while the page is open: a new list would undo what was typed in its filter
     if (_entries == null || family != _family) {
@@ -156,7 +160,13 @@ class _PartPageState extends State<PartPage> {
       body: CodeList(
         top: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-          child: GlassRow(leading: const IconTile(Icons.view_in_ar_rounded), title: 'وين مكانها؟', line: 'شوفها على مجسم السيارة', onTap: () => openCar(context, part: widget.part)),
+          child: Column(
+            children: [
+              GlassRow(leading: const IconTile(Icons.view_in_ar_rounded), title: 'وين مكانها؟', line: 'شوفها على مجسم السيارة', onTap: () => openCar(context, part: widget.part)),
+              const SizedBox(height: rowGap),
+              GlassRow(leading: PartThumb(inside), title: 'شوفها من داخل', line: '${insides[inside]!.name}، ${piecesCount(inside)}', onTap: () => openInside(context, inside)),
+            ],
+          ),
         ),
         header: p.what.isEmpty ? null : p.what,
         entries: _entries!,

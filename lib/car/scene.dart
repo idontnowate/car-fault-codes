@@ -90,7 +90,7 @@ class CarScene {
 
   /// Works out one frame. [show] says how a piece is drawn, see [Show]. Pieces with a radius of less than [least]
   /// points on the screen are left out, and so is everything outside of [view].
-  void prepare(Eye eye, CarLook look, double Function(int piece) show, {double apart = 0, double angle = .7, double least = 2, Mood mood = Mood.car, ui.Rect? view}) {
+  void prepare(Eye eye, CarLook look, double Function(int piece) show, {double apart = 0, double angle = Motion.rest, double least = 2, Mood mood = Mood.car, ui.Rect? view}) {
     final points = model.points, normals = model.normals, faces = model.faces;
     final r = eye.right, u = eye.up, n = eye.near, target = eye.pose.target;
     final cx = eye.size.width / 2, cy = eye.size.height / 2, zoom = eye.zoom * Eye.distance;

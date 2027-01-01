@@ -117,6 +117,12 @@ class Corners {
   Int32List get all => Int32List.sublistView(_list, 0, length);
 }
 
+/// The line itself and two directions across it: every round shape starts at the second one and turns towards the third.
+(V, V, V) around(V axis) {
+  final a = axis.unit, u = (a.y.abs() > .9 ? V.front : V.up).cross(a).unit;
+  return (a, u, a.cross(u));
+}
+
 /// Triangles with a direction of light at every corner. The pieces of the car are put together from its simple shapes.
 class Mesh {
   final points = Threes(), normals = Threes();
@@ -205,8 +211,7 @@ class Mesh {
   /// Turns an outline around the line that starts at [at] and runs along [axis]. The outline is a list of
   /// (distance along the line, radius), from the start over the outside to the end.
   void turned(V at, V axis, List<(double, double)> outline, {int sides = 18, double from = 0, double to = 2 * math.pi, double sharp = .75}) {
-    final a = axis.unit;
-    final u = (a.y.abs() > .9 ? V.front : V.up).cross(a).unit, w = a.cross(u);
+    final (a, u, w) = around(axis);
     final whole = to - from > 6.28;
     final ring = whole ? sides : sides + 1;
     final slopes = [
@@ -240,6 +245,39 @@ class Mesh {
         quad(start + k, start + n, end + n, end + k);
       }
       if (i + 1 < slopes.length) start = joined ? end : circle(outline[i + 1], slopes[i + 1]);
+    }
+  }
+
+  /// The flat face at the end of an outline that was [turned] only a part of the way. It lies at [angle] and looks back
+  /// against the turn, or along it when it is the face [ahead].
+  /// With [light] it is lit as if it leaned that way.
+  void slice(V at, V axis, List<(double, double)> outline, double angle, {bool ahead = false, V light = V.zero}) {
+    final (a, u, w) = around(axis);
+    final out = u * math.cos(angle) + w * math.sin(angle), n = a.cross(out) * (ahead ? 1 : -1), first = count, lit = (n + light).unit;
+    for (final (h, r) in outline) {
+      vertex(at + a * h + out * r, lit);
+    }
+    for (final (x, y, z) in _cut(outline)) {
+      face(first + x, first + y, first + z, n);
+    }
+  }
+
+  /// A nut or the head of a bolt, from [low] to [high] along the axis. [r] reaches to its corners.
+  void nut(V at, V axis, double low, double high, double r, {double hole = 0, int corners = 6, double from = 0, double to = 2 * math.pi}) {
+    final (a, u, w) = around(axis);
+    final step = 2 * math.pi / corners;
+    V on(double angle, double r, double h) => at + a * h + (u * math.cos(angle) + w * math.sin(angle)) * r;
+    double wide(double angle) => r * math.cos(step / 2) / math.cos((angle + 1e-9) % step - step / 2);
+    final angles = [from, for (var k = (from / step - 1e-6).ceil(); k * step < to - 1e-6; k++) if (k * step > from + 1e-6) k * step, to];
+    for (var i = 1; i < angles.length; i++) {
+      final s = angles[i - 1], t = angles[i], flat = (((s + t) / 2 / step).floorToDouble() + .5) * step, n = u * math.cos(flat) + w * math.sin(flat);
+      // seen from this side the corner of the next face belongs to this one
+      final rs = r * math.cos(step / 2) / math.cos(s - flat), rt = i == angles.length - 1 && to - from < 6.28 ? wide(t - 1e-6) : r * math.cos(step / 2) / math.cos(t - flat);
+      quad(vertex(on(s, rs, low), n), vertex(on(t, rt, low), n), vertex(on(t, rt, high), n), vertex(on(s, rs, high), n));
+      for (final (h, way) in [(low, a * -1), (high, a)]) {
+        quad(vertex(on(s, hole, h), way), vertex(on(t, hole, h), way), vertex(on(t, rt, h), way), vertex(on(s, rs, h), way));
+      }
+      if (hole > 0) quad(vertex(on(s, hole, low), n * -1), vertex(on(t, hole, low), n * -1), vertex(on(t, hole, high), n * -1), vertex(on(s, hole, high), n * -1));
     }
   }
 
@@ -378,16 +416,117 @@ class Mesh {
     }
   }
 
+  /// A thin curved plate through rows of points, [thick] all over.
+  void leaf(List<List<V>> rows, double thick) {
+    final high = rows.length, wide = rows.first.length, first = count;
+    V normal(int i, int j) => (rows[math.min(i + 1, high - 1)][j] - rows[math.max(i - 1, 0)][j]).cross(rows[i][math.min(j + 1, wide - 1)] - rows[i][math.max(j - 1, 0)]).unit;
+    for (final side in const [1.0, -1.0]) {
+      for (var i = 0; i < high; i++) {
+        for (var j = 0; j < wide; j++) {
+          final n = normal(i, j) * side;
+          vertex(rows[i][j] + n * (thick / 2), n);
+        }
+      }
+    }
+    final other = high * wide;
+    for (var i = 0; i < high - 1; i++) {
+      for (var j = 0; j < wide - 1; j++) {
+        final a = first + i * wide + j;
+        quad(a, a + 1, a + wide + 1, a + wide);
+        quad(other + a, other + a + 1, other + a + wide + 1, other + a + wide);
+      }
+    }
+    // the edge all around
+    final rim = <(int, int)>[
+      for (var j = 0; j < wide - 1; j++) (0, j),
+      for (var i = 0; i < high - 1; i++) (i, wide - 1),
+      for (var j = wide - 1; j > 0; j--) (high - 1, j),
+      for (var i = high - 1; i > 0; i--) (i, 0),
+    ];
+    for (var k = 0; k < rim.length; k++) {
+      final (i, j) = rim[k];
+      final (m, n) = rim[(k + 1) % rim.length];
+      final p = rows[i][j], q = rows[m][n], up = normal(i, j) * (thick / 2), vp = normal(m, n) * (thick / 2), out = up.cross(q - p).unit;
+      final a = vertex(p + up, out), b = vertex(q + vp, out), c = vertex(q - vp, out), d = vertex(p - up, out);
+      triangle(a, b, c);
+      triangle(a, c, d);
+    }
+  }
+
+  /// A flat four-sided face around [at]; [x] and [y] reach from its middle to its edges.
+  void tile(V at, V x, V y) {
+    final n = x.cross(y).unit, a = vertex(at - x - y, n);
+    vertex(at + x - y, n);
+    vertex(at + x + y, n);
+    vertex(at - x + y, n);
+    face(a, a + 1, a + 2, n);
+    face(a, a + 2, a + 3, n);
+  }
+
+  /// A strip folded [folds] times between [a] and [b], as between the pipes of a radiator. [across] and [deep] are its height and depth.
+  void folds(V a, V b, V across, V deep, int folds) {
+    for (var i = 0; i < folds; i++) {
+      final s = i.isEven ? .5 : -.5, p = V.mix(a, b, i / folds) - across * s, q = V.mix(a, b, (i + 1) / folds) + across * s, n = (q - p).cross(deep).unit;
+      for (final side in const [1.0, -1.0]) {
+        final o = n * side, first = vertex(p - deep * .5, o);
+        vertex(q - deep * .5, o);
+        vertex(q + deep * .5, o);
+        vertex(p + deep * .5, o);
+        face(first, first + 1, first + 2, o);
+        face(first, first + 2, first + 3, o);
+      }
+    }
+  }
+
+  /// A flat ring whose [outer] and [inner] edges may change with the angle: a wheel with teeth inside, a disc with a hole.
+  void ring(V at, V axis, double low, double high, double Function(double angle) outer, double Function(double angle) inner, {int sides = 72, double from = 0, double to = 2 * math.pi}) {
+    final (a, u, w) = around(axis);
+    final whole = to - from > 6.28;
+    V out(double t) => u * math.cos(t) + w * math.sin(t);
+    final angles = [for (var i = 0; i <= sides; i++) from + (to - from) * i / sides];
+    for (final (h, n) in [(high, a), (low, a * -1)]) {
+      final first = count;
+      for (final t in angles) {
+        vertex(at + a * h + out(t) * outer(t), n);
+        vertex(at + a * h + out(t) * inner(t), n);
+      }
+      for (var i = 0; i < sides; i++) {
+        final k = first + 2 * i;
+        face(k, k + 2, k + 3, n);
+        face(k, k + 3, k + 1, n);
+      }
+    }
+    for (final (edge, side) in [(outer, 1.0), (inner, -1.0)]) {
+      if (edge(from) < 1e-6) continue;
+      final first = count;
+      for (final t in angles) {
+        final d = (to - from) / sides * .5, n = (out(t + d) * edge(t + d) - out(t - d) * edge(t - d)).cross(a).unit * side;
+        vertex(at + a * low + out(t) * edge(t), n);
+        vertex(at + a * high + out(t) * edge(t), n);
+      }
+      for (var i = 0; i < sides; i++) {
+        final k = first + 2 * i;
+        quad(k, k + 2, k + 3, k + 1);
+      }
+    }
+    if (whole) return;
+    for (final (t, s) in [(from, -1.0), (to, 1.0)]) {
+      final n = a.cross(out(t)) * s, p = at + out(t) * inner(t), q = at + out(t) * outer(t);
+      quad(vertex(p + a * low, n), vertex(q + a * low, n), vertex(q + a * high, n), vertex(p + a * high, n));
+    }
+  }
+
   /// A wheel with teeth.
   void gear(V centre, V axis, double r, double wide, int teeth, {double deep = .1}) {
-    final a = axis.unit, u = (a.y.abs() > .9 ? V.front : V.up).cross(a).unit, w = a.cross(u);
+    final (a, u, w) = around(axis);
     V on(double at, double r) => centre + u * (r * math.cos(2 * math.pi * at / teeth)) + w * (r * math.sin(2 * math.pi * at / teeth));
     plate([for (var i = 0; i < teeth; i++) ...[on(i - .28, r * (1 - deep)), on(i - .18, r), on(i + .18, r), on(i + .28, r * (1 - deep))]], a * wide, soft: true);
   }
 
   /// A band around wheels that lie in one plane, like a belt or a chain.
   void belt(List<(V, double)> wheels, V axis, double wide, double thick) {
-    final a = axis.unit, u = (a.y.abs() > .9 ? V.front : V.up).cross(a).unit, w = a.cross(u), o = wheels.first.$1;
+    final (a, u, w) = around(axis);
+    final o = wheels.first.$1;
     final dots = <(double, double)>[
       for (final (at, r) in wheels)
         for (var k = 0; k < 20; k++) ((at - o).dot(u) + (r + thick / 2) * math.cos(math.pi * k / 10), (at - o).dot(w) + (r + thick / 2) * math.sin(math.pi * k / 10)),
@@ -431,7 +570,7 @@ class Mesh {
   }
 
   void spring(V a, V b, double radius, double r, {double turns = 6, int sides = 5}) {
-    final d = (b - a).unit, u = (d.y.abs() > .9 ? V.front : V.up).cross(d).unit, w = d.cross(u);
+    final (_, u, w) = around(b - a);
     final n = (turns * 11).round();
     pipe([for (var i = 0; i <= n; i++) V.mix(a, b, i / n) + (u * math.cos(2 * math.pi * turns * i / n) + w * math.sin(2 * math.pi * turns * i / n)) * radius], r, sides: sides, smooth: false);
   }

@@ -1,11 +1,9 @@
-import 'dart:math' as math;
-
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../car/build.dart';
 import '../../car/fails.dart';
+import '../../car/inside/links.dart';
 import '../../car/names.dart';
 import '../../car/places.dart';
 import '../../car/shape.dart';
@@ -17,18 +15,21 @@ import '../scope.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/page.dart';
+import 'gallery.dart';
 import 'garage.dart';
+import 'inside_page.dart';
 import 'place_card.dart';
+import 'showroom.dart';
 import 'signs.dart';
 import 'view.dart';
 
 /// Opens the car on the whole screen, with the places of [entries] in it.
-void openCar(BuildContext context, {List<CodeEntry> entries = const [], int? first, int? part, bool explain = true}) =>
-    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => CarPage(entries: entries, first: first, part: part, explain: explain), settings: const RouteSettings(name: '/car')));
+void openCar(BuildContext context, {List<CodeEntry> entries = const [], int? first, int? part, String? kind, bool explain = true}) =>
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => CarPage(entries: entries, first: first, part: part, kind: kind, explain: explain), settings: const RouteSettings(name: '/car')));
 
 /// The car to look around in: turned, enlarged, taken apart, with the engine running. A touch on a piece says what it is.
 class CarPage extends StatefulWidget {
-  const CarPage({super.key, this.entries = const [], this.first, this.part, this.explain = true});
+  const CarPage({super.key, this.entries = const [], this.first, this.part, this.kind, this.explain = true});
   final List<CodeEntry> entries;
 
   /// which of them is shown first; without it all of them together
@@ -36,6 +37,9 @@ class CarPage extends StatefulWidget {
 
   /// number of a part in the database, to begin with its piece
   final int? part;
+
+  /// or a kind of piece that no part in the database stands for, as a wheel
+  final String? kind;
 
   /// Offers the explanation of a code. Not needed when that is where the user came from.
   final bool explain;
@@ -55,7 +59,6 @@ class _CarPageState extends State<CarPage> {
   CarSystem _system = CarSystem.all;
   double _apart = 0;
   bool _running = false;
-  double _low = 200;
 
   @override
   void didChangeDependencies() {
@@ -74,11 +77,13 @@ class _CarPageState extends State<CarPage> {
 
   /// where the page begins, until the car is there
   Place? _start;
+  late String? _kind = widget.kind;
 
   void _come(Car car) {
     _car = car;
     if (_start case final place?) _piece = car.focus.find(place.pieces).firstOrNull;
-    _start = null;
+    if (_kind case final kind?) _piece = car.model.pieces.indexed.where((p) => kindOf(p.$2.id) == kind).firstOrNull?.$1;
+    _start = _kind = null;
   }
 
   void _bring(Layout layout) {
@@ -138,55 +143,25 @@ class _CarPageState extends State<CarPage> {
         child: _Systems(picked: _system, onPick: _pick),
       ),
       actions: [IconButton(tooltip: 'رجّع المشهد', onPressed: () => _view.currentState?.again(), icon: const Icon(Icons.center_focus_strong_rounded, size: 21))],
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final wide = box.maxWidth > 760, end = MediaQuery.paddingOf(context).bottom + 10, most = wide ? box.maxHeight - 20 - end : box.maxHeight * .56;
-          final kinds = _system == CarSystem.all || car == null ? null : {for (final (i, k) in car.focus.kinds.indexed) if (_system.kinds.contains(k)) i};
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              if (car == null)
-                Padding(padding: EdgeInsets.only(bottom: wide ? 0 : _low), child: const Center(child: SizedBox.square(dimension: 30, child: CircularProgressIndicator(strokeWidth: 2.6))))
-              else
-                CarView(
+      body: Showroom(
+        view: car == null
+            ? null
+            : (cover) => CarView(
                   key: _view,
                   car: car,
                   free: true,
                   spot: _spot(car),
-                  system: kinds,
+                  system: _system == CarSystem.all ? null : {for (final (i, k) in car.focus.kinds.indexed) if (_system.kinds.contains(k)) i},
                   apart: _apart,
                   running: _running,
                   flows: _flows(car),
                   pins: _pins(car),
                   onTap: _touch,
                   onPin: (n) => _show(n - 1),
-                  cover: wide ? const EdgeInsets.only(right: 408) : EdgeInsets.only(bottom: _low + end),
+                  cover: cover,
                   label: 'سيارة ثلاثية الأبعاد. حرّكها بإصبعك وكبّرها بإصبعين.',
                 ),
-              Positioned(
-                left: wide ? null : 10,
-                right: wide ? 16 : 10,
-                width: wide ? 380 : null,
-                top: wide ? 10 : null,
-                bottom: wide ? null : end,
-                child: _Measured(
-                  onHeight: (h) => h == _low || wide ? null : setState(() => _low = h),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: math.max(150, most)),
-                    child: Glass(
-                      look: context.palette.bar,
-                      radius: 26,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(26),
-                        child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(0, 14, 0, 8), child: _panel(context, car)),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+        panel: _panel(context, car),
       ),
     );
   }
@@ -225,6 +200,11 @@ class _CarPageState extends State<CarPage> {
               onChanged: (l) => setState(() => _bring(l)),
             ),
           ],
+          if (_system == CarSystem.all && faults.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 9),
+              child: OutlinedButton.icon(onPressed: () => openGallery(context), icon: const Icon(Icons.view_in_ar_rounded, size: 18), label: const Text('كل القطع من داخل')),
+            ),
         ],
         const SizedBox(height: 5),
         _Controls(apart: _apart, running: _running, onApart: (v) => setState(() => _apart = v), onRun: () => setState(() => _running = !_running)),
@@ -312,7 +292,8 @@ class _PieceText extends StatelessWidget {
   Widget build(BuildContext context) {
     final db = AppScope.of(context).db, id = car.model.pieces[piece].id, where = whereOf(id), part = partOfKind[kindOf(id)];
     final at = part == null ? -1 : db.parts.indexWhere((p) => p.id == part);
-    final count = at < 0 || part == 'network' ? 0 : db.tables['generic']!.where((e) => e.comp == at).length;
+    final count = at < 0 || part == 'network' ? 0 : db.tables['generic']!.where((e) => e.comp == at).length, codes = count > 0 && at != from;
+    final inside = insideOf(kindOf(id));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -325,10 +306,17 @@ class _PieceText extends StatelessWidget {
         ),
         if (where.isNotEmpty) Text(where, style: context.text.bodyMedium),
         if (at >= 0 && db.parts[at].what.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 5), child: Text(db.parts[at].what, style: context.text.bodySmall!.copyWith(height: 1.6))),
-        if (count > 0 && at != from)
+        if (inside != null || codes)
           Padding(
             padding: const EdgeInsets.only(top: 9),
-            child: OutlinedButton.icon(onPressed: () => openPart(context, at), icon: const Icon(Icons.format_list_bulleted_rounded, size: 18), label: Text('كوداتها (${thousands(count)})')),
+            child: Wrap(
+              spacing: 9,
+              runSpacing: 9,
+              children: [
+                if (inside != null) OutlinedButton.icon(onPressed: () => openInside(context, inside, fromCar: true), icon: const Icon(Icons.view_in_ar_rounded, size: 18), label: const Text('افتحها من داخل')),
+                if (codes) OutlinedButton.icon(onPressed: () => openPart(context, at), icon: const Icon(Icons.format_list_bulleted_rounded, size: 18), label: Text('كوداتها (${thousands(count)})')),
+              ],
+            ),
           ),
       ],
     );
@@ -363,33 +351,5 @@ class _Controls extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-/// Reports the height of its child.
-class _Measured extends SingleChildRenderObjectWidget {
-  const _Measured({required this.onHeight, required super.child});
-  final ValueChanged<double> onHeight;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderMeasured(onHeight);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderMeasured renderObject) => renderObject.onHeight = onHeight;
-}
-
-class _RenderMeasured extends RenderProxyBox {
-  _RenderMeasured(this.onHeight);
-  ValueChanged<double> onHeight;
-  double? _told;
-
-  @override
-  void performLayout() {
-    super.performLayout();
-    if (size.height == _told) return;
-    final height = _told = size.height;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (attached) onHeight(height);
-    });
   }
 }

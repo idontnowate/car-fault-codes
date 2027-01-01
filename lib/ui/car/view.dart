@@ -47,6 +47,16 @@ class Pin {
   final Color color;
 }
 
+/// The number of an inner piece of an opened part. The numbers stand beside the part, with a line to what they mean.
+class Mark {
+  const Mark(this.piece, this.number, this.name, {this.color});
+  final int piece, number;
+  final String name;
+
+  /// the usual colours when null
+  final Color? color;
+}
+
 /// Something that runs along a way through the car.
 class Flowing {
   const Flowing(this.way, this.color, {this.speed = 46});
@@ -55,7 +65,7 @@ class Flowing {
   final double speed;
 }
 
-/// The car in 3D. It is drawn again only while something in it moves. When it stands still a picture of it is kept,
+/// A car or an opened part in 3D. It is drawn again only while something in it moves. When it stands still a picture of it is kept,
 /// and the signs of a fault are a light layer above that.
 class CarView extends StatefulWidget {
   const CarView({
@@ -69,12 +79,14 @@ class CarView extends StatefulWidget {
     this.fly = true,
     this.flows = const [],
     this.pins = const [],
+    this.marks = const [],
+    this.closed = false,
     this.onTap,
     this.onPin,
     this.cover = EdgeInsets.zero,
     this.label,
   });
-  final Car car;
+  final Shown car;
 
   /// what glows
   final Spot? spot;
@@ -96,6 +108,10 @@ class CarView extends StatefulWidget {
   final bool fly;
   final List<Flowing> flows;
   final List<Pin> pins;
+  final List<Mark> marks;
+
+  /// an opened part is put together again, with what was cut out of it
+  final bool closed;
 
   /// the piece that was touched, null next to the car
   final ValueChanged<int?>? onTap;
@@ -120,7 +136,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
   Duration _last = Duration.zero;
 
   Pose _pose = const Pose(), _from = const Pose(), _to = const Pose();
-  double _flight = 1, _long = 1.7, _apart = 0, _angle = .7, _spinX = 0, _spinY = 0;
+  double _flight = 1, _long = 1.7, _apart = 0, _angle = Motion.rest, _spinX = 0, _spinY = 0;
   late EdgeInsets _cover = widget.cover;
   late Float64List _show, _want;
   Size _size = Size.zero;
@@ -128,6 +144,9 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
 
   /// the whole car is in view and stays so while it is turned
   bool _whole = true;
+
+  /// somebody has turned or enlarged it
+  bool _moved = false;
   double _seenYaw = 0, _seenPitch = 0, _ratio = 1;
 
   /// the car while nothing in it moves, and for how long that has been so; less than nothing when the photo was asked for
@@ -142,7 +161,10 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
   static double _least = 2;
   double _pace = 16;
 
-  Car get _car => widget.car;
+  Shown get _car => widget.car;
+
+  /// null for a car
+  late Opened? _open = widget.car is Opened ? widget.car as Opened : null;
   List<int> get _hot => widget.spot?.pieces ?? const [];
 
   @override
@@ -165,7 +187,15 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     _ratio = MediaQuery.devicePixelRatioOf(context);
     watchView(on: !widget.free && !_still);
     _drop(); // the colours may be others now
+    _forget();
     _wake();
+  }
+
+  void _forget() {
+    for (final w in _words.values) {
+      w.dispose();
+    }
+    _words.clear();
   }
 
   @override
@@ -176,18 +206,22 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     super.didUpdateWidget(oldWidget);
     final old = oldWidget, other = old.car != widget.car;
     if (other) {
+      _open = widget.car is Opened ? widget.car as Opened : null;
       _fresh();
     }
-    if (other || old.spot != widget.spot || !setEquals(old.system, widget.system)) {
+    if (other || old.spot != widget.spot || !setEquals(old.system, widget.system) || old.closed != widget.closed) {
       _aim();
       if (other) _show.setAll(0, _want);
     } else if (old.apart != widget.apart) {
       _part(_pose);
+    } else if (_open != null && !_moved && old.cover != widget.cover) {
+      _aim(); // there is more or less room for the part now
     }
     if (_still) {
       _cover = widget.cover;
       if (_apart != widget.apart) _pull(widget.apart);
     }
+    if (old.running && !widget.running) _halt = _angle;
     _drop();
     _wake();
   }
@@ -195,6 +229,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
   @override
   void dispose() {
     _order++;
+    _forget();
     _photo?.dispose();
     _ticker.dispose();
     _picture.dispose();
@@ -219,6 +254,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
 
   bool _has(int i) {
     final p = _car.model.pieces[i];
+    if (p.only == Extra.lid) return widget.closed;
     return p.only == null || _hot.contains(i) || _extras.contains(p.only) || (widget.system?.contains(i) ?? false);
   }
 
@@ -230,18 +266,21 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     final hot = _hot, system = widget.system, cover = widget.cover;
     final room = _room(cover), tall = ((room.height / room.width - .75) / .6).clamp(0.0, 1.0);
     // in a tall view the car is seen more from the front, so that it fills the height as well
-    final whole = _fit(Pose(yaw: -.62 - .46 * tall, pitch: .30 + .14 * tall), room);
+    final whole = _open != null ? _fit(const Pose(), room) : _fit(Pose(yaw: -.62 - .46 * tall, pitch: .30 + .14 * tall), room);
     Pose goal;
     if (hot.isNotEmpty) {
       goal = _car.focus.pose(hot, room, has: _has, apart: _apart);
       goal = goal.copy(scale: math.max(goal.scale * _unit(room) / _unit(_size), whole.scale));
+      if (_open != null) goal = _fit(whole.copy(yaw: goal.yaw, pitch: goal.pitch), room);
     } else if (system != null && system.isNotEmpty) {
       final (centre, radius) = _car.focus.around(_about, apart: _apart);
       goal = Pose(yaw: whole.yaw, pitch: .34, target: centre, scale: math.max(whole.scale, math.min(room.height / (radius * 1.75), room.width / (radius * 1.75)) / _unit(_size)));
+      if (_open != null) goal = _near(goal, whole, 1.7);
     } else {
       goal = whole;
     }
-    _whole = identical(goal, whole);
+    _whole = identical(goal, whole) || _open != null && hot.isNotEmpty;
+    _moved = false;
     _spinX = _spinY = 0;
     if (_still || first && !widget.fly) {
       _pose = _to = goal;
@@ -255,6 +294,12 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     }
     _part(_to);
     if (_still || first) _show.setAll(0, _want);
+  }
+
+  /// [goal], but not nearer than [most] times the view of the whole part: its neighbours stay in the picture.
+  Pose _near(Pose goal, Pose whole, double most) {
+    final by = math.min(goal.scale / whole.scale, most);
+    return goal.copy(scale: whole.scale * by, target: V.mix(whole.target, goal.target, math.min(1, (by - 1) * 1.3)));
   }
 
   /// The free part of the view, and what a scale means in one.
@@ -296,6 +341,10 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     final close = hot.isNotEmpty && pose.scale > 1.9 || widget.apart > .05;
     bool glass(int i) => front.contains(i) || system != null && !system.contains(i);
     for (var i = 0; i < model.pieces.length; i++) {
+      if (model.pieces[i].only == Extra.lid) {
+        _want[i] = widget.closed ? _want[_open!.owner[i]] : Show.none;
+        continue;
+      }
       _want[i] = hot.contains(i)
           ? Show.hot
           : !_has(i)
@@ -313,10 +362,10 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
   }
 
   static const _shell = {'body', 'hood', 'trunk', 'roof', 'windshield', 'rear_glass', 'door', 'window'};
-  bool _body(int i) => _shell.contains(_car.focus.kinds[i]);
+  bool _body(int i) => _open == null && _shell.contains(_car.focus.kinds[i]);
 
   /// there is something to draw above the car, and something in that moves
-  bool get _signs => _alive || widget.pins.isNotEmpty;
+  bool get _signs => _alive || widget.pins.isNotEmpty || widget.marks.isNotEmpty;
   bool get _alive => widget.spot != null || widget.flows.isNotEmpty;
 
   void _wake() {
@@ -378,6 +427,10 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
       _angle += dt * 5.2;
       moved = true;
     }
+    if (_faint != (widget.running ? 1.0 : 0.0)) {
+      _faint = (_faint + (widget.running ? dt : -dt) * 3).clamp(0.0, 1.0);
+      moved = true;
+    }
     if (moved) {
       _changed();
       _measure(gone * 1000);
@@ -413,7 +466,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     if (points == 0 || most < _ratio) return; // too large to keep
     final order = ++_order, k = _ratio < 2 ? math.min(most, _ratio * 2) : _ratio, w = (_size.width * k).ceil(), h = (_size.height * k).ceil();
     final recorder = ui.PictureRecorder();
-    _paintCar(Canvas(recorder)..scale(k), _size, 2);
+    _paintCar(Canvas(recorder)..scale(k), _size, _open == null ? 2 : .4);
     final drawing = recorder.endRecording();
     final photo = await drawing.toImage(w, h);
     drawing.dispose();
@@ -450,12 +503,14 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
 
   void _dragged(DragUpdateDetails d) {
     _spinX = _spinY = 0;
+    _moved = true;
     _turn(-d.delta.dx * .0085, 0);
     _touched();
   }
 
   void _scaleStart(ScaleStartDetails d) {
     _spinX = _spinY = 0;
+    _moved = true;
     _startScale = _pose.scale;
     _flight = 1;
   }
@@ -485,6 +540,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
 
   void enlarge(double by) {
     _whole = false;
+    _moved = true;
     _flight = 1;
     _pose = _pose.copy(scale: (_pose.scale * by).clamp(.4, 14));
     _part(_pose);
@@ -495,6 +551,9 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     final at = d.localPosition;
     for (final (pin, p, _) in _pins()) {
       if ((p - at).distance < 20) return widget.onPin?.call(pin.number);
+    }
+    for (final (mark, box, _) in _marks()) {
+      if (box.inflate(7).contains(at)) return widget.onPin?.call(mark.number);
     }
     if (widget.onTap == null) return;
     _draw(2); // what is in memory may be older than the view
@@ -523,7 +582,7 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
   void _paintCar(Canvas canvas, Size size, double least) {
     _draw(least);
     canvas.translate(_shift.dx, _shift.dy);
-    _paintFloor(canvas, size, _pose, context.palette.dark);
+    if (_open == null) _paintFloor(canvas, size, _pose, context.palette.dark);
     _scene.paint(canvas);
   }
 
@@ -534,6 +593,19 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     final e = eye ?? _eye, p = _car.model.pieces[i];
     final (x, y, z) = e.see(p.spot + (p.away ?? V.zero) * _apart);
     return (Offset(x, y) + _shift, p.reach * e.zoom * Eye.distance / (Eye.distance - z));
+  }
+
+  /// where the crankshaft was when the engine started: the numbers keep their columns while their pieces move
+  double _halt = Motion.rest;
+
+  /// 1 while the engine runs: the lines of the numbers are faint then, or they would cross the picture all the time
+  double _faint = 0;
+
+  /// Where the number of a piece points to when the crankshaft is at [angle].
+  Offset _markOn(int i, Eye eye, double angle) {
+    final p = _car.model.pieces[i];
+    final (x, y, _) = eye.see(p.markAt(angle) + (p.away ?? V.zero) * _apart);
+    return Offset(x, y) + _shift;
   }
 
   @visibleForTesting
@@ -558,6 +630,44 @@ class CarViewState extends State<CarView> with SingleTickerProviderStateMixin, I
     }
     return out;
   }
+
+  /// The numbers of the inner pieces stand in two columns at the sides, each as near to the height of its piece as the others
+  /// allow. With the box of each number and the place it means.
+  List<(Mark, Rect, Offset)> _marks([Eye? eye]) {
+    if (widget.marks.isEmpty || _flight < .75 && !_still) return const [];
+    final room = _cover.deflateRect(Offset.zero & _size), names = room.width > 620, e = eye ?? _eye, out = <(Mark, Rect, Offset)>[];
+    final all = [for (final m in widget.marks) (m, _markOn(m.piece, e, _halt))].where((m) => room.inflate(6).contains(m.$2)).toList()..sort((a, b) => a.$2.dx.compareTo(b.$2.dx));
+    final half = (all.length + 1) ~/ 2;
+    for (final (left, side) in [(true, all.take(half).toList()), (false, all.skip(half).toList())]) {
+      if (side.isEmpty) continue;
+      side.sort((a, b) => a.$2.dy.compareTo(b.$2.dy));
+      final top = room.top + 19, low = room.bottom - 19, step = math.min(31.0, (low - top) / math.max(1, side.length - 1));
+      final ys = [for (final m in side) m.$2.dy.clamp(top, math.max(top, low)).toDouble()];
+      for (var i = 1; i < ys.length; i++) {
+        ys[i] = math.max(ys[i], ys[i - 1] + step);
+      }
+      ys.last = math.min(ys.last, low);
+      for (var i = ys.length - 2; i >= 0; i--) {
+        ys[i] = math.min(ys[i], ys[i + 1] - step);
+      }
+      for (final (i, (mark, _)) in side.indexed) {
+        final wide = names ? _word(mark.name).width + 42 : 25.0;
+        out.add((mark, Rect.fromLTWH(left ? room.left + 9 : room.right - 9 - wide, ys[i] - 12.5, wide, 25), _markOn(mark.piece, e, _angle)));
+      }
+    }
+    return out;
+  }
+
+  /// the names beside the numbers on a wide screen, kept ready
+  final _words = <String, TextPainter>{};
+  TextPainter _word(String name) => _words[name] ??= TextPainter(
+        text: TextSpan(text: name, style: context.text.labelMedium!.copyWith(fontSize: 12.5, height: 1.2, color: context.palette.ink)),
+        textDirection: TextDirection.rtl,
+        maxLines: 1,
+      )..layout();
+
+  @visibleForTesting
+  Offset markOf(int number) => _marks().firstWhere((m) => m.$1.number == number).$2.center;
 
   @override
   Widget build(BuildContext context) {
@@ -637,6 +747,55 @@ void _paintFloor(Canvas canvas, Size size, Pose pose, bool dark) {
   canvas.drawVertices(ui.Vertices.raw(ui.VertexMode.triangles, points, colors: colors, indices: faces), BlendMode.dst, Paint());
 }
 
+/// Numbers beside a model, each in its box and with a line to the place it means. A box that is wider holds a name as well,
+/// see [word]. [near] is how much of them can be seen, [lines] how much of a line that is not coloured, [middle] what lies left
+/// and right of the model.
+void drawMarks(Canvas canvas, List<(Mark, Rect, Offset)> marks, {required Palette palette, required TextStyle style, required double middle, double near = 1, double lines = 1, TextPainter Function(String name)? word}) {
+  for (final (mark, box, at) in marks) {
+    final c = mark.color ?? palette.ink, end = Offset(box.center.dx < at.dx ? box.right : box.left, box.center.dy), bend = Offset(end.dx + (at.dx - end.dx) * .28, end.dy);
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(end.dx, end.dy)
+          ..lineTo(bend.dx, bend.dy)
+          ..lineTo(at.dx, at.dy),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..color = c.withValues(alpha: (mark.color == null ? .42 * lines : .9) * near),
+      )
+      ..drawCircle(at, 2.4, Paint()..color = c.withValues(alpha: (mark.color == null ? (1 + lines) / 2 : 1) * near));
+  }
+  for (final (mark, box, _) in marks) {
+    final shape = RRect.fromRectAndRadius(box, const Radius.circular(12.5)), left = box.center.dx < middle;
+    canvas
+      ..drawRRect(shape, Paint()..color = palette.sheet.withValues(alpha: .92 * near))
+      ..drawRRect(
+        shape,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.1
+          ..color = (mark.color ?? palette.ink).withValues(alpha: (mark.color == null ? .30 : .9) * near),
+      );
+    final dot = Offset(left ? box.left + 12.5 : box.right - 12.5, box.center.dy);
+    if (mark.color case final c?) canvas.drawCircle(dot, 9.6, Paint()..color = c.withValues(alpha: near));
+    final ink = mark.color == null ? palette.ink : (palette.dark ? const Color(0xFF0B0D12) : Colors.white);
+    TextPainter(text: TextSpan(text: '${mark.number}', style: style.copyWith(fontSize: 12, height: 1.1, fontWeight: FontWeight.w700, color: ink.withValues(alpha: near))), textDirection: TextDirection.ltr)
+      ..layout()
+      ..paintAt(canvas, dot)
+      ..dispose();
+    if (box.width > 26 && word != null) {
+      final name = word(mark.name);
+      name.paint(canvas, Offset(left ? box.left + 29 : box.right - 29 - name.width, box.center.dy - name.height / 2));
+    }
+  }
+}
+
+extension on TextPainter {
+  /// with its middle at [at]
+  void paintAt(Canvas canvas, Offset at) => paint(canvas, at - Offset(width / 2, height / 2));
+}
+
 class _CarPainter extends CustomPainter {
   _CarPainter(this.view) : super(repaint: view._picture);
   final CarViewState view;
@@ -651,7 +810,7 @@ class _CarPainter extends CustomPainter {
     canvas
       ..save()
       ..clipRect(Offset.zero & size);
-    view._paintCar(canvas, size, CarViewState._least);
+    view._paintCar(canvas, size, view._open == null ? CarViewState._least : .4);
     canvas.restore();
   }
 
@@ -721,7 +880,7 @@ class _SignPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final v = view, w = v.widget;
-    if (size.isEmpty || w.spot == null && w.flows.isEmpty && w.pins.isEmpty) return;
+    if (size.isEmpty || !v._signs) return;
     final eye = v._eye, t = v._still ? 1.23 : v._clock.value, model = w.car.model;
     Offset seen(V p) {
       final (x, y, _) = eye.see(p);
@@ -761,8 +920,13 @@ class _SignPainter extends CustomPainter {
         );
         if (near < 1) canvas.restore();
       }
-      if (spot.label case final label?) _callout(canvas, w.cover.deflateRect(Offset.zero & size), at, math.min(radius, 78), label, near);
+      if (spot.label case final label?) {
+        final first = spot.pieces.first, end = model.pieces[first].mark == null ? at - Offset(0, math.max(16, math.min(radius, 78) * .7)) : v._markOn(first, eye, v._angle);
+        final over = model.pieces[first].mark == null ? at : v._markOn(first, eye, v._halt);
+        _callout(canvas, w.cover.deflateRect(Offset.zero & size), over.dx, end, label, near);
+      }
     }
+    _numbers(canvas, eye);
     final pins = v._pins(eye);
     for (final (pin, p, at) in pins) {
       canvas
@@ -773,15 +937,27 @@ class _SignPainter extends CustomPainter {
       canvas
         ..drawCircle(p, 15, Paint()..color = pin.color.withValues(alpha: .30))
         ..drawCircle(p, 11, Paint()..color = pin.color);
-      final text = TextPainter(text: TextSpan(text: '${pin.number}', style: style.copyWith(fontSize: 13, height: 1.1, fontWeight: FontWeight.w800, color: palette.dark ? const Color(0xFF0B0D12) : Colors.white)), textDirection: TextDirection.ltr)..layout();
-      text.paint(canvas, p - Offset(text.width / 2, text.height / 2));
-      text.dispose();
+      TextPainter(text: TextSpan(text: '${pin.number}', style: style.copyWith(fontSize: 13, height: 1.1, fontWeight: FontWeight.w800, color: palette.dark ? const Color(0xFF0B0D12) : Colors.white)), textDirection: TextDirection.ltr)
+        ..layout()
+        ..paintAt(canvas, p)
+        ..dispose();
     }
     canvas.restore();
   }
 
-  /// The name of the piece at the upper edge, with a line down to it.
-  void _callout(Canvas canvas, Rect room, Offset at, double radius, String label, double near) {
+  void _numbers(Canvas canvas, Eye eye) => drawMarks(
+        canvas,
+        view._marks(eye),
+        palette: palette,
+        style: style,
+        middle: view._size.width / 2,
+        near: view._still ? 1.0 : ((view._flight - .75) / .25).clamp(0.0, 1.0),
+        lines: 1 - .7 * view._faint,
+        word: view._word,
+      );
+
+  /// The name of the piece at the upper edge, over the middle [over], with a line down to its [end] on the piece.
+  void _callout(Canvas canvas, Rect room, double over, Offset end, String label, double near) {
     if (near <= 0) return;
     final text = TextPainter(
       text: TextSpan(text: label, style: style.copyWith(color: palette.ink.withValues(alpha: near), fontWeight: FontWeight.w700, fontSize: 13.5, height: 1.3)),
@@ -789,13 +965,12 @@ class _SignPainter extends CustomPainter {
       maxLines: 1,
       ellipsis: '…',
     )..layout(maxWidth: math.max(60, room.width - 74));
-    final w = text.width + 26, low = room.left + w / 2 + 12, x = at.dx.clamp(low, math.max(low, room.right - w / 2 - 12)).toDouble(), y = room.top + 27;
+    final w = text.width + 26, low = room.left + w / 2 + 12, x = over.clamp(low, math.max(low, room.right - w / 2 - 12)).toDouble(), y = room.top + 27;
     final box = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(x, y), width: w, height: 30), const Radius.circular(15));
     final line = Paint()
       ..color = palette.ink.withValues(alpha: .65 * near)
       ..strokeWidth = 1.4
       ..style = PaintingStyle.stroke;
-    final end = at - Offset(0, math.max(16, radius * .7));
     if (end.dy > y + 19) {
       canvas
         ..drawLine(Offset(x, y + 15), end, line)
@@ -805,7 +980,7 @@ class _SignPainter extends CustomPainter {
       ..drawRRect(box, Paint()..color = palette.sheet.withValues(alpha: .90 * near))
       ..drawRRect(box, line..color = palette.ink.withValues(alpha: .22 * near));
     text
-      ..paint(canvas, Offset(x - text.width / 2, y - text.height / 2))
+      ..paintAt(canvas, Offset(x, y))
       ..dispose();
   }
 
@@ -825,6 +1000,10 @@ extension on CarViewState {
   List<V> _wire(Spot spot) {
     final model = _car.model, last = model.pieces[spot.pieces.first];
     final to = last.spot + (last.away ?? V.zero) * _apart;
+    if (_open != null) {
+      final shift = (model['plug']?.away ?? V.zero) * _apart, wire = [for (final p in model.ways['wire']?.first ?? const <V>[]) p + shift];
+      return wire.isEmpty ? [to, to] : smoothLine([...wire, if ((wire.last - to).length > .05) to], 48);
+    }
     var from = spot.unit == null ? null : model[spot.unit!];
     if (from == null || spot.pieces.contains(model.index[from.id])) from = model['fuse_box']; // a computer gets its current from there
     if (from == null) return [to, to];

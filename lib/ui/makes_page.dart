@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic.dart';
 import '../data/models.dart';
+import 'car/gallery.dart';
 import 'lists_page.dart';
 import 'scope.dart';
 import 'theme.dart';
@@ -70,6 +71,7 @@ class MakesPage extends StatelessWidget {
               line: 'حساسات، بخاخات، گير، فرامل، وشنو شغل كل قطعة',
               onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PartsPage())),
             ),
+            GlassRow(leading: const IconTile(Icons.view_in_ar_rounded), title: 'القطع من داخل', line: '$galleryLine، ثلاثية الأبعاد', onTap: () => openGallery(context)),
           ],
         ),
       ),

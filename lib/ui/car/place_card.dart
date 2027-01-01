@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../car/build.dart';
 import '../../car/fails.dart';
+import '../../car/inside/suspects.dart';
 import '../../car/places.dart';
 import '../../data/database.dart';
 import '../../data/models.dart';
@@ -47,6 +48,9 @@ class Fault {
   static Layout layoutOf(List<Fault> faults) => faults.fold(Layout.inline, (most, f) => f.place.layout.index > most.index ? f.place.layout : most);
 }
 
+/// The inner pieces of [part] that a code points to, the most likely one first.
+List<int> suspectsOf(CodeDatabase db, Opened part, Fault fault) => suspects(part.part.id, part.bits, fault.fail, comp: db.part(fault.entry).id, title: fault.entry.ar, causes: [for (final c in fault.entry.causes) db.causes[c ~/ 3].text]);
+
 /// Shows something with a car as soon as the car is ready.
 class CarBox extends StatefulWidget {
   const CarBox({super.key, required this.layout, required this.builder});
@@ -76,9 +80,9 @@ class _CarBoxState extends State<CarBox> {
       );
 }
 
-/// "Larger", over a corner of the car.
-class _Larger extends StatelessWidget {
-  const _Larger(this.onTap);
+/// "Larger", over a corner of a model.
+class LargerButton extends StatelessWidget {
+  const LargerButton(this.onTap, {super.key});
   final VoidCallback onTap;
 
   @override
@@ -200,7 +204,7 @@ class _Stage extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       CarBox(layout: layout, builder: (context, car) => Stack(fit: StackFit.expand, children: builder(car))),
-                      PositionedDirectional(bottom: 10, end: 10, child: _Larger(onOpen)),
+                      PositionedDirectional(bottom: 10, end: 10, child: LargerButton(onOpen)),
                     ],
                   ),
                 ),
